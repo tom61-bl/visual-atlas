@@ -1,0 +1,107 @@
+:root {
+  --va-paper: #f4f0e6;
+  --va-paper-elevated: #fbf8f1;
+  --va-ink: #1e1f1c;
+  --va-ink-muted: #5a5952;
+  --va-hairline: rgba(30, 31, 28, 0.14);
+  --va-accent: #284b9b;
+  --va-accent-warm: #b88b3a;
+  --va-pass: #22643d;
+  --va-warn: #9a471b;
+  --va-focus: #284b9b;
+  --va-radius: 6px;
+}
+
+.va-shell-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.65rem 1.25rem;
+  border-bottom: 1px solid var(--va-hairline);
+  background: var(--va-paper-elevated);
+  color: var(--va-ink);
+  font-size: 0.85rem;
+}
+
+.va-shell-header[data-theme="dark"] {
+  background: #12110f;
+  color: #f3ede0;
+  border-bottom-color: rgba(243, 237, 224, 0.14);
+}
+
+.va-shell-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.va-shell-link {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid transparent;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.va-shell-link:focus-visible {
+  outline: 2px solid var(--va-focus);
+  outline-offset: 2px;
+}
+
+.va-shell-link[aria-current="page"] {
+  border-color: currentColor;
+  font-weight: 600;
+}
+
+.va-contrast-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  border: 1px solid currentColor;
+}
+
+.va-contrast-badge[data-pass="true"] {
+  color: var(--va-pass);
+}
+
+.va-contrast-badge[data-pass="false"] {
+  color: var(--va-warn);
+}
+
+.va-comparison-stage {
+  border: 1px solid var(--va-hairline);
+  border-radius: var(--va-radius);
+  padding: 1rem;
+  background: var(--va-paper-elevated);
+}
+
+.va-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+.va-source-panel {
+  border-top: 1px solid var(--va-hairline);
+  padding: 1.5rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+.va-source-panel ul {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.va-source-panel li {
+  margin-bottom: 0.35rem;
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@visual-atlas/visual-engine",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Pure TypeScript computational engine for color spaces (sRGB/HSL/CIELAB/OKLCH), WCAG 2.2 & APCA contrast, variable font axes, and lighting physics.",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc --noEmit"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@visual-atlas/design-system",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Shared editorial UI primitives for the Visual Atlas trilogy (ContrastBadge, ComparisonStage, SourcePanel, AtlasShellHeader).",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./tokens.css": "./src/tokens.css"
+  },
+  "dependencies": {
+    "@visual-atlas/content-schema": "workspace:*",
+    "@visual-atlas/visual-engine": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc --noEmit"
+  }
+}

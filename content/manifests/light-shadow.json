@@ -1,0 +1,38 @@
+{
+  "id": "light-shadow",
+  "name": "光影志",
+  "englishName": "Light & Shadow Atlas",
+  "tagline": "一本在暗房里翻阅的互动光影美学科普杂志：没有光，就没有色，也没有形。",
+  "codeLicense": "MIT",
+  "contentLicense": "CC-BY-SA-4.0",
+  "chapters": [
+    {
+      "id": "chiaroscuro-sphere",
+      "number": "01",
+      "title": "明暗法与球体五要素",
+      "subtitle": "Chiaroscuro & Form Shadow",
+      "summary": "通过拖动光源方向观察高光、亮面、明暗交界线、反光与投影的形成机理。",
+      "updatedAt": "2026-11-25",
+      "sources": [
+        {
+          "label": "The Metropolitan Museum of Art: Chiaroscuro",
+          "href": "https://www.metmuseum.org/toah/hd/chsc/hd_chsc.htm"
+        }
+      ]
+    },
+    {
+      "id": "three-point-and-kelvin",
+      "number": "02",
+      "title": "三点布光与色温变化",
+      "subtitle": "Three-Point Lighting & Color Temperature",
+      "summary": "实时计算主光与辅光的光比（Key:Fill）及挡位差，并观察 2000K 到 10000K 色温对氛围的影响。",
+      "updatedAt": "2026-11-25",
+      "sources": [
+        {
+          "label": "CIE Illuminants & Correlated Color Temperature",
+          "href": "https://cie.co.at/eilvterm/17-23-068"
+        }
+      ]
+    }
+  ]
+}

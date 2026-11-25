@@ -1,0 +1,24 @@
+{
+  "name": "@visual-atlas/portal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --port 4310",
+    "build": "vite build",
+    "preview": "vite preview --port 4310",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@visual-atlas/content-schema": "workspace:*",
+    "@visual-atlas/design-system": "workspace:*",
+    "@visual-atlas/visual-engine": "workspace:*",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.4",
+    "vite": "^7.1.7"
+  }
+}

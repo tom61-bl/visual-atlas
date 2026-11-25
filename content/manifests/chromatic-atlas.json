@@ -1,0 +1,32 @@
+{
+  "id": "chromatic-atlas",
+  "name": "好色之徒",
+  "englishName": "Chromatic Atlas",
+  "tagline": "一间面向大众的互动色彩观察室：先别说它是什么色，看它旁边站着谁。",
+  "codeLicense": "MIT",
+  "contentLicense": "CC-BY-SA-4.0",
+  "chapters": [
+    {
+      "id": "color-relations",
+      "number": "01",
+      "title": "颜色的关系",
+      "subtitle": "Color Is a Relation",
+      "summary": "通过调整色相、明度、饱和度，切换背景与配色面积比例，亲眼观察颜色在语境中的变化与对比度。",
+      "updatedAt": "2026-11-25",
+      "sources": [
+        {
+          "label": "Josef and Anni Albers Foundation: Interaction of Color",
+          "href": "https://www.albersfoundation.org/alberses/teaching/interaction-of-color"
+        },
+        {
+          "label": "W3C WAI: WCAG 2.2 Contrast (Minimum)",
+          "href": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+        },
+        {
+          "label": "USWDS: Using Color & Accessibility",
+          "href": "https://designsystem.digital.gov/design-tokens/color/overview/"
+        }
+      ]
+    }
+  ]
+}

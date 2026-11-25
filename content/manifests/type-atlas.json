@@ -1,0 +1,42 @@
+{
+  "id": "type-atlas",
+  "name": "字研室",
+  "englishName": "Type Atlas",
+  "tagline": "面向大众的开源互动字体图谱，观察中文与英文字形如何改变语气、节奏与阅读感受。",
+  "codeLicense": "MIT",
+  "contentLicense": "CC-BY-SA-4.0",
+  "chapters": [
+    {
+      "id": "cjk-and-latin-tone",
+      "number": "01",
+      "title": "字形如何改变语气",
+      "subtitle": "How Letterforms Shape Tone",
+      "summary": "通过中文字体与拉丁字体的结构对比，观察衬线、笔画粗细与字怀如何影响阅读节奏。",
+      "updatedAt": "2026-11-25",
+      "sources": [
+        {
+          "label": "W3C Requirements for Chinese Text Layout (CLREQ)",
+          "href": "https://www.w3.org/TR/clreq/"
+        },
+        {
+          "label": "Google Fonts Knowledge: Typography",
+          "href": "https://fonts.google.com/knowledge"
+        }
+      ]
+    },
+    {
+      "id": "type-pairing-and-rhythm",
+      "number": "02",
+      "title": "字体搭配与阅读节奏",
+      "subtitle": "Pairing & Reading Measure",
+      "summary": "在真实阅读语境中检验标题与正文的层级关系、字号比例与行宽舒适区间。",
+      "updatedAt": "2026-11-25",
+      "sources": [
+        {
+          "label": "Butterick's Practical Typography",
+          "href": "https://practicaltypography.com/"
+        }
+      ]
+    }
+  ]
+}

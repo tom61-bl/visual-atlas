@@ -1,0 +1,30 @@
+{
+  "name": "visual-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Visual Atlas — 视觉美学互动科普开源平台（字研室 Type Atlas · 好色之徒 Chromatic Atlas · 光影志 Light & Shadow）",
+  "license": "MIT",
+  "packageManager": "pnpm@10.33.4",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev:portal": "pnpm --filter @visual-atlas/portal dev",
+    "dev:type": "pnpm --filter @visual-atlas/type-atlas dev",
+    "dev:chromatic": "pnpm --filter @visual-atlas/chromatic-atlas dev",
+    "dev:light": "pnpm --filter @visual-atlas/light-shadow dev",
+    "check": "pnpm -r run check",
+    "test": "vitest run",
+    "build": "pnpm -r run build",
+    "validate:content": "tsx scripts/validate-content.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.7.0",
+    "@types/react": "^19.2.1",
+    "@types/react-dom": "^19.2.1",
+    "prettier": "^3.6.2",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3",
+    "vitest": "^3.2.4"
+  }
+}

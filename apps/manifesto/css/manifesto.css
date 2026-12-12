@@ -1,22 +1,33 @@
 /* ==========================================================================
    Visual Atlas · Issue 00 《美的宣言》 Manifesto of Beauty
-   Monumental Gallery-Monograph Design System
+   Independent Print Zine & Interactive Data-Storytelling Design System
    ========================================================================== */
 
 :root {
-  --paper: #F6F2EA;
+  --paper: #F5F1E8;
   --paper-warm: #EDE6D8;
-  --paper-deep: #E5DCCB;
+  --paper-deep: #E4DAC8;
+  --pine: #162620;
+  --pine-surface: #1D3129;
+  --pine-ink: #F2ECE1;
+  --pine-muted: #B6C2B9;
+  --pine-hairline: rgba(242, 236, 225, 0.16);
+  --pine-hairline-strong: rgba(242, 236, 225, 0.34);
+
   --ink: #161614;
   --ink-soft: #2E2D2A;
   --ink-muted: #524F48;
   --vermilion: #C83E2B;
-  --vermilion-deep: #A53020;
+  --vermilion-bright: #E45C46;
   --hairline: rgba(22, 22, 20, 0.15);
   --hairline-strong: rgba(22, 22, 20, 0.34);
 
-  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  /* 4-Tier Publication Typography */
+  --font-display: "Instrument Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --font-subhead: "Syne", "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-hand: "Long Cang", "Caveat", cursive;
 
   --container-max: 1120px;
   --measure: 38em;
@@ -39,11 +50,22 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-body);
   background-color: var(--paper);
   color: var(--ink);
-  line-height: 1.85;
+  line-height: 1.75;
   overflow-x: clip;
+}
+
+/* Fixed Archival Paper Grain Overlay (SVG feTurbulence) */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0.036;
+  pointer-events: none;
+  z-index: 999;
 }
 
 a {
@@ -67,7 +89,7 @@ textarea:focus-visible {
   background: var(--ink);
   color: var(--paper);
   padding: 0.65rem 1rem;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.875rem;
   z-index: 1000;
 }
@@ -78,10 +100,85 @@ textarea:focus-visible {
 }
 
 .container {
+  position: relative;
+  z-index: 2;
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
   padding: 0 clamp(1.1rem, 4vw, 2.5rem);
+}
+
+/* --------------------------------------------------------------------------
+   Full-Bleed Alternating Spreads & Oversized Bleed Backdrops
+   -------------------------------------------------------------------------- */
+.spread-paper {
+  position: relative;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.spread-pine {
+  position: relative;
+  background-color: var(--pine);
+  color: var(--pine-ink);
+  overflow: hidden;
+}
+
+.bleed-backdrop {
+  position: absolute;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.85;
+  font-size: clamp(12rem, 28vw, 25rem);
+  color: var(--ink);
+  opacity: 0.045;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.04em;
+}
+
+.bleed-hero {
+  top: -0.06em;
+  right: -0.04em;
+}
+
+.bleed-right {
+  top: 0.05em;
+  right: -0.04em;
+}
+
+.bleed-left {
+  top: 0.02em;
+  left: -0.05em;
+}
+
+.bleed-on-dark {
+  color: var(--pine-ink);
+  opacity: 0.05;
+}
+
+/* Handwritten Editor Marginalia & Hand-Drawn SVG Arrows */
+.editor-margin-note {
+  margin: 0 0 1.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-hand);
+  font-size: 1.38rem;
+  line-height: 1.35;
+  color: var(--vermilion);
+}
+
+.editor-margin-note.on-dark {
+  color: var(--vermilion-bright);
+}
+
+.hand-arrow {
+  width: 46px;
+  height: 22px;
+  flex-shrink: 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -91,7 +188,7 @@ textarea:focus-visible {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(246, 242, 234, 0.94);
+  background: rgba(245, 241, 232, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--hairline);
 }
@@ -108,9 +205,9 @@ textarea:focus-visible {
 }
 
 .va-shell-brand {
-  font-family: var(--font-serif);
+  font-family: var(--font-subhead);
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   letter-spacing: 0.04em;
   text-decoration: none;
   color: var(--ink);
@@ -121,8 +218,8 @@ textarea:focus-visible {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.4rem;
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
 }
 
 .va-shell-sep {
@@ -180,7 +277,7 @@ textarea:focus-visible {
   height: 2.85rem;
   border: 1.5px solid var(--vermilion);
   color: var(--vermilion);
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 700;
   line-height: 1.15;
@@ -191,14 +288,14 @@ textarea:focus-visible {
 
 .hero-meta {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: 0.86rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   color: var(--ink-muted);
 }
 
 .hero-title {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(3.1rem, 7vw, 5.2rem);
   font-weight: 900;
   line-height: 1.06;
@@ -207,28 +304,29 @@ textarea:focus-visible {
 }
 
 .hero-en {
-  margin: 0.6rem 0 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  margin: 0.55rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
   font-style: italic;
   color: var(--ink-muted);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
 }
 
 .hero-thesis {
-  margin: 2rem 0 1.2rem;
+  margin: 1.85rem 0 1.15rem;
   padding-left: 1.1rem;
   border-left: 2.5px solid var(--vermilion);
-  font-size: clamp(1.18rem, 2.2vw, 1.45rem);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 2.2vw, 1.48rem);
+  font-weight: 700;
   line-height: 1.65;
   color: var(--ink);
   max-width: 30em;
 }
 
 .hero-lead {
-  margin: 0 0 2rem;
-  font-size: 1rem;
+  margin: 0 0 1.35rem;
+  font-size: 0.98rem;
   color: var(--ink-soft);
   max-width: var(--measure);
 }
@@ -239,8 +337,8 @@ textarea:focus-visible {
   gap: 0.55rem 1.25rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--hairline);
-  font-family: var(--font-sans);
-  font-size: 0.86rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
 }
 
 .chapter-jump a {
@@ -259,33 +357,53 @@ textarea:focus-visible {
   margin: 0;
 }
 
+.specimen-tilt {
+  background: #FAF7F0;
+  border: 1px solid var(--hairline-strong);
+  padding: 0.85rem 0.85rem 1.1rem;
+  transform: rotate(1.1deg);
+  transition: transform 220ms ease;
+}
+
+.specimen-tilt:hover {
+  transform: rotate(0deg);
+}
+
 .hero-plate svg {
   width: 100%;
   max-width: 420px;
+  aspect-ratio: 4 / 5;
   height: auto;
   display: block;
   margin: 0 auto;
 }
 
 .plate-caption {
-  margin: 0.9rem auto 0;
+  margin: 0.85rem auto 0;
   max-width: 420px;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.8rem;
   line-height: 1.6;
   color: var(--ink-muted);
+}
+
+.caption-tick {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--vermilion);
+  margin-right: 0.45rem;
 }
 
 /* --------------------------------------------------------------------------
    Chapters & Editorial Typography
    -------------------------------------------------------------------------- */
 .chapter {
-  padding: clamp(3.2rem, 6.5vw, 5.4rem) 0;
+  padding: clamp(3.4rem, 6.5vw, 5.6rem) 0;
   border-bottom: 1px solid var(--hairline);
 }
 
-.chapter-tinted {
-  background-color: var(--paper-warm);
+.spread-pine.chapter {
+  border-bottom-color: var(--pine-hairline);
 }
 
 .chapter-head {
@@ -294,29 +412,58 @@ textarea:focus-visible {
   border-bottom: 1px solid var(--hairline-strong);
 }
 
+.spread-pine .chapter-head {
+  border-bottom-color: var(--pine-hairline-strong);
+}
+
+.chapter-kicker-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
 .chapter-num {
-  display: inline-block;
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-family: var(--font-subhead);
+  font-size: 0.86rem;
+  font-weight: 700;
   color: var(--vermilion);
-  margin-bottom: 0.45rem;
+  letter-spacing: 0.06em;
+}
+
+.spread-pine .chapter-num {
+  color: var(--vermilion-bright);
+}
+
+.chapter-sub-en {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.spread-pine .chapter-sub-en {
+  color: var(--pine-muted);
 }
 
 .chapter-title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 3.8vw, 2.75rem);
-  font-weight: 800;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.95rem);
+  font-weight: 900;
+  line-height: 1.18;
   letter-spacing: 0.02em;
 }
 
 .chapter-dek {
   margin: 0.75rem 0 0;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   color: var(--ink-muted);
   max-width: 42em;
+}
+
+.spread-pine .chapter-dek {
+  color: var(--pine-muted);
 }
 
 .essay-two-col {
@@ -329,8 +476,13 @@ textarea:focus-visible {
 .essay-prose p,
 .essay-narrow p {
   margin: 0 0 1.25rem;
-  font-size: 1.02rem;
+  font-size: 0.99rem;
+  line-height: 1.75;
   color: var(--ink-soft);
+}
+
+.spread-pine .essay-narrow p {
+  color: rgba(242, 236, 225, 0.88);
 }
 
 .essay-prose p:last-child,
@@ -340,16 +492,61 @@ textarea:focus-visible {
 
 .essay-narrow {
   max-width: var(--measure);
-  margin-bottom: 2.6rem;
+  margin-bottom: 2.2rem;
+}
+
+/* Spread 02 Asymmetric Editorial Grid + Metric Marginalia */
+.why-editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: clamp(1.8rem, 4vw, 3.5rem);
+  align-items: start;
+  margin-bottom: 2.4rem;
+}
+
+.metric-callout {
+  border-left: 2px solid var(--vermilion-bright);
+  padding: 0.25rem 0 0.25rem 1.15rem;
+  margin-bottom: 1.4rem;
+}
+
+.metric-num {
+  display: block;
+  font-family: var(--font-subhead);
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--pine-ink);
+}
+
+.metric-unit {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--vermilion-bright);
+}
+
+.metric-note {
+  margin: 0.7rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--pine-muted);
 }
 
 /* --------------------------------------------------------------------------
-   Interactive Stage Frame (Flat Archival Monograph, zero SaaS shadows)
+   Interactive Stage Frame (Archival Paper & Deep Pine Variants)
    -------------------------------------------------------------------------- */
 .interactive-stage {
-  background: var(--paper);
+  background: #FAF7F0;
   border: 1px solid var(--hairline-strong);
   padding: clamp(1.25rem, 3vw, 2.2rem);
+}
+
+.stage-on-pine {
+  background: var(--pine-surface);
+  border-color: var(--pine-hairline-strong);
+  color: var(--pine-ink);
 }
 
 .stage-bar {
@@ -363,19 +560,40 @@ textarea:focus-visible {
   margin-bottom: 1.5rem;
 }
 
+.stage-on-pine .stage-bar {
+  border-bottom-color: var(--pine-hairline);
+}
+
+.stage-tick {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--vermilion);
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.06em;
+}
+
+.stage-on-pine .stage-tick {
+  color: var(--vermilion-bright);
+}
+
 .stage-title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.3vw, 1.65rem);
   font-weight: 700;
 }
 
 .stage-desc {
   margin: 0.35rem 0 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.88rem;
   color: var(--ink-muted);
   max-width: 44em;
+}
+
+.stage-on-pine .stage-desc {
+  color: var(--pine-muted);
 }
 
 /* --------------------------------------------------------------------------
@@ -393,7 +611,7 @@ textarea:focus-visible {
 .seal-choice,
 .thinker-pill,
 .axiom-chip {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.84rem;
   background: transparent;
   color: var(--ink-soft);
@@ -402,6 +620,12 @@ textarea:focus-visible {
   min-height: 40px;
   cursor: pointer;
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.stage-on-pine .scenario-tab,
+.stage-on-pine .mode-btn {
+  color: var(--pine-ink);
+  border-color: var(--pine-hairline-strong);
 }
 
 .era-tab:hover,
@@ -414,14 +638,25 @@ textarea:focus-visible {
   color: var(--ink);
 }
 
+.stage-on-pine .scenario-tab:hover,
+.stage-on-pine .mode-btn:hover {
+  border-color: var(--pine-ink);
+  color: var(--pine-ink);
+}
+
 .era-tab.is-active,
-.scenario-tab.is-active,
 .seal-choice.is-active,
 .thinker-pill.is-active,
 .axiom-chip.is-active {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
+}
+
+.stage-on-pine .scenario-tab.is-active {
+  background: var(--pine-ink);
+  color: var(--pine);
+  border-color: var(--pine-ink);
 }
 
 .ew-grid {
@@ -431,7 +666,8 @@ textarea:focus-visible {
 }
 
 .ew-column {
-  border: 1px solid var(--hairline);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--hairline);
   background: var(--paper-warm);
   padding: 1.35rem;
   display: flex;
@@ -444,14 +680,14 @@ textarea:focus-visible {
   align-items: baseline;
   gap: 0.5rem;
   flex-wrap: wrap;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   margin-bottom: 0.75rem;
 }
 
 .ew-axis-tag {
   color: var(--vermilion);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .ew-era-label {
@@ -460,15 +696,15 @@ textarea:focus-visible {
 
 .ew-thinker {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
   font-weight: 700;
 }
 
 .ew-work {
   margin: 0.25rem 0 0.85rem;
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   color: var(--ink-muted);
 }
 
@@ -477,8 +713,9 @@ textarea:focus-visible {
   padding: 0.75rem 0.9rem;
   border-left: 2px solid var(--ink);
   background: var(--paper);
-  font-size: 0.98rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
   line-height: 1.65;
 }
 
@@ -501,7 +738,7 @@ textarea:focus-visible {
 
 .ew-reading {
   margin: 0 0 0.9rem;
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   line-height: 1.75;
   color: var(--ink-soft);
   flex: 1;
@@ -511,16 +748,16 @@ textarea:focus-visible {
   margin: 0;
   padding-top: 0.65rem;
   border-top: 1px solid var(--hairline);
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   color: var(--ink-muted);
 }
 
 .ew-synthesis {
   margin-top: 1.25rem;
   padding: 1rem 1.2rem;
-  border: 1px solid var(--vermilion);
-  background: rgba(200, 62, 43, 0.05);
+  border-left: 3px solid var(--vermilion);
+  background: rgba(200, 62, 43, 0.06);
   display: flex;
   align-items: baseline;
   gap: 0.85rem;
@@ -528,16 +765,16 @@ textarea:focus-visible {
 }
 
 .ew-synthesis-label {
-  font-family: var(--font-sans);
+  font-family: var(--font-subhead);
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--vermilion);
   flex-shrink: 0;
 }
 
 .ew-bridge {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   color: var(--ink);
 }
 
@@ -552,8 +789,8 @@ textarea:focus-visible {
 }
 
 .strip-label {
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
   color: var(--ink-muted);
 }
 
@@ -570,18 +807,18 @@ textarea:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   Chapter II: Monograph Trio
+   Chapter II: Monograph Trio (Deep Pine Spread)
    -------------------------------------------------------------------------- */
 .monograph-trio {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--hairline-strong);
-  border-bottom: 1px solid var(--hairline-strong);
+  border-top: 1px solid var(--pine-hairline-strong);
+  border-bottom: 1px solid var(--pine-hairline-strong);
 }
 
 .trio-item {
   padding: 1.6rem 1.4rem;
-  border-right: 1px solid var(--hairline);
+  border-right: 1px solid var(--pine-hairline);
 }
 
 .trio-item:last-child {
@@ -590,34 +827,36 @@ textarea:focus-visible {
 
 .trio-index {
   display: inline-block;
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-family: var(--font-subhead);
+  font-size: 1.45rem;
   font-weight: 800;
-  color: var(--vermilion);
+  color: var(--vermilion-bright);
   margin-bottom: 0.5rem;
 }
 
 .trio-item h3 {
   margin: 0 0 0.7rem;
-  font-size: 1.22rem;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
   font-weight: 700;
+  color: var(--pine-ink);
 }
 
 .trio-item p {
   margin: 0 0 0.9rem;
-  font-size: 0.95rem;
-  color: var(--ink-soft);
+  font-size: 0.93rem;
+  color: rgba(242, 236, 225, 0.84);
 }
 
 .trio-cite {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--pine-muted);
 }
 
 /* --------------------------------------------------------------------------
-   Chapter III: Split Ledger (Work vs Life)
+   Chapter III: Split Ledger + Micro-Tilted Polaroid Specimen
    -------------------------------------------------------------------------- */
 .split-ledger {
   display: grid;
@@ -629,7 +868,8 @@ textarea:focus-visible {
   margin: 0 0 1.2rem;
   padding-bottom: 0.65rem;
   border-bottom: 1.5px solid var(--ink);
-  font-size: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
   font-weight: 700;
 }
 
@@ -643,20 +883,67 @@ textarea:focus-visible {
 }
 
 .ledger-row dt {
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.04rem;
+  font-size: 1.08rem;
   margin-bottom: 0.4rem;
   color: var(--ink);
 }
 
 .ledger-row dd {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   color: var(--ink-soft);
 }
 
+.zine-polaroid {
+  margin: 1.85rem 0 0;
+  max-width: 360px;
+  background: #FAF7F0;
+  border: 1px solid var(--hairline-strong);
+  padding: 0.7rem 0.7rem 1rem;
+  transform: rotate(-1.4deg);
+  transition: transform 220ms ease;
+}
+
+.zine-polaroid:hover {
+  transform: rotate(0deg);
+}
+
+.polaroid-frame {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+}
+
+.polaroid-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.polaroid-caption {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.polaroid-hand {
+  font-family: var(--font-hand);
+  font-size: 1.32rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.polaroid-tick {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
 /* --------------------------------------------------------------------------
-   Interactive 2: Useless Utility Contrast Lab
+   Interactive 2: Useless Utility Contrast Lab (Inside Deep Pine Spread)
    -------------------------------------------------------------------------- */
 .lab-controls {
   display: flex;
@@ -679,7 +966,7 @@ textarea:focus-visible {
 }
 
 .lab-viewport {
-  border: 1px solid var(--hairline-strong);
+  border: 1px solid var(--pine-hairline-strong);
   min-height: 320px;
   transition: background-color 180ms ease;
 }
@@ -743,34 +1030,34 @@ textarea:focus-visible {
   padding-top: 4px;
 }
 
-/* Beautified 95-point mode (proportion, type hierarchy, OKLCH harmony, light & space) */
+/* Beautified 95-point mode */
 .specimen-95 {
-  background: #F6F2EA;
+  background: #F5F1E8;
   color: #161614;
   padding: clamp(1.75rem, 4vw, 3rem);
-  background-image: radial-gradient(circle at 88% 12%, rgba(200, 62, 43, 0.06), transparent 46%);
+  background-image: radial-gradient(circle at 88% 12%, rgba(200, 62, 43, 0.07), transparent 46%);
 }
 
 .specimen-95 .s95-kicker {
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
   color: var(--vermilion);
-  font-weight: 600;
+  font-weight: 500;
   margin: 0 0 0.65rem;
 }
 
 .specimen-95 h4 {
   margin: 0 0 0.85rem;
-  font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 3vw, 2.25rem);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  font-weight: 900;
   line-height: 1.22;
   max-width: 24em;
 }
 
 .specimen-95 .s95-lead {
   margin: 0 0 1.8rem;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   color: var(--ink-muted);
   max-width: 36em;
   line-height: 1.75;
@@ -786,15 +1073,15 @@ textarea:focus-visible {
 }
 
 .specimen-95 .s95-item-label {
-  font-family: var(--font-sans);
-  font-size: 0.76rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   color: var(--ink-muted);
   margin-bottom: 0.3rem;
 }
 
 .specimen-95 .s95-item-val {
-  font-family: var(--font-serif);
-  font-size: 1.08rem;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
   font-weight: 700;
   color: var(--ink);
   margin-bottom: 0.35rem;
@@ -820,21 +1107,21 @@ textarea:focus-visible {
   background: var(--ink);
   color: var(--paper);
   padding: 0.62rem 1.3rem;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.86rem;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
 }
 
 .specimen-95 .s95-meta {
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
   color: var(--ink-muted);
 }
 
 .lab-diff {
   margin-top: 1.25rem;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--pine-hairline);
   padding-top: 1rem;
 }
 
@@ -844,18 +1131,18 @@ textarea:focus-visible {
   align-items: baseline;
   gap: 0.75rem;
   flex-wrap: wrap;
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   margin-bottom: 0.85rem;
 }
 
 .diff-badge {
-  font-weight: 600;
-  color: var(--vermilion);
+  font-weight: 500;
+  color: var(--vermilion-bright);
 }
 
 .diff-metric {
-  color: var(--ink-muted);
+  color: var(--pine-muted);
 }
 
 .diff-list {
@@ -865,14 +1152,14 @@ textarea:focus-visible {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.65rem 1.4rem;
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: rgba(242, 236, 225, 0.88);
 }
 
 .diff-list li {
   padding-left: 0.75rem;
-  border-left: 2px solid var(--hairline-strong);
+  border-left: 2px solid var(--pine-hairline-strong);
 }
 
 /* --------------------------------------------------------------------------
@@ -917,21 +1204,21 @@ textarea:focus-visible {
 }
 
 .atlas-row-num {
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-family: var(--font-subhead);
+  font-size: 1.1rem;
   font-weight: 800;
   color: var(--vermilion);
 }
 
 .atlas-row-title {
-  font-family: var(--font-serif);
-  font-size: 1.08rem;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
   font-weight: 700;
   display: block;
 }
 
 .atlas-row-sub {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.82rem;
   color: var(--ink-muted);
   display: block;
@@ -939,8 +1226,8 @@ textarea:focus-visible {
 }
 
 .atlas-row-tag {
-  font-family: var(--font-sans);
-  font-size: 0.76rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   color: var(--ink-muted);
 }
 
@@ -951,24 +1238,24 @@ textarea:focus-visible {
 }
 
 .detail-issue {
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
   color: var(--vermilion);
   margin: 0 0 0.4rem;
 }
 
 .detail-title {
   margin: 0 0 0.35rem;
-  font-family: var(--font-serif);
-  font-size: 1.6rem;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 900;
 }
 
 .detail-en {
   margin: 0 0 1.1rem;
+  font-family: var(--font-display);
   font-style: italic;
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: var(--ink-muted);
 }
 
@@ -977,20 +1264,20 @@ textarea:focus-visible {
   padding: 0.75rem 0.95rem;
   background: var(--paper);
   border-left: 2px solid var(--vermilion);
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   font-weight: 600;
 }
 
 .detail-summary {
   margin: 0 0 1.25rem;
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   color: var(--ink-soft);
 }
 
 .detail-highlights {
   margin: 0 0 1.4rem;
   padding-left: 1.15rem;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.86rem;
   color: var(--ink-soft);
 }
@@ -1005,6 +1292,7 @@ textarea:focus-visible {
 .card-studio-wrap {
   border-top: 1.5px solid var(--ink);
   padding-top: 2.5rem;
+  margin-bottom: 3.5rem;
 }
 
 .studio-head {
@@ -1024,7 +1312,7 @@ textarea:focus-visible {
 
 .control-label {
   display: block;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--ink);
@@ -1046,11 +1334,11 @@ textarea:focus-visible {
 
 .studio-input {
   width: 100%;
-  font-family: var(--font-serif);
-  font-size: 0.96rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   padding: 0.65rem 0.8rem;
   border: 1px solid var(--hairline-strong);
-  background: var(--paper);
+  background: #FAF7F0;
   color: var(--ink);
   resize: vertical;
 }
@@ -1080,7 +1368,7 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.88rem;
   font-weight: 600;
   padding: 0.68rem 1.25rem;
@@ -1111,12 +1399,11 @@ textarea:focus-visible {
 }
 
 .action-feedback {
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   color: var(--vermilion);
 }
 
-/* Gallery Monograph Shareable Card */
 .manifesto-card {
   background: var(--paper);
   border: 1px solid var(--ink);
@@ -1132,7 +1419,7 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background-image: linear-gradient(180deg, rgba(237, 230, 216, 0.35), rgba(246, 242, 234, 0));
+  background-image: linear-gradient(180deg, rgba(237, 230, 216, 0.45), rgba(245, 241, 232, 0));
 }
 
 .mc-top {
@@ -1143,8 +1430,8 @@ textarea:focus-visible {
 }
 
 .mc-issue {
-  font-family: var(--font-sans);
-  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   color: var(--ink-muted);
 }
@@ -1157,17 +1444,17 @@ textarea:focus-visible {
   height: 2.5rem;
   border: 1.5px solid var(--vermilion);
   color: var(--vermilion);
-  font-family: var(--font-serif);
-  font-size: 0.82rem;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 900;
   letter-spacing: 0.06em;
   flex-shrink: 0;
 }
 
 .mc-quote {
   margin: 2rem 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 2.4vw, 1.68rem);
   font-weight: 700;
   line-height: 1.65;
   color: var(--ink);
@@ -1182,14 +1469,134 @@ textarea:focus-visible {
   align-items: baseline;
   gap: 0.75rem;
   flex-wrap: wrap;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   color: var(--ink-muted);
 }
 
 .mc-author {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Zine Action Archive (localStorage Persisted Checklist)
+   -------------------------------------------------------------------------- */
+.action-archive {
+  border-top: 1.5px solid var(--ink);
+  padding-top: 2.5rem;
+}
+
+.archive-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+.archive-status {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.archive-counter {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--vermilion);
+}
+
+.btn-ghost-reset {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  background: transparent;
+  color: var(--ink-muted);
+  border: 1px solid var(--hairline-strong);
+  padding: 0.38rem 0.7rem;
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.btn-ghost-reset:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.archive-progress-track {
+  height: 4px;
+  background: var(--paper-deep);
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.archive-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--vermilion);
+  transition: width 220ms ease;
+}
+
+.archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.archive-item {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.archive-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 0.95rem 0.5rem;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.archive-label:hover {
+  background: var(--paper-warm);
+}
+
+.archive-checkbox {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.25rem;
+  accent-color: var(--vermilion);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.archive-index {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-top: 0.22rem;
+  flex-shrink: 0;
+}
+
+.archive-text {
+  font-size: 0.95rem;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.archive-item.is-done .archive-text {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+.archive-hand-note {
+  margin: 1rem 0 0;
+  font-family: var(--font-hand);
+  font-size: 1.38rem;
+  color: var(--vermilion);
+  min-height: 1.8rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -1209,13 +1616,13 @@ textarea:focus-visible {
 
 .colophon-title {
   margin: 0 0 0.5rem;
-  font-size: 1.15rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
   font-weight: 700;
 }
 
 .colophon-intro {
   margin: 0 0 1rem;
-  font-family: var(--font-sans);
   color: var(--ink-muted);
   font-size: 0.84rem;
 }
@@ -1223,7 +1630,6 @@ textarea:focus-visible {
 .source-list {
   margin: 0;
   padding-left: 1.25rem;
-  font-family: var(--font-sans);
   font-size: 0.82rem;
   line-height: 1.7;
   color: var(--ink-soft);
@@ -1244,12 +1650,12 @@ textarea:focus-visible {
 
 .colophon-meta h3 {
   margin: 0 0 0.7rem;
-  font-size: 1.05rem;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
 }
 
 .colophon-meta p {
   margin: 0 0 0.7rem;
-  font-family: var(--font-sans);
   font-size: 0.84rem;
   color: var(--ink-soft);
 }
@@ -1258,6 +1664,8 @@ textarea:focus-visible {
   display: flex;
   gap: 0.6rem;
   flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -1266,6 +1674,7 @@ textarea:focus-visible {
 @media (max-width: 900px) {
   .hero-grid,
   .essay-two-col,
+  .why-editorial-grid,
   .ew-grid,
   .split-ledger,
   .atlas-directory,
@@ -1280,12 +1689,17 @@ textarea:focus-visible {
 
   .trio-item {
     border-right: none;
-    border-bottom: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--pine-hairline);
     padding: 1.35rem 0;
   }
 
   .trio-item:last-child {
     border-bottom: none;
+  }
+
+  .specimen-tilt,
+  .zine-polaroid {
+    transform: none;
   }
 }
 
@@ -1304,8 +1718,8 @@ textarea:focus-visible {
   }
 
   .va-shell-nav {
-    font-size: 0.8rem;
-    gap: 0.3rem;
+    font-size: 0.76rem;
+    gap: 0.25rem;
   }
 
   .atlas-row {
@@ -1325,6 +1739,11 @@ textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .specimen-tilt,
+  .zine-polaroid {
+    transform: none;
   }
 
   *,

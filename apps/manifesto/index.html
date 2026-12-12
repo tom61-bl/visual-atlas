@@ -7,10 +7,19 @@
   <meta name="description" content="Visual Atlas 卷首特辑：古今中西美学坐标谱、无用之用反差实验、五卷全刊总录与个人美的宣言卡。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Long+Cang&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/manifesto.css">
 </head>
 <body>
+  <!-- Subtle Fixed Archival Paper Grain Overlay (feTurbulence) -->
+  <svg class="paper-grain" aria-hidden="true" focusable="false">
+    <filter id="zine-paper-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#zine-paper-noise)" />
+  </svg>
+
   <a class="skip-link" href="#main-content">跳至正文</a>
 
   <header class="va-shell-header" aria-label="Visual Atlas 系列导航">
@@ -33,13 +42,14 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Spread -->
-    <section class="hero" aria-labelledby="hero-title">
+    <!-- Spread 00: Hero (Archival Paper #F5F1E8 + Oversized Bleed 00) -->
+    <section class="hero spread-paper" aria-labelledby="hero-title">
+      <div class="bleed-backdrop bleed-hero" aria-hidden="true">00</div>
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="hero-seal-row">
             <span class="seal-stamp" aria-label="卷首零零">卷首<br>零零</span>
-            <p class="hero-meta">Visual Atlas 导言卷 · 开源互动视觉美学丛书</p>
+            <p class="hero-meta">ISSUE 00 · Visual Atlas 导言卷 · 独立刊物版</p>
           </div>
           <h1 id="hero-title" class="hero-title">美的宣言</h1>
           <p class="hero-en" lang="en">Manifesto of Beauty</p>
@@ -49,49 +59,60 @@
           <p class="hero-lead">
             在翻开字形、色彩、光影与品牌解剖之前，我们先停下来回答一个更底层的问题：当世界已经被效率工具与算法信息塞满，我们为什么还要为一个字距、一抹灰阶、三分留白较真？
           </p>
+          <p class="editor-margin-note">
+            <svg class="hand-arrow" viewBox="0 0 56 26" aria-hidden="true">
+              <path d="M 3 19 C 16 4, 34 4, 49 13 M 41 6 L 50 13 L 40 19" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>编者手记：整套五卷丛书，都从这一页的「无用」开始。</span>
+          </p>
           <nav class="chapter-jump" aria-label="本卷目录">
-            <a href="#ch-what">一、美到底是什么</a>
-            <a href="#ch-why">二、为什么美这么重要</a>
-            <a href="#ch-utility">三、工作与生活里的美</a>
-            <a href="#ch-useless">四、无用而用，为之大用</a>
-            <a href="#ch-atlas">五、全刊总录与宣言卡</a>
+            <a href="#ch-what">01 美到底是什么</a>
+            <a href="#ch-why">02 为什么美这么重要</a>
+            <a href="#ch-utility">03 工作与生活里的美</a>
+            <a href="#ch-useless">04 无用而用，为之大用</a>
+            <a href="#ch-atlas">05 全刊总录与行动档案</a>
           </nav>
         </div>
 
-        <figure class="hero-plate" aria-label="东西方美学几何与留白图示">
+        <figure class="hero-plate specimen-tilt" aria-label="东西方美学几何与留白图示">
           <svg viewBox="0 0 420 500" role="img" aria-label="西方黄金比例网格与东方圆相留白的叠合图版">
-            <rect x="14" y="14" width="392" height="472" fill="#F6F2EA" stroke="#161614" stroke-width="1"/>
+            <rect x="14" y="14" width="392" height="472" fill="#F5F1E8" stroke="#161614" stroke-width="1"/>
             <rect x="24" y="24" width="372" height="452" fill="none" stroke="rgba(22,22,20,0.22)" stroke-width="0.75"/>
-            <!-- Western golden-section construction lines -->
             <line x1="24" y1="303" x2="396" y2="303" stroke="rgba(22,22,20,0.18)" stroke-width="0.75" stroke-dasharray="3 4"/>
             <line x1="254" y1="24" x2="254" y2="476" stroke="rgba(22,22,20,0.18)" stroke-width="0.75" stroke-dasharray="3 4"/>
             <rect x="64" y="72" width="292" height="231" fill="none" stroke="rgba(22,22,20,0.28)" stroke-width="0.9"/>
             <rect x="254" y="72" width="102" height="102" fill="none" stroke="rgba(22,22,20,0.2)" stroke-width="0.75"/>
             <path d="M 64 303 A 231 231 0 0 1 295 72" fill="none" stroke="#161614" stroke-width="1.15" opacity="0.55"/>
-            <!-- Eastern enso / breathing void -->
             <circle cx="204" cy="242" r="108" fill="none" stroke="#161614" stroke-width="8" stroke-linecap="round" stroke-dasharray="610 74" opacity="0.88"/>
             <circle cx="204" cy="242" r="108" fill="none" stroke="#161614" stroke-width="2" stroke-dasharray="220 460" transform="rotate(35 204 242)" opacity="0.35"/>
-            <!-- Focal vermilion seal point at golden intersection -->
             <rect x="241" y="290" width="26" height="26" fill="#C83E2B"/>
-            <text x="254" y="307" text-anchor="middle" fill="#F6F2EA" font-size="11" font-family="Noto Serif SC, serif" font-weight="700">美</text>
-            <!-- Quiet archival annotations -->
-            <text x="42" y="54" fill="#524F48" font-size="10.5" font-family="Inter, sans-serif">PLATE 00</text>
+            <text x="254" y="307" text-anchor="middle" fill="#F5F1E8" font-size="11" font-family="Noto Serif SC, serif" font-weight="700">美</text>
+            <!-- Hand-drawn editorial pointer inside plate -->
+            <path d="M 318 356 Q 288 344 271 321" fill="none" stroke="#C83E2B" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M 271 329 L 270 320 L 279 323" fill="none" stroke="#C83E2B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="322" y="366" fill="#C83E2B" font-size="12" font-family="Long Cang, cursive">交汇点</text>
+            <text x="42" y="54" fill="#524F48" font-size="10" font-family="JetBrains Mono, monospace">PLATE 00 / 4:5</text>
             <text x="378" y="54" text-anchor="end" fill="#524F48" font-size="10.5" font-family="Noto Serif SC, serif">比例与留白</text>
-            <text x="42" y="454" fill="#524F48" font-size="10" font-family="Inter, sans-serif">1 : 1.618 / ORDER</text>
+            <text x="42" y="454" fill="#524F48" font-size="9.5" font-family="JetBrains Mono, monospace">1 : 1.618 / ORDER</text>
             <text x="378" y="454" text-anchor="end" fill="#524F48" font-size="10" font-family="Noto Serif SC, serif">虚实相生 / VOID</text>
           </svg>
           <figcaption class="plate-caption">
-            图版 00：西方的黄金分割线与东方的圆相留白落于同一张纸面，交汇处即为秩序与呼吸的平衡点。
+            <span class="caption-tick">FIG. 00</span>
+            西方的黄金分割线与东方的圆相留白落于同一张纸面，交汇处即为秩序与呼吸的平衡点。
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Chapter I: What is Beauty -->
-    <section id="ch-what" class="chapter">
+    <!-- Spread 01: What is Beauty (Warm Paper #F5F1E8 + Oversized Bleed 美) -->
+    <section id="ch-what" class="chapter spread-paper">
+      <div class="bleed-backdrop bleed-right" aria-hidden="true">美</div>
       <div class="container">
         <div class="chapter-head">
-          <span class="chapter-num">第一章</span>
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 01</span>
+            <span class="chapter-sub-en" lang="en">East &amp; West Coordinates</span>
+          </div>
           <h2 class="chapter-title">美到底是什么</h2>
           <p class="chapter-dek">两千五百年来，东西方思想家从完全相反的起点出发，最后却在同一个路口相遇。</p>
         </div>
@@ -119,7 +140,8 @@
         <div id="east-west-atlas" class="interactive-stage" aria-labelledby="ew-heading">
           <div class="stage-bar">
             <div>
-              <h3 id="ew-heading" class="stage-title">交互实验一：中西古今美学坐标谱</h3>
+              <span class="stage-tick">INTERACTIVE LAB 01</span>
+              <h3 id="ew-heading" class="stage-title">中西古今美学坐标谱</h3>
               <p class="stage-desc">切换四个时代坐标，对照东方「气韵、留白、物我合一」与西方「比例、理性、形式秩序」的同题异答。</p>
             </div>
             <div class="era-tabs" role="tablist" aria-label="美学时代坐标">
@@ -171,42 +193,61 @@
       </div>
     </section>
 
-    <!-- Chapter II: Why Beauty Matters -->
-    <section id="ch-why" class="chapter chapter-tinted">
+    <!-- Spread 02: Why Beauty Matters (Full-Bleed Deep Pine #162620) -->
+    <section id="ch-why" class="chapter spread-pine">
+      <div class="bleed-backdrop bleed-left bleed-on-dark" aria-hidden="true">02</div>
       <div class="container">
         <div class="chapter-head">
-          <span class="chapter-num">第二章</span>
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 02</span>
+            <span class="chapter-sub-en" lang="en">The Brain's Order Radar</span>
+          </div>
           <h2 class="chapter-title">为什么美这么重要</h2>
           <p class="chapter-dek">审美绝非闲情逸致。它是大脑在混沌世界里识别秩序、安全与尊严的底层雷达。</p>
         </div>
 
-        <div class="essay-narrow">
-          <p>
-            很多人把追求美误解为小资情调，以为那是吃饱穿暖之后才配谈论的附加题。神经科学与认知心理学给出了完全不同的答案。
-          </p>
-          <p>
-            一九九五年，日立设计中心的黑须正明与鹿村香织测试了二十六种自动取款机界面。结果让工程师大吃一惊：在功能完全一致的前提下，视觉上更协调的界面，被用户一致评价为「更好用、更可靠」。认知科学家 Donald Norman 后来在《情感化设计》中把这一现象概括为「审美可用性效应」：好看的东西确实更好用。因为清晰的视觉结构降低了大脑的处理阻力，带来认知流畅度，进而触发正向情绪，让人在面对复杂任务时更有耐心与创造力。
-          </p>
-          <p>
-            反过来看，粗制滥造的界面、密不透风的幻灯片、刺眼失衡的配色，每一秒都在暗中消耗你的工作记忆。审美力决定了你能不能在信息噪音与平庸模板的轰炸中，守住自己的注意力与判断力。
-          </p>
+        <div class="why-editorial-grid">
+          <div class="essay-narrow">
+            <p>
+              很多人把追求美误解为小资情调，以为那是吃饱穿暖之后才配谈论的附加题。神经科学与认知心理学给出了完全不同的答案。
+            </p>
+            <p>
+              一九九五年，日立设计中心的黑须正明与鹿村香织测试了二十六种自动取款机界面。结果让工程师大吃一惊：在功能完全一致的前提下，视觉上更协调的界面，被用户一致评价为「更好用、更可靠」。认知科学家 Donald Norman 后来在《情感化设计》中把这一现象概括为「审美可用性效应」：好看的东西确实更好用。因为清晰的视觉结构降低了大脑的处理阻力，带来认知流畅度，进而触发正向情绪，让人在面对复杂任务时更有耐心与创造力。
+            </p>
+            <p>
+              反过来看，粗制滥造的界面、密不透风的幻灯片、刺眼失衡的配色，每一秒都在暗中消耗你的工作记忆。审美力决定了你能不能在信息噪音与平庸模板的轰炸中，守住自己的注意力与判断力。
+            </p>
+          </div>
+          <aside class="pine-marginalia" aria-label="神经美学数据旁注">
+            <div class="metric-callout">
+              <span class="metric-num">26</span>
+              <span class="metric-unit">ATM 界面样本 · 1995</span>
+              <p class="metric-note">日立实验证明：视觉和谐度与用户感知易用性的相关系数高达 0.59，远高于真实操作步数。</p>
+            </div>
+            <p class="editor-margin-note on-dark">
+              <svg class="hand-arrow" viewBox="0 0 56 26" aria-hidden="true">
+                <path d="M 4 6 C 14 22, 34 22, 50 11 M 41 9 L 51 11 L 45 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>好看从不虚浮，它在替大脑省电。</span>
+            </p>
+          </aside>
         </div>
 
         <div class="monograph-trio" aria-label="美的三层底层作用">
           <article class="trio-item">
-            <span class="trio-index">一</span>
+            <span class="trio-index">01</span>
             <h3>识别秩序的雷达</h3>
             <p>视觉皮层在几百毫秒内就能分辨混沌与结构。清晰的比例与克制的留白让大脑瞬间确认安全与可靠，大幅降低理解门槛。</p>
             <p class="trio-cite">依据：认知流畅度与 Semir Zeki 神经美学 mOFC 奖赏机制研究</p>
           </article>
           <article class="trio-item">
-            <span class="trio-index">二</span>
+            <span class="trio-index">02</span>
             <h3>抵抗噪音的滤网</h3>
             <p>当短视频特效与廉价广告都在比拼谁更喧哗，审美敏感度就是一道免疫系统。它让你一眼看穿浮夸的堆砌，把时间留给真正经得起细看的作品。</p>
             <p class="trio-cite">依据：Dieter Rams 好设计十原则与注意力稀缺规律</p>
           </article>
           <article class="trio-item">
-            <span class="trio-index">三</span>
+            <span class="trio-index">03</span>
             <h3>守护尊严的底线</h3>
             <p>即便预算有限、工具寻常，依然愿意把文档排得舒朗、把桌面理得清净，是在用行动宣告：人活在日常里，值得被认真而体面地对待。</p>
             <p class="trio-cite">依据：朱光潜《谈美》人生艺术化与柳宗悦日常器物观</p>
@@ -215,11 +256,14 @@
       </div>
     </section>
 
-    <!-- Chapter III: Beauty in Work and Life -->
-    <section id="ch-utility" class="chapter">
+    <!-- Spread 03: Beauty in Work and Life (Warm Paper #F5F1E8 + Tilted Archival Specimen) -->
+    <section id="ch-utility" class="chapter spread-paper">
       <div class="container">
         <div class="chapter-head">
-          <span class="chapter-num">第三章</span>
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 03</span>
+            <span class="chapter-sub-en" lang="en">Craft at Work, Rhythm in Life</span>
+          </div>
           <h2 class="chapter-title">美对工作与生活的真实作用</h2>
           <p class="chapter-dek">从一份提案的阅读完成率，到傍晚书桌上的一盏暖灯，美每天都在默默改写结果。</p>
         </div>
@@ -271,16 +315,42 @@
                 </dd>
               </div>
             </dl>
+
+            <!-- Micro-tilted Polaroid / Archival Specimen Frame -->
+            <figure class="zine-polaroid" aria-label="日常留白标本卡片">
+              <div class="polaroid-frame">
+                <svg viewBox="0 0 320 200" role="img" aria-label="桌面三分留白与日光斜影示意标本">
+                  <rect width="320" height="200" fill="#EAE2D2"/>
+                  <polygon points="0,0 175,0 92,200 0,200" fill="#F7F3EA"/>
+                  <circle cx="212" cy="112" r="34" fill="none" stroke="#161614" stroke-width="1.5"/>
+                  <ellipse cx="222" cy="138" rx="34" ry="8" fill="rgba(22,22,20,0.12)"/>
+                  <rect x="44" y="64" width="76" height="96" fill="#F5F1E8" stroke="#161614" stroke-width="1"/>
+                  <line x1="56" y1="84" x2="108" y2="84" stroke="#161614" stroke-width="1" opacity="0.5"/>
+                  <line x1="56" y1="98" x2="98" y2="98" stroke="#161614" stroke-width="1" opacity="0.35"/>
+                  <circle cx="104" cy="142" r="5" fill="#C83E2B"/>
+                  <text x="16" y="24" fill="#524F48" font-size="9" font-family="JetBrains Mono, monospace">SPECIMEN 03 · 16:10</text>
+                  <text x="304" y="186" text-anchor="end" fill="#524F48" font-size="9" font-family="JetBrains Mono, monospace">VOID RATIO 62%</text>
+                </svg>
+              </div>
+              <figcaption class="polaroid-caption">
+                <span class="polaroid-hand">书桌留出三分空白，下午的光才落得进来。</span>
+                <span class="polaroid-tick">ARCHIVE · DAILY RHYTHM</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter IV: Utility of the Useless -->
-    <section id="ch-useless" class="chapter chapter-tinted">
+    <!-- Spread 04: Utility of the Useless (Full-Bleed Deep Pine #162620 Lab Spread) -->
+    <section id="ch-useless" class="chapter spread-pine">
+      <div class="bleed-backdrop bleed-right bleed-on-dark" aria-hidden="true">用</div>
       <div class="container">
         <div class="chapter-head">
-          <span class="chapter-num">第四章</span>
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 04</span>
+            <span class="chapter-sub-en" lang="en">The Highest Utility of the Useless</span>
+          </div>
           <h2 class="chapter-title">无用而用，为之大用</h2>
           <p class="chapter-dek">庄子说「人皆知有用之用，而莫知无用之用也」。在今天的产品与内容世界，这句话依然一针见血。</p>
         </div>
@@ -292,16 +362,20 @@
           <p>
             可为什么用户会在三秒内关掉它？因为所有人都用同一套六十分的功利算计去抢夺注意力时，画面就变成了一场刺耳的菜市场叫卖。真正能拉开十倍差距的，恰恰是那些看起来「没法直接算账」的无用功夫：删掉一半修饰词、多留四成空白、校准中英混排的字距、让色彩与光影轻声退后一步。
           </p>
-          <p>
-            亲手切一下下面的开关，用眼睛直接感受六十分与九十五分之间，到底隔着哪几条「无用」的线。
+          <p class="editor-margin-note on-dark">
+            <svg class="hand-arrow" viewBox="0 0 56 26" aria-hidden="true">
+              <path d="M 4 5 C 18 5, 28 18, 49 18 M 41 11 L 50 18 L 40 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>亲手切一下开关，眼睛比理论更诚实。</span>
           </p>
         </div>
 
         <!-- Interactive 2: Useless Utility Contrast Lab -->
-        <div id="useless-lab" class="interactive-stage" aria-labelledby="lab-heading">
+        <div id="useless-lab" class="interactive-stage stage-on-pine" aria-labelledby="lab-heading">
           <div class="stage-bar lab-bar">
             <div>
-              <h3 id="lab-heading" class="stage-title">交互实验二：「无用之用」反差实验</h3>
+              <span class="stage-tick">INTERACTIVE LAB 02</span>
+              <h3 id="lab-heading" class="stage-title">「无用之用」反差实验</h3>
               <p class="stage-desc">完全相同的文字信息，一键切换「60分纯功利版」与「注入比例、字体、色彩、光影的美化版」。</p>
             </div>
 
@@ -333,11 +407,15 @@
       </div>
     </section>
 
-    <!-- Chapter V: Master Index & Manifesto Card -->
-    <section id="ch-atlas" class="chapter">
+    <!-- Spread 05: Master Index, Manifesto Card & Zine Action Archive (Warm Paper #F5F1E8) -->
+    <section id="ch-atlas" class="chapter spread-paper">
+      <div class="bleed-backdrop bleed-left" aria-hidden="true">05</div>
       <div class="container">
         <div class="chapter-head">
-          <span class="chapter-num">第五章</span>
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 05</span>
+            <span class="chapter-sub-en" lang="en">Master Index, Manifesto Card &amp; Action Archive</span>
+          </div>
           <h2 class="chapter-title">Visual Atlas 全刊总录</h2>
           <p class="chapter-dek">从「为什么美」到「字、色、光、品牌」，五卷构成一套完整的视觉素养地图。</p>
         </div>
@@ -355,6 +433,7 @@
         <!-- Interactive 3B: Manifesto Card Studio -->
         <div id="ch-card" class="card-studio-wrap">
           <div class="studio-head">
+            <span class="stage-tick">INTERACTIVE LAB 03</span>
             <h3 class="stage-title">生成我的美的宣言卡</h3>
             <p class="stage-desc">挑一句与你共鸣的宣言，或写下你自己的审美信条，加盖一枚印章，导出高清书签海报分享。</p>
           </div>
@@ -411,6 +490,28 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Zine Action Archive (localStorage persisted) -->
+        <div id="action-archive" class="action-archive" aria-labelledby="archive-heading">
+          <div class="archive-head">
+            <div>
+              <span class="stage-tick">ZINE ACTION ARCHIVE · LOCALSTORAGE</span>
+              <h3 id="archive-heading" class="stage-title">行动档案馆：把美带回今天</h3>
+              <p class="stage-desc">勾选进度会自动保存在当前浏览器。做完一件，算给日常赢回一寸秩序。</p>
+            </div>
+            <div class="archive-status">
+              <span class="archive-counter" id="archive-counter">0 / 5 已归档</span>
+              <button type="button" class="btn-ghost-reset" id="btn-reset-archive">重置档案</button>
+            </div>
+          </div>
+
+          <div class="archive-progress-track" aria-hidden="true">
+            <div class="archive-progress-fill" id="archive-progress-fill"></div>
+          </div>
+
+          <ul class="archive-list" id="archive-list"></ul>
+          <p class="archive-hand-note" id="archive-hand-note" aria-live="polite"></p>
         </div>
       </div>
     </section>

@@ -1,15 +1,24 @@
 :root {
-  --va-paper: #f6f6f3;
-  --va-paper-elevated: #ffffff;
-  --va-ink: #141517;
-  --va-ink-muted: #52565e;
-  --va-hairline: rgba(20, 21, 23, 0.14);
+  --va-paper: #f5f1e8;
+  --va-paper-elevated: #fbf8f1;
+  --va-pine: #162620;
+  --va-pine-ink: #eef2ec;
+  --va-pine-muted: #b6c4bc;
+  --va-slate: #13161c;
+  --va-ink: #161614;
+  --va-ink-muted: #52534d;
+  --va-hairline: rgba(22, 22, 20, 0.15);
   --va-accent: #1d4ed8;
-  --va-accent-warm: #c83228;
+  --va-accent-warm: #c83e2b;
   --va-pass: #1b6538;
   --va-warn: #9a3b14;
   --va-focus: #1d4ed8;
-  --va-radius: 6px;
+  --va-radius: 4px;
+  --va-font-display: "Instrument Serif", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --va-font-subhead: "Syne", "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+  --va-font-body: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  --va-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --va-font-hand: "Caveat", "Long Cang", cursive;
 }
 
 .va-shell-header {

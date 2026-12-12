@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AtlasShellHeader, SourcePanel } from "@visual-atlas/design-system";
 import {
   buildRoundedRectPath,
@@ -48,7 +48,7 @@ const TETRALOGY_ISSUES: IssueVolume[] = [
     shortTag: "01 字",
     title: "字体志",
     englishTitle: "Type Atlas",
-    accent: "#141517",
+    accent: "#161614",
     hook: "宋体横画末端的顿角是雕版刻刀留下的刹车痕；一份严肃契约套上圆体字，信任感在半秒内归零。",
     labs: [
       "字形解剖放大镜：中宫红框、衬脚切线与视觉重心十字线实时透视",
@@ -93,7 +93,7 @@ const TETRALOGY_ISSUES: IssueVolume[] = [
     shortTag: "04 品牌",
     title: "品牌美学语言解剖",
     englishTitle: "Brand Anatomy",
-    accent: "#C83228",
+    accent: "#C83E2B",
     hook: "山寨界面一眼假，病根藏在圆规画出的生硬圆角、失配的内外嵌套间距与脏灰暗色背景里。",
     labs: [
       "真蓝图 SVG 工程透视：在 Apple、Linear、Braun 标本卡上叠印曲率与像素标尺",
@@ -113,7 +113,69 @@ const HUE_SPECIMENS = [
   { name: "紫 305°", hslHue: 288, oklchHue: 312 },
 ];
 
+interface ArchiveAction {
+  id: string;
+  issue: string;
+  title: string;
+  note: string;
+}
+
+const ACTION_ARCHIVE_ITEMS: ArchiveAction[] = [
+  {
+    id: "manifesto-diff",
+    issue: "ISSUE 00",
+    title: "在《美的宣言》切换一次 60 分功利排版与 95 分美学排版",
+    note: "体会留白与比例带来的信任感落差",
+  },
+  {
+    id: "oklch-check",
+    issue: "ISSUE 02",
+    title: "用 OKLCH 检查手头项目的按钮色阶，拉平不同色相的感知亮度",
+    note: "杜绝黄色刺眼、蓝色下沉的 HSL 陷阱",
+  },
+  {
+    id: "type-measure",
+    issue: "ISSUE 01",
+    title: "把正在写的文档或网页正文行宽收紧到中文 28–38 字 / 英文 55–70 字符",
+    note: "减少换行扫视疲劳",
+  },
+  {
+    id: "rembrandt-lamp",
+    issue: "ISSUE 03",
+    title: "视频会议或自拍时把台灯移到侧前方 45° 高位，避开正面平光与底光",
+    note: "用一盏灯找回立体骨相",
+  },
+  {
+    id: "concentric-radius",
+    issue: "ISSUE 04",
+    title: "核对卡片嵌套圆角是否满足 R_outer = R_inner + Padding",
+    note: "消除山寨界面的生硬视觉割裂",
+  },
+  {
+    id: "vote-issue-05",
+    issue: "ROADMAP",
+    title: "前往 GitHub 为 Issue 05（版式 / 构图 / 动效）投出一票",
+    note: "决定下一卷互动实验的方向",
+  },
+];
+
+const ARCHIVE_STORAGE_KEY = "visual-atlas:portal-action-archive-v1";
+
 type ProofTab = "oklch" | "squircle" | "light";
+
+function loadArchiveState(): Record<string, boolean> {
+  try {
+    const raw = window.localStorage.getItem(ARCHIVE_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") {
+      return parsed as Record<string, boolean>;
+    }
+  } catch {
+    // Ignore storage errors in restricted browsing contexts
+  }
+  return {};
+}
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<ProofTab>("oklch");
@@ -131,13 +193,35 @@ export default function App() {
   const [fillPower, setFillPower] = useState(25);
   const [kelvin, setKelvin] = useState(3800);
 
+  // Zine Action Archive persisted in localStorage
+  const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>(loadArchiveState);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(checkedMap));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [checkedMap]);
+
+  const toggleArchiveItem = (id: string) => {
+    setCheckedMap((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const resetArchive = () => {
+    setCheckedMap({});
+  };
+
+  const completedCount = ACTION_ARCHIVE_ITEMS.filter((item) => checkedMap[item.id]).length;
+  const completedPct = Math.round((completedCount / ACTION_ARCHIVE_ITEMS.length) * 100);
+
   // Compute Tab 1 Swatches via @visual-atlas/visual-engine
   const swatches = HUE_SPECIMENS.map((spec) => {
     const hex = useOklchMode
       ? oklchToHex(targetOklchL, 0.145, spec.oklchHue)
       : hslToHex(spec.hslHue, 88, 50);
     const measuredOklch = hexToOklch(hex);
-    const ink = pickReadableText(hex, "#141517", "#FFFFFF");
+    const ink = pickReadableText(hex, "#161614", "#FFFFFF");
     const contrast = evaluateContrast(ink, hex);
     return {
       ...spec,
@@ -187,405 +271,466 @@ export default function App() {
 
   return (
     <div className="portal-shell">
+      {/* Subtle Fixed SVG feTurbulence Paper Grain Overlay */}
+      <svg className="zine-grain-overlay" aria-hidden="true">
+        <filter id="va-paper-grain">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.78"
+            numOctaves="3"
+            stitchTiles="stitch"
+          />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#va-paper-grain)" />
+      </svg>
+
       <AtlasShellHeader current="portal" />
 
-      <main className="portal-main">
-        <section className="portal-hero" aria-label="Visual Atlas 核心介绍与实时实验台">
-          <div>
-            <p className="portal-kicker">
-              开源互动视觉美学五卷本 · 00 宣言 · 01 字 · 02 色 · 03 光 · 04 品牌
-            </p>
-            <h1 className="portal-headline">
-              把审美直觉拆成亲手可测的光学与几何
-            </h1>
-            <p className="portal-lead">
-              从卷首《美的宣言》追问「无用而用，为之大用」出发，到字形、色彩、布光与品牌几何四卷实战。为什么两个亮度同为 50% 的按钮摆在一起像设计事故？为什么山寨圆角在反光边缘断了腰？打开浏览器，亲手拖动滑块验证答案。
-            </p>
+      <main>
+        {/* Spread 1: Warm Archival Paper Masthead */}
+        <section className="zine-spread zine-spread--paper" aria-label="Visual Atlas 刊首与导览">
+          <span className="zine-bleed-word" aria-hidden="true">
+            VISUAL ATLAS
+          </span>
+          <div className="zine-inner hero-spread-grid">
+            <div>
+              <p className="portal-kicker">
+                INDEPENDENT VISUAL MONOGRAPH · 00 宣言 · 01 字 · 02 色 · 03 光 · 04 品牌
+              </p>
+              <h1 className="portal-headline">把审美直觉拆成亲手可测的光学与几何</h1>
+              <p className="portal-lead">
+                从卷首《美的宣言》追问「无用而用，为之大用」出发，到字形、色彩、布光与品牌几何四卷实战。为什么两个亮度同为
+                50% 的按钮摆在一起像设计事故？为什么山寨圆角在反光边缘断了腰？打开浏览器，亲手拖动滑块验证答案。
+              </p>
 
-            <div className="portal-cta-row">
-              <a
-                href={MANIFESTO_ISSUE.liveHref}
-                target="_blank"
-                rel="noreferrer"
-                className="portal-btn-primary"
-              >
-                先读 00 《美的宣言》
-              </a>
-              <a href="#issues" className="portal-btn-secondary">
-                浏览全五卷互动特辑
-              </a>
-              <a
-                href="https://github.com/tom61-bl/visual-atlas"
-                target="_blank"
-                rel="noreferrer"
-                className="portal-btn-secondary"
-              >
-                GitHub 源码与引擎
-              </a>
-            </div>
-
-            <div className="portal-quick-strip" aria-label="直达全五卷在线特辑">
-              {[MANIFESTO_ISSUE, ...TETRALOGY_ISSUES].map((issue) => (
+              <div className="portal-cta-row">
                 <a
-                  key={issue.num}
-                  href={issue.liveHref}
+                  href={MANIFESTO_ISSUE.liveHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="portal-quick-chip"
+                  className="portal-btn-primary"
                 >
-                  <span className="portal-quick-num">{issue.num}</span>
-                  <span>{issue.title}</span>
+                  先读 00 《美的宣言》
                 </a>
-              ))}
+                <a href="#proof-bench" className="portal-btn-secondary">
+                  3 秒进入实时实验台
+                </a>
+                <a
+                  href="https://github.com/tom61-bl/visual-atlas"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="portal-btn-secondary"
+                >
+                  GitHub 源码
+                </a>
+              </div>
+
+              <div className="portal-quick-strip" aria-label="直达全五卷在线特辑">
+                {[MANIFESTO_ISSUE, ...TETRALOGY_ISSUES].map((issue) => (
+                  <a
+                    key={issue.num}
+                    href={issue.liveHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="portal-quick-chip"
+                  >
+                    <span className="portal-quick-num">{issue.num}</span>
+                    <span>{issue.title}</span>
+                  </a>
+                ))}
+              </div>
             </div>
+
+            <figure className="specimen-polaroid" style={{ margin: 0 }}>
+              <div className="specimen-plate">
+                <span className="specimen-plate-stamp">PLATE 00 / ARCHIVAL EDITION</span>
+                <p className="specimen-plate-quote">无用而用，为之大用。</p>
+                <span className="specimen-plate-sub">
+                  OKLCH · WCAG 2.2 / APCA · 1/d² OPTICS · G2 SUPERELLIPSE
+                </span>
+              </div>
+              <figcaption className="specimen-caption">
+                <span>五卷互动特辑 · 零依赖数学引擎</span>
+                <span className="specimen-caption-hand">编辑批注：别背口诀，动手拉滑块</span>
+              </figcaption>
+            </figure>
           </div>
-
-          <section className="proof-bench" aria-label="3秒视觉引擎实验台">
-            <div className="proof-tabs" role="tablist" aria-label="切换引擎实验">
-              <button
-                type="button"
-                role="tab"
-                className="proof-tab"
-                aria-selected={activeTab === "oklch"}
-                onClick={() => setActiveTab("oklch")}
-              >
-                02 色 · OKLCH 亮度失真
-              </button>
-              <button
-                type="button"
-                role="tab"
-                className="proof-tab"
-                aria-selected={activeTab === "squircle"}
-                onClick={() => setActiveTab("squircle")}
-              >
-                04 品牌 · G2 连续曲率
-              </button>
-              <button
-                type="button"
-                role="tab"
-                className="proof-tab"
-                aria-selected={activeTab === "light"}
-                onClick={() => setActiveTab("light")}
-              >
-                03 光 · 平方反比衰减
-              </button>
-            </div>
-
-            {activeTab === "oklch" && (
-              <div className="proof-body" role="tabpanel">
-                <div className="proof-toolbar">
-                  <p className="proof-caption">
-                    {useOklchMode
-                      ? `已切至 OKLCH 统一感知亮度：五色感知亮度差压至 ${spreadPercent}%`
-                      : `当前为 HSL 固定 L=50%：黄色刺眼、蓝色下沉，感知亮度落差高达 ${spreadPercent}%`}
-                  </p>
-                  <button
-                    type="button"
-                    className="proof-toggle-btn"
-                    data-active={String(useOklchMode)}
-                    onClick={() => setUseOklchMode((prev) => !prev)}
-                  >
-                    {useOklchMode ? "切回 HSL L=50% 看翻车" : "一键切到 OKLCH 拉平亮度"}
-                  </button>
-                </div>
-
-                <div className="swatch-matrix">
-                  {swatches.map((s) => (
-                    <div
-                      key={s.name}
-                      className="swatch-cell"
-                      style={{ background: s.hex, color: s.ink }}
-                    >
-                      <span className="swatch-name">{s.name}</span>
-                      <div className="swatch-meta">
-                        <div>{s.hex}</div>
-                        <div>{s.ratio.toFixed(1)}:1</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="lightness-meter-row" aria-label="各色相实测人眼感知亮度">
-                  {swatches.map((s) => (
-                    <div key={s.name} className="lightness-bar-wrap">
-                      <div>L {Math.round(s.measuredL * 100)}%</div>
-                      <div className="lightness-track">
-                        <div
-                          className="lightness-fill"
-                          style={{ width: `${Math.round(s.measuredL * 100)}%` }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="control-grid">
-                  <label className="control-label">
-                    <span>
-                      OKLCH 目标感知亮度：<strong>{Math.round(targetOklchL * 100)}%</strong>
-                    </span>
-                    <input
-                      type="range"
-                      min={0.45}
-                      max={0.82}
-                      step={0.01}
-                      value={targetOklchL}
-                      onChange={(e) => {
-                        setTargetOklchL(Number(e.target.value));
-                        setUseOklchMode(true);
-                      }}
-                    />
-                  </label>
-                </div>
-              </div>
-            )}
-
-            {activeTab === "squircle" && (
-              <div className="proof-body" role="tabpanel">
-                <div className="proof-toolbar">
-                  <p className="proof-caption">
-                    红色实线为超椭圆连续曲率路径，蓝色虚线为传统 CSS 圆规圆角（G1 切线突变）。
-                  </p>
-                </div>
-
-                <div className="blueprint-stage">
-                  <svg
-                    viewBox="0 0 220 204"
-                    className="blueprint-svg"
-                    role="img"
-                    aria-label="G2 连续曲率超椭圆与 G1 标准圆规圆角工程对比图"
-                  >
-                    <defs>
-                      <pattern id="va-grid" width="16" height="16" patternUnits="userSpaceOnUse">
-                        <path
-                          d="M 16 0 L 0 0 0 16"
-                          fill="none"
-                          stroke="rgba(20,21,23,0.07)"
-                          strokeWidth="0.75"
-                        />
-                      </pattern>
-                    </defs>
-                    <rect width="220" height="204" fill="url(#va-grid)" />
-
-                    {/* Tangent Entry Guide Line */}
-                    <line
-                      x1={boxX + boxSize - cornerRadius}
-                      y1={6}
-                      x2={boxX + boxSize - cornerRadius}
-                      y2={boxY + cornerRadius}
-                      stroke="rgba(29, 78, 216, 0.45)"
-                      strokeWidth="1"
-                      strokeDasharray="3 3"
-                    />
-                    <circle
-                      cx={boxX + boxSize - cornerRadius}
-                      cy={boxY}
-                      r="3"
-                      fill="#1D4ED8"
-                    />
-                    <text
-                      x={Math.max(8, boxX + boxSize - cornerRadius - 42)}
-                      y={13}
-                      fontSize="9.5"
-                      fill="#1D4ED8"
-                      fontFamily="ui-monospace, monospace"
-                    >
-                      切线起点
-                    </text>
-
-                    {/* G1 Standard Circular Rounded Rect */}
-                    <path
-                      d={g1Path}
-                      fill="none"
-                      stroke="#1D4ED8"
-                      strokeWidth="1.6"
-                      strokeDasharray="4 3"
-                    />
-
-                    {/* G2 Continuous Superellipse Squircle */}
-                    <path
-                      d={g2Path}
-                      fill="rgba(200, 50, 40, 0.06)"
-                      stroke="#C83228"
-                      strokeWidth="2.2"
-                    />
-                  </svg>
-
-                  <div className="blueprint-readouts">
-                    <div className="readout-box">
-                      <div className="readout-label">连续性等级</div>
-                      <div className="readout-val">
-                        {cornerMetrics.continuity === "G2"
-                          ? "G2 曲率连续 (κ₀ = 0)"
-                          : "G1 曲率跳变 (圆规弧)"}
-                      </div>
-                    </div>
-                    <div className="readout-box">
-                      <div className="readout-label">直线衔接处曲率 κ₀</div>
-                      <div className="readout-val">
-                        {cornerMetrics.entryCurvature.toFixed(4)} /px
-                      </div>
-                    </div>
-                    <div className="readout-box">
-                      <div className="readout-label">45° 肩部外扩偏移量</div>
-                      <div className="readout-val">
-                        +{cornerMetrics.diagonalApexDeltaPx.toFixed(2)} px
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="control-grid">
-                  <label className="control-label">
-                    <span>
-                      超椭圆指数 n：<strong>{exponent.toFixed(1)}</strong>（2.0 为圆规弧）
-                    </span>
-                    <input
-                      type="range"
-                      min={2}
-                      max={6}
-                      step={0.1}
-                      value={exponent}
-                      onChange={(e) => setExponent(Number(e.target.value))}
-                    />
-                  </label>
-                  <label className="control-label">
-                    <span>
-                      圆角半径 R：<strong>{cornerRadius} px</strong>
-                    </span>
-                    <input
-                      type="range"
-                      min={28}
-                      max={82}
-                      step={2}
-                      value={cornerRadius}
-                      onChange={(e) => setCornerRadius(Number(e.target.value))}
-                    />
-                  </label>
-                </div>
-              </div>
-            )}
-
-            {activeTab === "light" && (
-              <div className="proof-body proof-body-dark" role="tabpanel">
-                <div className="proof-toolbar">
-                  <p className="proof-caption">
-                    灯距翻倍时照度跌至四分之一（损失 2 档曝光），辅光比例决定面部暗部戏剧张力。
-                  </p>
-                </div>
-
-                <div className="darkroom-stage">
-                  <div className="darkroom-orb-frame">
-                    <div
-                      aria-label="实时光照球体标本"
-                      style={{
-                        width: 74,
-                        height: 74,
-                        borderRadius: "50%",
-                        background: `radial-gradient(circle at 32% 30%, ${lightHex} 0%, rgba(210,185,140,${Math.min(0.95, falloff.relativeIntensity * 0.9 + 0.12)}) 42%, rgba(28,26,24,${Math.max(0.88, 1 - fillPower / 180)}) 78%, #070809 100%)`,
-                        boxShadow: `0 12px 24px rgba(0, 0, 0, 0.75)`,
-                      }}
-                    />
-                  </div>
-
-                  <div className="darkroom-metrics">
-                    <div className="darkroom-stat">
-                      <div className="darkroom-stat-label">有效照度 (1/d²)</div>
-                      <div className="darkroom-stat-val">{falloff.percentOfReference}%</div>
-                    </div>
-                    <div className="darkroom-stat">
-                      <div className="darkroom-stat-label">曝光衰减档位</div>
-                      <div className="darkroom-stat-val">
-                        {falloff.stopsDelta > 0 ? `+${falloff.stopsDelta}` : falloff.stopsDelta} 档
-                      </div>
-                    </div>
-                    <div className="darkroom-stat">
-                      <div className="darkroom-stat-label">主辅光比 Key:Fill</div>
-                      <div className="darkroom-stat-val">{ratio.label}</div>
-                    </div>
-                    <div className="darkroom-stat">
-                      <div className="darkroom-stat-label">影调气质 · {kelvin}K</div>
-                      <div className="darkroom-stat-val">{moodLabel[ratio.mood]}</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="control-grid">
-                  <label className="control-label">
-                    <span>
-                      主光距离 d：<strong>{distanceM.toFixed(1)} m</strong>
-                    </span>
-                    <input
-                      type="range"
-                      min={1}
-                      max={4}
-                      step={0.1}
-                      value={distanceM}
-                      onChange={(e) => setDistanceM(Number(e.target.value))}
-                    />
-                  </label>
-                  <label className="control-label">
-                    <span>
-                      辅光强度 Fill：<strong>{fillPower}%</strong>
-                    </span>
-                    <input
-                      type="range"
-                      min={8}
-                      max={90}
-                      step={2}
-                      value={fillPower}
-                      onChange={(e) => setFillPower(Number(e.target.value))}
-                    />
-                  </label>
-                  <label className="control-label">
-                    <span>
-                      光源色温：<strong>{kelvin}K</strong>
-                    </span>
-                    <input
-                      type="range"
-                      min={2200}
-                      max={9000}
-                      step={200}
-                      value={kelvin}
-                      onChange={(e) => setKelvin(Number(e.target.value))}
-                    />
-                  </label>
-                </div>
-              </div>
-            )}
-          </section>
         </section>
 
-        {/* Five-Part Index: Issue 00 Opening Manifesto + Issues 01-04 */}
-        <section id="issues" aria-label="Visual Atlas 五卷特辑总录">
-          <div className="section-header">
-            <h2 className="section-title">全五卷特辑总录</h2>
-            <p className="section-sub">卷首 00 宣言定调审美底层逻辑，01 至 04 四卷逐层拆解视觉工程</p>
-          </div>
+        {/* Spread 2: Full-Bleed Deep Pine Optical Proof Bench */}
+        <section
+          id="proof-bench"
+          className="zine-spread zine-spread--pine"
+          aria-label="3秒视觉引擎实验台"
+        >
+          <span className="zine-bleed-word" aria-hidden="true">
+            OPTICS LAB
+          </span>
+          <div className="zine-inner">
+            <div className="spread-head">
+              <div>
+                <p className="section-eyebrow">LIVE PROOF BENCH · @VISUAL-ATLAS/VISUAL-ENGINE</p>
+                <h2 className="section-title">3 秒实测：色彩、曲率与光照物理</h2>
+                <p className="section-sub">
+                  以下三组实时实验直接调用开源核心引擎计算，所有读数均可单测复现。
+                </p>
+              </div>
+              <div className="zine-marginalia">
+                <svg className="zine-hand-arrow" viewBox="0 0 42 24" aria-hidden="true">
+                  <path d="M2 6 C14 4, 24 10, 36 18 M30 18 L37 18 L35 11" />
+                </svg>
+                <span>先点一下黄色和蓝色，看 HSL 怎么翻车</span>
+              </div>
+            </div>
 
-          <article
-            className="issue-card manifesto-feature"
-            style={{ borderTop: `4px solid ${MANIFESTO_ISSUE.accent}` }}
-          >
-            <div className="manifesto-feature-body">
+            <div className="proof-bench">
+              <div className="proof-tabs" role="tablist" aria-label="切换引擎实验">
+                <button
+                  type="button"
+                  role="tab"
+                  className="proof-tab"
+                  aria-selected={activeTab === "oklch"}
+                  onClick={() => setActiveTab("oklch")}
+                >
+                  02 色 · OKLCH 亮度失真
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  className="proof-tab"
+                  aria-selected={activeTab === "squircle"}
+                  onClick={() => setActiveTab("squircle")}
+                >
+                  04 品牌 · G2 连续曲率
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  className="proof-tab"
+                  aria-selected={activeTab === "light"}
+                  onClick={() => setActiveTab("light")}
+                >
+                  03 光 · 平方反比衰减
+                </button>
+              </div>
+
+              {activeTab === "oklch" && (
+                <div className="proof-body" role="tabpanel">
+                  <div className="proof-toolbar">
+                    <p className="proof-caption">
+                      {useOklchMode
+                        ? `已切至 OKLCH 统一感知亮度：五色感知亮度差压至 ${spreadPercent}%`
+                        : `当前为 HSL 固定 L=50%：黄色刺眼、蓝色下沉，感知亮度落差高达 ${spreadPercent}%`}
+                    </p>
+                    <button
+                      type="button"
+                      className="proof-toggle-btn"
+                      data-active={String(useOklchMode)}
+                      onClick={() => setUseOklchMode((prev) => !prev)}
+                    >
+                      {useOklchMode ? "切回 HSL L=50% 看翻车" : "一键切到 OKLCH 拉平亮度"}
+                    </button>
+                  </div>
+
+                  <div className="swatch-matrix">
+                    {swatches.map((s) => (
+                      <div
+                        key={s.name}
+                        className="swatch-cell"
+                        style={{ background: s.hex, color: s.ink }}
+                      >
+                        <span className="swatch-name">{s.name}</span>
+                        <div className="swatch-meta">
+                          <div>{s.hex}</div>
+                          <div>{s.ratio.toFixed(1)}:1</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="lightness-meter-row" aria-label="各色相实测人眼感知亮度">
+                    {swatches.map((s) => (
+                      <div key={s.name} className="lightness-bar-wrap">
+                        <div>L {Math.round(s.measuredL * 100)}%</div>
+                        <div className="lightness-track">
+                          <div
+                            className="lightness-fill"
+                            style={{ width: `${Math.round(s.measuredL * 100)}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="control-grid">
+                    <label className="control-label">
+                      <span>
+                        OKLCH 目标感知亮度：<strong>{Math.round(targetOklchL * 100)}%</strong>
+                      </span>
+                      <input
+                        type="range"
+                        min={0.45}
+                        max={0.82}
+                        step={0.01}
+                        value={targetOklchL}
+                        onChange={(e) => {
+                          setTargetOklchL(Number(e.target.value));
+                          setUseOklchMode(true);
+                        }}
+                      />
+                    </label>
+                  </div>
+                </div>
+              )}
+
+              {activeTab === "squircle" && (
+                <div className="proof-body" role="tabpanel">
+                  <div className="proof-toolbar">
+                    <p className="proof-caption">
+                      红色实线为超椭圆连续曲率路径，蓝色虚线为传统 CSS 圆规圆角（G1 切线突变）。
+                    </p>
+                  </div>
+
+                  <div className="blueprint-stage">
+                    <svg
+                      viewBox="0 0 220 204"
+                      className="blueprint-svg"
+                      role="img"
+                      aria-label="G2 连续曲率超椭圆与 G1 标准圆规圆角工程对比图"
+                    >
+                      <defs>
+                        <pattern id="va-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+                          <path
+                            d="M 16 0 L 0 0 0 16"
+                            fill="none"
+                            stroke="rgba(22,22,20,0.08)"
+                            strokeWidth="0.75"
+                          />
+                        </pattern>
+                      </defs>
+                      <rect width="220" height="204" fill="url(#va-grid)" />
+
+                      <line
+                        x1={boxX + boxSize - cornerRadius}
+                        y1={6}
+                        x2={boxX + boxSize - cornerRadius}
+                        y2={boxY + cornerRadius}
+                        stroke="rgba(29, 78, 216, 0.45)"
+                        strokeWidth="1"
+                        strokeDasharray="3 3"
+                      />
+                      <circle
+                        cx={boxX + boxSize - cornerRadius}
+                        cy={boxY}
+                        r="3"
+                        fill="#1D4ED8"
+                      />
+                      <text
+                        x={Math.max(8, boxX + boxSize - cornerRadius - 42)}
+                        y={13}
+                        fontSize="9.5"
+                        fill="#1D4ED8"
+                        fontFamily="JetBrains Mono, monospace"
+                      >
+                        切线起点
+                      </text>
+
+                      <path
+                        d={g1Path}
+                        fill="none"
+                        stroke="#1D4ED8"
+                        strokeWidth="1.6"
+                        strokeDasharray="4 3"
+                      />
+                      <path
+                        d={g2Path}
+                        fill="rgba(200, 62, 43, 0.08)"
+                        stroke="#C83E2B"
+                        strokeWidth="2.2"
+                      />
+                    </svg>
+
+                    <div className="blueprint-readouts">
+                      <div className="readout-box">
+                        <div className="readout-label">连续性等级</div>
+                        <div className="readout-val">
+                          {cornerMetrics.continuity === "G2"
+                            ? "G2 曲率连续 (κ₀ = 0)"
+                            : "G1 曲率跳变 (圆规弧)"}
+                        </div>
+                      </div>
+                      <div className="readout-box">
+                        <div className="readout-label">直线衔接处曲率 κ₀</div>
+                        <div className="readout-val">
+                          {cornerMetrics.entryCurvature.toFixed(4)} /px
+                        </div>
+                      </div>
+                      <div className="readout-box">
+                        <div className="readout-label">45° 肩部外扩偏移量</div>
+                        <div className="readout-val">
+                          +{cornerMetrics.diagonalApexDeltaPx.toFixed(2)} px
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="control-grid">
+                    <label className="control-label">
+                      <span>
+                        超椭圆指数 n：<strong>{exponent.toFixed(1)}</strong>（2.0 为圆规弧）
+                      </span>
+                      <input
+                        type="range"
+                        min={2}
+                        max={6}
+                        step={0.1}
+                        value={exponent}
+                        onChange={(e) => setExponent(Number(e.target.value))}
+                      />
+                    </label>
+                    <label className="control-label">
+                      <span>
+                        圆角半径 R：<strong>{cornerRadius} px</strong>
+                      </span>
+                      <input
+                        type="range"
+                        min={28}
+                        max={82}
+                        step={2}
+                        value={cornerRadius}
+                        onChange={(e) => setCornerRadius(Number(e.target.value))}
+                      />
+                    </label>
+                  </div>
+                </div>
+              )}
+
+              {activeTab === "light" && (
+                <div className="proof-body" role="tabpanel">
+                  <div className="proof-toolbar">
+                    <p className="proof-caption">
+                      灯距翻倍时照度跌至四分之一（损失 2 档曝光），辅光比例决定面部暗部戏剧张力。
+                    </p>
+                  </div>
+
+                  <div className="darkroom-stage">
+                    <div className="darkroom-orb-frame">
+                      <div
+                        aria-label="实时光照球体标本"
+                        style={{
+                          width: 76,
+                          height: 76,
+                          borderRadius: "50%",
+                          background: `radial-gradient(circle at 32% 30%, ${lightHex} 0%, rgba(210,185,140,${Math.min(0.95, falloff.relativeIntensity * 0.9 + 0.12)}) 42%, rgba(28,26,24,${Math.max(0.88, 1 - fillPower / 180)}) 78%, #070809 100%)`,
+                          boxShadow: "0 12px 24px rgba(0, 0, 0, 0.75)",
+                        }}
+                      />
+                    </div>
+
+                    <div className="darkroom-metrics">
+                      <div className="darkroom-stat">
+                        <div className="darkroom-stat-label">有效照度 (1/d²)</div>
+                        <div className="darkroom-stat-val">{falloff.percentOfReference}%</div>
+                      </div>
+                      <div className="darkroom-stat">
+                        <div className="darkroom-stat-label">曝光衰减档位</div>
+                        <div className="darkroom-stat-val">
+                          {falloff.stopsDelta > 0 ? `+${falloff.stopsDelta}` : falloff.stopsDelta} 档
+                        </div>
+                      </div>
+                      <div className="darkroom-stat">
+                        <div className="darkroom-stat-label">主辅光比 Key:Fill</div>
+                        <div className="darkroom-stat-val">{ratio.label}</div>
+                      </div>
+                      <div className="darkroom-stat">
+                        <div className="darkroom-stat-label">影调气质 · {kelvin}K</div>
+                        <div className="darkroom-stat-val">{moodLabel[ratio.mood]}</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="control-grid">
+                    <label className="control-label">
+                      <span>
+                        主光距离 d：<strong>{distanceM.toFixed(1)} m</strong>
+                      </span>
+                      <input
+                        type="range"
+                        min={1}
+                        max={4}
+                        step={0.1}
+                        value={distanceM}
+                        onChange={(e) => setDistanceM(Number(e.target.value))}
+                      />
+                    </label>
+                    <label className="control-label">
+                      <span>
+                        辅光强度 Fill：<strong>{fillPower}%</strong>
+                      </span>
+                      <input
+                        type="range"
+                        min={8}
+                        max={90}
+                        step={2}
+                        value={fillPower}
+                        onChange={(e) => setFillPower(Number(e.target.value))}
+                      />
+                    </label>
+                    <label className="control-label">
+                      <span>
+                        光源色温：<strong>{kelvin}K</strong>
+                      </span>
+                      <input
+                        type="range"
+                        min={2200}
+                        max={9000}
+                        step={200}
+                        value={kelvin}
+                        onChange={(e) => setKelvin(Number(e.target.value))}
+                      />
+                    </label>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* Spread 3: Warm Paper Five-Part Curatorial Monograph Index */}
+        <section
+          id="issues"
+          className="zine-spread zine-spread--paper"
+          aria-label="Visual Atlas 五卷特辑总录"
+        >
+          <span className="zine-bleed-word" aria-hidden="true">
+            00—04
+          </span>
+          <div className="zine-inner">
+            <div className="spread-head">
+              <div>
+                <p className="section-eyebrow">CURATORIAL INDEX · FIVE INTERACTIVE VOLUMES</p>
+                <h2 className="section-title">全五卷特辑总录</h2>
+                <p className="section-sub">
+                  卷首 00 宣言定调审美底层逻辑，01 至 04 四卷逐层拆解视觉工程。
+                </p>
+              </div>
+              <div className="zine-marginalia">
+                <span>推荐阅读顺序：00 → 01 → 02 → 03 → 04</span>
+              </div>
+            </div>
+
+            <article className="manifesto-broadsheet">
               <div>
                 <div className="issue-top">
-                  <span className="issue-num">
+                  <span className="issue-num-badge" style={{ color: MANIFESTO_ISSUE.accent }}>
                     META-ISSUE {MANIFESTO_ISSUE.num} · {MANIFESTO_ISSUE.shortTag}
                   </span>
                   <span className="issue-en">{MANIFESTO_ISSUE.englishTitle}</span>
                 </div>
-                <h3 className="issue-title manifesto-title">
+                <h3 className="manifesto-title">
                   {MANIFESTO_ISSUE.title}：无用而用，为之大用
                 </h3>
                 <p className="issue-hook">{MANIFESTO_ISSUE.hook}</p>
-              </div>
-              <div>
-                <ul className="issue-labs manifesto-labs">
-                  {MANIFESTO_ISSUE.labs.map((lab) => (
-                    <li key={lab}>{lab}</li>
-                  ))}
-                </ul>
                 <div className="issue-actions">
                   <a
                     href={MANIFESTO_ISSUE.liveHref}
@@ -605,102 +750,190 @@ export default function App() {
                   </a>
                 </div>
               </div>
-            </div>
-          </article>
+              <div>
+                <ul className="issue-labs">
+                  {MANIFESTO_ISSUE.labs.map((lab) => (
+                    <li key={lab}>{lab}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
 
-          <div className="tetralogy-grid">
-            {TETRALOGY_ISSUES.map((issue) => (
-              <article
-                key={issue.num}
-                className="issue-card"
-                style={{ borderTop: `3px solid ${issue.accent}` }}
-              >
-                <div>
-                  <div className="issue-top">
-                    <span className="issue-num">ISSUE {issue.num} · {issue.shortTag}</span>
-                    <span className="issue-en">{issue.englishTitle}</span>
+            <div className="editorial-issue-list">
+              {TETRALOGY_ISSUES.map((issue) => (
+                <article
+                  key={issue.num}
+                  className="editorial-issue-entry"
+                  style={{ borderTopColor: issue.accent }}
+                >
+                  <div>
+                    <div className="issue-top">
+                      <span className="issue-num-badge" style={{ color: issue.accent }}>
+                        ISSUE {issue.num} · {issue.shortTag}
+                      </span>
+                      <span className="issue-en">{issue.englishTitle}</span>
+                    </div>
+                    <h3 className="issue-title">{issue.title}</h3>
+                    <p className="issue-hook">{issue.hook}</p>
+                    <ul className="issue-labs">
+                      {issue.labs.map((lab) => (
+                        <li key={lab}>{lab}</li>
+                      ))}
+                    </ul>
                   </div>
-                  <h3 className="issue-title">{issue.title}</h3>
-                  <p className="issue-hook">{issue.hook}</p>
-                  <ul className="issue-labs">
-                    {issue.labs.map((lab) => (
-                      <li key={lab}>{lab}</li>
-                    ))}
-                  </ul>
-                </div>
 
-                <div className="issue-actions">
-                  <a
-                    href={issue.liveHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="issue-link-live"
-                  >
-                    打开在线特辑
-                  </a>
-                  <a
-                    href={issue.repoHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="issue-link-repo"
-                  >
-                    查看仓库源码
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Monorepo Shared Engine Architecture */}
-        <section aria-label="底层计算引擎与架构">
-          <div className="section-header">
-            <h2 className="section-title">共享计算与校验基础设施</h2>
-            <p className="section-sub">零运行时黑盒依赖，所有公式均可单测复现</p>
-          </div>
-
-          <div className="arch-grid">
-            <div className="arch-card">
-              <div className="arch-pkg">@visual-atlas/visual-engine</div>
-              <p className="arch-desc">
-                纯 TypeScript 视觉数学库：覆盖 sRGB / CIELAB / OKLCH 感知色彩空间转换、WCAG 2.2 与 APCA 对比度、可变字体轴约束、平方反比光照衰减及 G2 超椭圆连续曲率路径生成。
-              </p>
-            </div>
-            <div className="arch-card">
-              <div className="arch-pkg">@visual-atlas/content-schema</div>
-              <p className="arch-desc">
-                结构化章节与学术出处校验器：强制每一卷特辑的核心论断绑定 W3C、CIE、Albers 基金会等一手标准文献，在 CI 中自动拦截无出处内容。
-              </p>
-            </div>
-            <div className="arch-card">
-              <div className="arch-pkg">@visual-atlas/design-system</div>
-              <p className="arch-desc">
-                跨卷共享编辑部组件与设计令牌：包含五卷统一导航栏、实时无障碍对比度徽章、双栏对照实验台与可追溯文献面板。
-              </p>
+                  <div className="issue-actions">
+                    <a
+                      href={issue.liveHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="issue-link-live"
+                    >
+                      打开在线特辑
+                    </a>
+                    <a
+                      href={issue.repoHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="issue-link-repo"
+                    >
+                      查看仓库源码
+                    </a>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Vote for Issue 05 Callout */}
-        <section className="vote-banner" aria-label="下一期特辑投票">
-          <div>
-            <h2 style={{ margin: 0, fontSize: "1.15rem" }}>
-              下一卷你想拆解什么？参与 Issue 05 选题投票
-            </h2>
-            <div className="vote-candidates">
-              <span className="vote-pill">05 版式志 · Layout &amp; Grid</span>
-              <span className="vote-pill">06 构图志 · Composition</span>
-              <span className="vote-pill">07 动效志 · Motion &amp; Spring</span>
+        {/* Spread 4: Deep Slate Shared Engine & Vote */}
+        <section className="zine-spread zine-spread--slate" aria-label="底层计算引擎与下一期投票">
+          <span className="zine-bleed-word" aria-hidden="true">
+            ENGINE
+          </span>
+          <div className="zine-inner">
+            <div className="spread-head">
+              <div>
+                <p className="section-eyebrow">OPEN-SOURCE INFRASTRUCTURE · MONOREPO</p>
+                <h2 className="section-title">共享计算与校验基础设施</h2>
+                <p className="section-sub">零运行时黑盒依赖，所有公式均可单测复现。</p>
+              </div>
+            </div>
+
+            <div className="arch-columns">
+              <div className="arch-column">
+                <div className="arch-pkg">@visual-atlas/visual-engine</div>
+                <p className="arch-desc">
+                  纯 TypeScript 视觉数学库：覆盖 sRGB / CIELAB / OKLCH 感知色彩空间转换、WCAG 2.2
+                  与 APCA 对比度、可变字体轴约束、平方反比光照衰减及 G2 超椭圆连续曲率路径生成。
+                </p>
+              </div>
+              <div className="arch-column">
+                <div className="arch-pkg">@visual-atlas/content-schema</div>
+                <p className="arch-desc">
+                  结构化章节与学术出处校验器：强制每一卷特辑的核心论断绑定 W3C、CIE、Albers
+                  基金会等一手标准文献，在 CI 中自动拦截无出处内容。
+                </p>
+              </div>
+              <div className="arch-column">
+                <div className="arch-pkg">@visual-atlas/design-system</div>
+                <p className="arch-desc">
+                  跨卷共享编辑部组件与设计令牌：包含五卷统一导航栏、实时无障碍对比度徽章、双栏对照实验台与可追溯文献面板。
+                </p>
+              </div>
+            </div>
+
+            <div className="vote-banner" aria-label="下一期特辑投票">
+              <div>
+                <h3 style={{ margin: 0, fontFamily: "var(--va-font-display)", fontSize: "1.45rem" }}>
+                  下一卷你想拆解什么？参与 Issue 05 选题投票
+                </h3>
+                <div className="vote-candidates">
+                  <span className="vote-pill">05 版式志 · Layout &amp; Grid</span>
+                  <span className="vote-pill">06 构图志 · Composition</span>
+                  <span className="vote-pill">07 动效志 · Motion &amp; Spring</span>
+                </div>
+              </div>
+              <a
+                href="https://github.com/tom61-bl/visual-atlas/issues/new?template=vote-next-issue.yml"
+                target="_blank"
+                rel="noreferrer"
+                className="portal-btn-primary"
+              >
+                前往 GitHub 投票提名
+              </a>
             </div>
           </div>
-          <a
-            href="https://github.com/tom61-bl/visual-atlas/issues/new?template=vote-next-issue.yml"
-            target="_blank"
-            rel="noreferrer"
-            className="portal-btn-primary"
-          >
-            前往 GitHub 投票提名
-          </a>
+        </section>
+
+        {/* Spread 5: Warm Paper Zine Action Archive (localStorage Reading Passport) */}
+        <section
+          className="zine-spread zine-spread--paper"
+          aria-label="行动档案馆与阅读护照"
+        >
+          <span className="zine-bleed-word" aria-hidden="true">
+            ARCHIVE
+          </span>
+          <div className="zine-inner">
+            <div className="spread-head">
+              <div>
+                <p className="section-eyebrow">ZINE ACTION ARCHIVE · LOCALSTORAGE PASSPORT</p>
+                <h2 className="section-title">行动档案馆 · 阅读护照</h2>
+                <p className="section-sub">
+                  审美训练靠手不靠背诵。每在真实工作或生活里落地一项，就在这里盖章归档（自动保存在本地浏览器）。
+                </p>
+              </div>
+              <div className="zine-marginalia">
+                <span>进度自动存入 localStorage</span>
+              </div>
+            </div>
+
+            <div className="archive-grid">
+              <ul className="archive-list">
+                {ACTION_ARCHIVE_ITEMS.map((item) => {
+                  const done = Boolean(checkedMap[item.id]);
+                  return (
+                    <li key={item.id} className="archive-item">
+                      <label className="archive-label">
+                        <input
+                          type="checkbox"
+                          className="archive-checkbox"
+                          checked={done}
+                          onChange={() => toggleArchiveItem(item.id)}
+                        />
+                        <span>
+                          <span className="archive-item-title" data-done={String(done)}>
+                            {item.title}
+                          </span>
+                          <span className="archive-item-meta">
+                            {item.issue} · {item.note}
+                          </span>
+                        </span>
+                      </label>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <aside className="archive-passport-card" aria-label="行动归档进度卡">
+                <div className="issue-en">READER PASSPORT STAMP</div>
+                <div className="passport-count">
+                  {completedCount} / {ACTION_ARCHIVE_ITEMS.length}
+                </div>
+                <div className="passport-track" aria-hidden="true">
+                  <div className="passport-fill" style={{ width: `${completedPct}%` }} />
+                </div>
+                <p style={{ margin: "0.4rem 0 0", fontSize: "0.84rem", color: "var(--va-ink-muted)" }}>
+                  {completedCount === ACTION_ARCHIVE_ITEMS.length
+                    ? "全部 6 项视觉实验已归档完成，像素眼已就绪。"
+                    : `已完成 ${completedPct}%，挑一项顺手在今天的项目里试试。`}
+                </p>
+                <button type="button" className="passport-reset" onClick={resetArchive}>
+                  重置归档记录
+                </button>
+              </aside>
+            </div>
+          </div>
         </section>
       </main>
 

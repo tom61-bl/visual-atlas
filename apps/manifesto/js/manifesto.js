@@ -630,7 +630,7 @@
     if (!ctx) return false;
 
     // Archival ivory paper background
-    ctx.fillStyle = "#F6F2EA";
+    ctx.fillStyle = "#F5F1E8";
     ctx.fillRect(0, 0, width, height);
 
     // Subtle warm tonal wash at top
@@ -817,10 +817,137 @@
     syncPreview();
   }
 
+  /* ------------------------------------------------------------------------
+     4. Zine Action Archive (localStorage Persisted Checklist)
+     ------------------------------------------------------------------------ */
+  const ARCHIVE_STORAGE_KEY = "visual-atlas:manifesto:action-archive:v1";
+
+  const ARCHIVE_ACTIONS = [
+    {
+      id: "measure-whitespace",
+      code: "ACT-01",
+      text: "挑一份本周最重要的文档或方案书，把正文行宽收束在 38 字以内，并主动腾出三成留白。",
+    },
+    {
+      id: "clear-visual-noise",
+      code: "ACT-02",
+      text: "清理工作桌面或手机主屏上五个纯制造焦虑与红点噪音的杂物或图标。",
+    },
+    {
+      id: "calm-palette",
+      code: "ACT-03",
+      text: "把常用表格或演示文稿里一处刺眼的纯红、纯蓝，替换成低饱和暖灰与深墨色。",
+    },
+    {
+      id: "psychical-distance",
+      code: "ACT-04",
+      text: "今天停下三分钟，带着朱光潜所说的心理距离，安静凝视窗外光影或手边一只日常器物。",
+    },
+    {
+      id: "open-issue-01",
+      code: "ACT-05",
+      text: "带着「字形如何改写语气」的问题，翻开丛书下一卷《01 字研室》。",
+    },
+  ];
+
+  function loadArchiveState() {
+    try {
+      const raw = window.localStorage.getItem(ARCHIVE_STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (_err) {
+      return {};
+    }
+  }
+
+  function saveArchiveState(state) {
+    try {
+      window.localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(state));
+    } catch (_err) {
+      // Ignore storage quota or private-mode restriction
+    }
+  }
+
+  function initActionArchive() {
+    const listEl = document.getElementById("archive-list");
+    const counterEl = document.getElementById("archive-counter");
+    const fillEl = document.getElementById("archive-progress-fill");
+    const noteEl = document.getElementById("archive-hand-note");
+    const resetBtn = document.getElementById("btn-reset-archive");
+    if (!listEl || !counterEl || !fillEl || !noteEl) return;
+
+    let checkedMap = loadArchiveState();
+
+    function updateProgress() {
+      const total = ARCHIVE_ACTIONS.length;
+      const doneCount = ARCHIVE_ACTIONS.filter((a) => Boolean(checkedMap[a.id])).length;
+      counterEl.textContent = `${doneCount} / ${total} 已归档`;
+      fillEl.style.width = `${Math.round((doneCount / total) * 100)}%`;
+
+      if (doneCount === 0) {
+        noteEl.textContent = "编者注：先挑最小的一件动手，秩序感会自己蔓延开来。";
+      } else if (doneCount < total) {
+        noteEl.textContent = `已替今天赢回 ${doneCount} 寸清爽与秩序，继续保持。`;
+      } else {
+        noteEl.textContent = "全部归档完成。你已经用行动签下了自己的美的宣言。";
+      }
+    }
+
+    function renderList() {
+      listEl.innerHTML = "";
+      ARCHIVE_ACTIONS.forEach((action) => {
+        const isDone = Boolean(checkedMap[action.id]);
+        const li = document.createElement("li");
+        li.className = "archive-item" + (isDone ? " is-done" : "");
+
+        const label = document.createElement("label");
+        label.className = "archive-label";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "archive-checkbox";
+        checkbox.checked = isDone;
+        checkbox.addEventListener("change", () => {
+          checkedMap[action.id] = checkbox.checked;
+          li.classList.toggle("is-done", checkbox.checked);
+          saveArchiveState(checkedMap);
+          updateProgress();
+        });
+
+        const code = document.createElement("span");
+        code.className = "archive-index";
+        code.textContent = action.code;
+
+        const text = document.createElement("span");
+        text.className = "archive-text";
+        text.textContent = action.text;
+
+        label.appendChild(checkbox);
+        label.appendChild(code);
+        label.appendChild(text);
+        li.appendChild(label);
+        listEl.appendChild(li);
+      });
+      updateProgress();
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        checkedMap = {};
+        saveArchiveState(checkedMap);
+        renderList();
+      });
+    }
+
+    renderList();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initEastWestExplorer();
     initUselessLab();
     initMasterIndex();
     initCardStudio();
+    initActionArchive();
   });
 })();

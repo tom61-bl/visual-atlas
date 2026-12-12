@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "license": "MIT",
-  "description": "Shared editorial UI primitives for the Visual Atlas trilogy (ContrastBadge, ComparisonStage, SourcePanel, AtlasShellHeader).",
+  "description": "Shared editorial UI primitives for the Visual Atlas tetralogy (AtlasShellHeader, ContrastBadge, ComparisonStage, SourcePanel).",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {

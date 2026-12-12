@@ -95,3 +95,24 @@ export function computeSphereShading(
     terminator: Math.abs(ndotl) < 0.08,
   };
 }
+
+/**
+ * Compute inverse-square law illuminance falloff (E ∝ 1 / d²) relative to a reference distance.
+ */
+export function computeInverseSquareFalloff(
+  distanceMeters: number,
+  referenceDistanceMeters = 1
+): {
+  relativeIntensity: number;
+  percentOfReference: number;
+  stopsDelta: number;
+} {
+  const d = Math.max(0.1, distanceMeters);
+  const d0 = Math.max(0.1, referenceDistanceMeters);
+  const raw = Math.pow(d0 / d, 2);
+  return {
+    relativeIntensity: Number(raw.toFixed(4)),
+    percentOfReference: Number((raw * 100).toFixed(1)),
+    stopsDelta: Number(Math.log2(raw).toFixed(2)),
+  };
+}

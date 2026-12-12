@@ -1,0 +1,42 @@
+{
+  "id": "brand-anatomy",
+  "name": "品牌美学语言解剖",
+  "englishName": "Brand Anatomy",
+  "tagline": "把高级感还原为可测量的连续曲率、同心间距与暗色阶梯。",
+  "codeLicense": "MIT",
+  "contentLicense": "CC-BY-SA-4.0",
+  "chapters": [
+    {
+      "id": "g2-curvature-geometry",
+      "number": "01",
+      "title": "G2 连续曲率与同心圆角",
+      "subtitle": "Superellipse Curvature & Concentric Padding",
+      "summary": "在工程蓝图透视层下测量超椭圆与传统圆规圆角的切线曲率变化，验证外圆角等于内圆角加内边距的视觉秩序。",
+      "updatedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "W3C CSS Backgrounds and Borders Level 4: corner-shape superellipse",
+          "href": "https://www.w3.org/TR/css-backgrounds-4/"
+        },
+        {
+          "label": "Apple Human Interface Guidelines: Foundations & Layout",
+          "href": "https://developer.apple.com/design/human-interface-guidelines"
+        }
+      ]
+    },
+    {
+      "id": "industrial-grid-and-surface",
+      "number": "02",
+      "title": "工业网格与材质层级",
+      "subtitle": "Industrial Proportions & Surface Hierarchy",
+      "summary": "解剖 Braun、Teenage Engineering、Linear 与 Stripe 的网格模数、1px 高光描边与克制的色彩信号分配。",
+      "updatedAt": "2026-12-11",
+      "sources": [
+        {
+          "label": "Vitsœ: Dieter Rams — Ten Principles for Good Design",
+          "href": "https://www.vitsoe.com/gb/about/good-design"
+        }
+      ]
+    }
+  ]
+}

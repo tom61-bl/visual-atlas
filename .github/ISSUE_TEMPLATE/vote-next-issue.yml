@@ -1,0 +1,41 @@
+name: 🗳️ 下一期特辑投票 / Vote for Issue 05
+description: 为 Visual Atlas 下一期互动视觉美学特辑投票或提名你想体验的实验室
+title: "[Vote Issue 05] "
+labels: ["issue-vote", "roadmap"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢参与 **Visual Atlas** 下一期选题投票！
+        你可以从三个候选方向中任选其一，或直接提名你最想拆解的视觉难题。
+
+  - type: dropdown
+    id: candidate
+    attributes:
+      label: 你最期待的下一期主题 / Pick your next issue
+      description: 选择一个方向，高票选题将优先排期制作。
+      options:
+        - "05 版式志 · Layout & Grid（瑞士网格、信息层级与留白呼吸）"
+        - "06 构图志 · Composition（视觉重量平衡、引导线与镜头裁剪）"
+        - "07 动效志 · Motion & Spring（弹簧阻尼物理曲线与微交互反馈）"
+        - "其他自定义主题 / Custom Topic"
+    validations:
+      required: true
+
+  - type: textarea
+    id: pain_point
+    attributes:
+      label: 你在真实工作或生活里遇到的视觉痛点 / Real-world visual pain point
+      description: 例如：做 PPT 或后台页面时总是感觉拥挤、弹窗动效看着发飘等。
+      placeholder: "我平时最头疼的场景是..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: lab_idea
+    attributes:
+      label: 最想在浏览器里亲手玩的互动实验 / Dream interactive lab
+      description: 选填。描述一个你希望拖动滑块就能瞬间看懂的对照实验。
+      placeholder: "希望有一个实时对比工具，能够..."
+    validations:
+      required: false

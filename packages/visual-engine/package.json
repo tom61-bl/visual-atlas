@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "license": "MIT",
-  "description": "Pure TypeScript computational engine for color spaces (sRGB/HSL/CIELAB/OKLCH), WCAG 2.2 & APCA contrast, variable font axes, and lighting physics.",
+  "description": "Zero-dependency TypeScript computational engine for OKLCH/CIELAB color spaces, WCAG 2.2 & APCA contrast, variable font axes, lighting physics, and G2 superellipse squircle geometry.",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {

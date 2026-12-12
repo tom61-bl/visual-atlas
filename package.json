@@ -2,7 +2,7 @@
   "name": "visual-atlas",
   "version": "0.1.0",
   "private": true,
-  "description": "Visual Atlas — 视觉美学互动科普开源平台（字研室 Type Atlas · 好色之徒 Chromatic Atlas · 光影志 Light & Shadow）",
+  "description": "Visual Atlas · 开源互动视觉美学丛书（00 美的宣言 · 01 字体志 · 02 色彩志 · 03 光影志 · 04 品牌美学语言解剖）",
   "license": "MIT",
   "packageManager": "pnpm@10.33.4",
   "engines": {

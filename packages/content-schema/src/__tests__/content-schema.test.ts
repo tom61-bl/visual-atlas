@@ -29,6 +29,56 @@ describe("@visual-atlas/content-schema", () => {
 
     expect(valid.id).toBe("chromatic-atlas");
     expect(valid.chapters).toHaveLength(1);
+
+    const brandValid = validateAtlasManifest({
+      id: "brand-anatomy",
+      name: "品牌美学语言解剖",
+      englishName: "Brand Anatomy",
+      tagline: "拆解顶级品牌的曲率几何、色阶秩序与工业比例。",
+      codeLicense: "MIT",
+      contentLicense: "CC-BY-SA-4.0",
+      chapters: [
+        {
+          id: "g2-curvature-and-proportions",
+          number: "01",
+          title: "连续曲率与同心圆角几何",
+          summary: "对比 G2 超椭圆连续曲率与传统圆规圆角在切线衔接处的光学差异。",
+          updatedAt: "2026-12-11",
+          sources: [
+            {
+              label: "W3C CSS Backgrounds and Borders Module Level 4: corner-shape",
+              href: "https://www.w3.org/TR/css-backgrounds-4/",
+            },
+          ],
+        },
+      ],
+    });
+    expect(brandValid.id).toBe("brand-anatomy");
+
+    const manifestoValid = validateAtlasManifest({
+      id: "manifesto",
+      name: "美的宣言",
+      englishName: "Manifesto of Beauty",
+      tagline: "古今中西美学坐标谱与无用之大用。",
+      codeLicense: "MIT",
+      contentLicense: "CC-BY-SA-4.0",
+      chapters: [
+        {
+          id: "uselessness-as-highest-utility",
+          number: "00",
+          title: "无用而用，为之大用",
+          summary: "从庄子与康德出发，论证审美克制为何是拉开十倍产品差距的底层杠杆。",
+          updatedAt: "2026-12-12",
+          sources: [
+            {
+              label: "Immanuel Kant: Critique of the Power of Judgment (Stanford Encyclopedia of Philosophy)",
+              href: "https://plato.stanford.edu/entries/kant-aesthetics/",
+            },
+          ],
+        },
+      ],
+    });
+    expect(manifestoValid.id).toBe("manifesto");
   });
 
   it("rejects chapters missing traceable sources or invalid dates", () => {

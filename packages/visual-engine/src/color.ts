@@ -123,6 +123,12 @@ export function srgbToLinear(channel255: number): number {
   return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
 }
 
+export function linearToSrgb(linear: number): number {
+  const c = clamp(linear, 0, 1);
+  const encoded = c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+  return clamp(encoded * 255, 0, 255);
+}
+
 /** Convert sRGB hex to CIELAB (D65 reference white). */
 export function hexToLab(hex: string): Lab {
   const { r, g, b } = hexToRgb(hex);
@@ -170,6 +176,62 @@ export function hexToOklch(hex: string): OKLCH {
     c: Number(C.toFixed(4)),
     h: Number(H.toFixed(1)),
   };
+}
+
+function oklchToLinearRgb(lVal: number, cVal: number, hDeg: number): { lr: number; lg: number; lb: number } {
+  const rad = ((((hDeg % 360) + 360) % 360) * Math.PI) / 180;
+  const a = cVal * Math.cos(rad);
+  const b = cVal * Math.sin(rad);
+
+  const l_ = lVal + 0.3963377774 * a + 0.2158037573 * b;
+  const m_ = lVal - 0.1055613458 * a - 0.0638541728 * b;
+  const s_ = lVal - 0.0894841775 * a - 1.291485548 * b;
+
+  const l = l_ * l_ * l_;
+  const m = m_ * m_ * m_;
+  const s = s_ * s_ * s_;
+
+  return {
+    lr: 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    lg: -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    lb: -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  };
+}
+
+/**
+ * Convert perceptual OKLCH to sRGB hex while preserving lightness L and hue H
+ * via chroma gamut reduction when the requested chroma exceeds sRGB bounds.
+ */
+export function oklchToHex(l: number, c: number, h: number): string {
+  const targetL = clamp(l, 0, 1);
+  if (targetL <= 0) return "#000000";
+  if (targetL >= 1) return "#FFFFFF";
+
+  const targetC = Math.max(0, c);
+  const inGamut = ({ lr, lg, lb }: { lr: number; lg: number; lb: number }) =>
+    lr >= -1e-5 && lr <= 1 + 1e-5 && lg >= -1e-5 && lg <= 1 + 1e-5 && lb >= -1e-5 && lb <= 1 + 1e-5;
+
+  let rgbLin = oklchToLinearRgb(targetL, targetC, h);
+  if (!inGamut(rgbLin)) {
+    let lo = 0;
+    let hi = targetC;
+    for (let i = 0; i < 16; i++) {
+      const mid = (lo + hi) / 2;
+      const candidate = oklchToLinearRgb(targetL, mid, h);
+      if (inGamut(candidate)) {
+        lo = mid;
+      } else {
+        hi = mid;
+      }
+    }
+    rgbLin = oklchToLinearRgb(targetL, lo, h);
+  }
+
+  return rgbToHex({
+    r: linearToSrgb(rgbLin.lr),
+    g: linearToSrgb(rgbLin.lg),
+    b: linearToSrgb(rgbLin.lb),
+  });
 }
 
 /** CIE76 perceptual color distance in CIELAB space. */

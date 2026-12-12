@@ -2,8 +2,12 @@ import { describe, expect, it } from "vitest";
 import {
   apcaContrast,
   buildFontVariationSettings,
+  buildRoundedRectPath,
+  buildSquirclePath,
+  computeInverseSquareFalloff,
   computeLightingRatio,
   computeSphereShading,
+  computeSuperellipseCurvature,
   deltaE76,
   evaluateContrast,
   evaluateReadingMeasure,
@@ -12,9 +16,12 @@ import {
   hexToRgb,
   hslToHex,
   kelvinToHex,
+  measureCornerDeviation,
+  oklchToHex,
   pickReadableText,
   rgbToHex,
   rgbToHsl,
+  sampleSquircleCorner,
   wcagContrastRatio,
 } from "../index";
 
@@ -35,6 +42,19 @@ describe("@visual-atlas/visual-engine", () => {
     expect(oklchWhite.c).toBeCloseTo(0, 2);
 
     expect(deltaE76("#FFFFFF", "#000000")).toBeGreaterThan(99);
+  });
+
+  it("equalizes perceptual lightness across hues via oklchToHex", () => {
+    const targetL = 0.64;
+    const hues = [28, 85, 145, 220, 295];
+    for (const h of hues) {
+      const hex = oklchToHex(targetL, 0.14, h);
+      const parsed = hexToOklch(hex);
+      expect(parsed.l).toBeCloseTo(targetL, 1);
+    }
+
+    expect(oklchToHex(0, 0.1, 120)).toBe("#000000");
+    expect(oklchToHex(1, 0.1, 120)).toBe("#FFFFFF");
   });
 
   it("evaluates WCAG 2.2 and APCA contrast correctly", () => {
@@ -58,7 +78,7 @@ describe("@visual-atlas/visual-engine", () => {
     expect(evaluateReadingMeasure(85, "latin").status).toBe("wide");
   });
 
-  it("computes Kelvin color temperature, lighting ratios, and sphere shading", () => {
+  it("computes Kelvin color temperature, lighting ratios, sphere shading, and inverse-square falloff", () => {
     const warm = hexToRgb(kelvinToHex(2700));
     const cool = hexToRgb(kelvinToHex(9000));
     expect(warm.r).toBeGreaterThan(warm.b);
@@ -72,5 +92,44 @@ describe("@visual-atlas/visual-engine", () => {
     expect(lit.diffuse).toBe(1);
     expect(lit.specular).toBe(1);
     expect(lit.terminator).toBe(false);
+
+    const at2m = computeInverseSquareFalloff(2, 1);
+    expect(at2m.relativeIntensity).toBe(0.25);
+    expect(at2m.percentOfReference).toBe(25);
+    expect(at2m.stopsDelta).toBe(-2);
+  });
+
+  it("generates G2 continuous superellipse / squircle SVG paths and curvature metrics", () => {
+    const squirclePath = buildSquirclePath({ width: 200, height: 120, radius: 36, exponent: 4, samplesPerCorner: 20 });
+    expect(squirclePath.startsWith("M 36 0 L 164 0")).toBe(true);
+    expect(squirclePath.endsWith("Z")).toBe(true);
+
+    const roundedPath = buildRoundedRectPath({ width: 200, height: 120, radius: 36 });
+    expect(roundedPath).toContain("A 36 36 0 0 1 200 36");
+    expect(roundedPath.endsWith("Z")).toBe(true);
+
+    // G1 circular arc has constant curvature 1/R immediately at tangent entry
+    const circleMetrics = measureCornerDeviation(40, 2);
+    expect(circleMetrics.continuity).toBe("G1");
+    expect(circleMetrics.entryCurvature).toBeCloseTo(1 / 40, 5);
+    expect(circleMetrics.diagonalApexDeltaPx).toBeCloseTo(0, 3);
+
+    // G2 superellipse (n = 4) has zero curvature at straight-edge join and expands at 45° apex
+    const g2Metrics = measureCornerDeviation(40, 4);
+    expect(g2Metrics.continuity).toBe("G2");
+    expect(g2Metrics.entryCurvature).toBe(0);
+    expect(g2Metrics.peakCurvature).toBeCloseTo((3 * Math.pow(2, -0.25)) / 40, 4);
+    expect(g2Metrics.diagonalApexDeltaPx).toBeGreaterThan(7.5);
+
+    // Sampled quadrant joins straight edges cleanly at (0, R) and (R, 0) with κ = 0
+    const samples = sampleSquircleCorner(40, 4.5, 16);
+    expect(samples).toHaveLength(17);
+    expect(samples[0]).toEqual({ u: 0, v: 40, curvature: 0 });
+    expect(samples[16]).toEqual({ u: 40, v: 0, curvature: 0 });
+    expect(computeSuperellipseCurvature(40, 4.5, Math.PI / 4)).toBeGreaterThan(1 / 40);
+
+    // Radius oversized beyond half dimension clamps safely to pill/capsule bounds
+    const clamped = buildSquirclePath({ width: 100, height: 60, radius: 999, exponent: 4 });
+    expect(clamped.startsWith("M 30 0 L 70 0")).toBe(true);
   });
 });

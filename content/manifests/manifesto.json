@@ -1,0 +1,115 @@
+{
+  "id": "manifesto",
+  "name": "美的宣言",
+  "englishName": "Manifesto of Beauty",
+  "tagline": "古今中西美学坐标谱、无用之用反差实验与 Visual Atlas 五卷全刊总录。",
+  "codeLicense": "MIT",
+  "contentLicense": "CC-BY-SA-4.0",
+  "chapters": [
+    {
+      "id": "east-west-coordinates",
+      "number": "01",
+      "title": "美到底是什么",
+      "subtitle": "East & West Coordinates of Beauty",
+      "summary": "从古希腊比例与康德无利害愉悦，到庄子大美、宗白华虚实空灵与现代神经美学，建立可交互的中西美学坐标谱。",
+      "updatedAt": "2026-12-12",
+      "sources": [
+        {
+          "label": "Stanford Encyclopedia of Philosophy: Kant's Aesthetics and Teleology",
+          "href": "https://plato.stanford.edu/entries/kant-aesthetics/",
+          "note": "康德《判断力批判》关于无利害愉悦与自由嬉戏的阐释"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy: Beauty",
+          "href": "https://plato.stanford.edu/entries/beauty/",
+          "note": "古希腊毕达哥拉斯、柏拉图、亚里士多德与狄德罗关系说"
+        },
+        {
+          "label": "Chinese Text Project: 庄子·知北游 / 人间世",
+          "href": "https://ctext.org/zhuangzi",
+          "note": "天地有大美而不言；人皆知有用之用，而莫知无用之用也"
+        },
+        {
+          "label": "Semir Zeki: Toward a Brain-Based Theory of Beauty (Frontiers in Human Neuroscience)",
+          "href": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2011.00054/full",
+          "note": "神经美学关于内侧眶额叶皮层 mOFC 与审美体验的脑成像研究"
+        }
+      ]
+    },
+    {
+      "id": "why-beauty-matters",
+      "number": "02",
+      "title": "为什么美这么重要",
+      "subtitle": "The Brain's Radar for Order and Dignity",
+      "summary": "审美是大脑识别秩序、安全与尊严的底层雷达，决定一个人如何抵抗信息噪音与平庸。",
+      "updatedAt": "2026-12-12",
+      "sources": [
+        {
+          "label": "Laws of UX: Aesthetic-Usability Effect",
+          "href": "https://lawsofux.com/aesthetic-usability-effect/",
+          "note": "黑须正明与鹿村香织 1995 年 ATM 实验及 Donald Norman 情感化设计"
+        },
+        {
+          "label": "Nielsen Norman Group: The Aesthetic-Usability Effect",
+          "href": "https://www.nngroup.com/articles/aesthetic-usability-effect/",
+          "note": "审美流畅度如何降低认知负荷并提升用户信任"
+        }
+      ]
+    },
+    {
+      "id": "beauty-in-work-and-life",
+      "number": "03",
+      "title": "美对工作与生活的真实作用",
+      "subtitle": "Utility in Craft and Rhythm in Daily Life",
+      "summary": "拆解排版、色彩与几何如何在工作中提升阅读与信任，以及留白与秩序如何把琐碎日常过成有节奏的呼吸。",
+      "updatedAt": "2026-12-12",
+      "sources": [
+        {
+          "label": "Vitsoe: Dieter Rams' Ten Principles for Good Design",
+          "href": "https://www.vitsoe.com/gb/about/good-design",
+          "note": "Dieter Rams 少即更好（Weniger, aber besser）与好设计十原则"
+        },
+        {
+          "label": "Japan Folk Crafts Museum: Yanagi Soetsu and Mingei",
+          "href": "https://mingeikan.or.jp/english/",
+          "note": "柳宗悦民艺思想与日常器物的用之美"
+        }
+      ]
+    },
+    {
+      "id": "utility-of-the-useless",
+      "number": "04",
+      "title": "无用而用，为之大用",
+      "subtitle": "The Highest Utility of the Useless",
+      "summary": "通过一键切换六十分功利版与注入比例、字体、色彩、光影的美化版，直观体验看似无用的克制如何拉开十倍差距。",
+      "updatedAt": "2026-12-12",
+      "sources": [
+        {
+          "label": "Chinese Text Project: 庄子·人间世",
+          "href": "https://ctext.org/zhuangzi/man-in-the-world-associated-with-other-men",
+          "note": "散木寓言与无用之用"
+        },
+        {
+          "label": "Butterick's Practical Typography",
+          "href": "https://practicaltypography.com/",
+          "note": "版式、留白与行宽对阅读转化与信任感的直接影响"
+        }
+      ]
+    },
+    {
+      "id": "master-index-and-manifesto-card",
+      "number": "05",
+      "title": "全刊总录与个人宣言卡",
+      "subtitle": "Visual Atlas Master Index & Manifesto Card",
+      "summary": "统览 00 宣言至 04 品牌五卷丛书脉络，并生成可下载分享的个人美的宣言卡片。",
+      "updatedAt": "2026-12-12",
+      "sources": [
+        {
+          "label": "Visual Atlas Open Source Anthology",
+          "href": "https://github.com/tom61-bl/visual-atlas",
+          "note": "Visual Atlas 五卷开源互动视觉美学丛书总仓库"
+        }
+      ]
+    }
+  ]
+}

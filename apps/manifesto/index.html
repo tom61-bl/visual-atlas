@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>00 美的宣言 · Manifesto of Beauty | Visual Atlas</title>
+  <meta name="description" content="Visual Atlas 卷首特辑：古今中西美学坐标谱、无用之用反差实验、五卷全刊总录与个人美的宣言卡。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/manifesto.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文</a>
+
+  <header class="va-shell-header" aria-label="Visual Atlas 系列导航">
+    <div class="va-shell-inner">
+      <a class="va-shell-brand" href="https://github.com/tom61-bl/visual-atlas" target="_blank" rel="noopener noreferrer">
+        Visual Atlas
+      </a>
+      <nav class="va-shell-nav" aria-label="五卷特辑切换">
+        <a class="va-shell-link is-active" href="./" aria-current="page">00 宣言</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/font-magazine-v1/">01 字</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/color-atlas/">02 色</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/light-shadow/">03 光</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/brand-aesthetics-deconstruction/">04 品牌</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Spread -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-seal-row">
+            <span class="seal-stamp" aria-label="卷首零零">卷首<br>零零</span>
+            <p class="hero-meta">Visual Atlas 导言卷 · 开源互动视觉美学丛书</p>
+          </div>
+          <h1 id="hero-title" class="hero-title">美的宣言</h1>
+          <p class="hero-en" lang="en">Manifesto of Beauty</p>
+          <p class="hero-thesis">
+            功利算计带你拿到六十分。剩下拉开十倍距离的，全是看似无用的美。
+          </p>
+          <p class="hero-lead">
+            在翻开字形、色彩、光影与品牌解剖之前，我们先停下来回答一个更底层的问题：当世界已经被效率工具与算法信息塞满，我们为什么还要为一个字距、一抹灰阶、三分留白较真？
+          </p>
+          <nav class="chapter-jump" aria-label="本卷目录">
+            <a href="#ch-what">一、美到底是什么</a>
+            <a href="#ch-why">二、为什么美这么重要</a>
+            <a href="#ch-utility">三、工作与生活里的美</a>
+            <a href="#ch-useless">四、无用而用，为之大用</a>
+            <a href="#ch-atlas">五、全刊总录与宣言卡</a>
+          </nav>
+        </div>
+
+        <figure class="hero-plate" aria-label="东西方美学几何与留白图示">
+          <svg viewBox="0 0 420 500" role="img" aria-label="西方黄金比例网格与东方圆相留白的叠合图版">
+            <rect x="14" y="14" width="392" height="472" fill="#F6F2EA" stroke="#161614" stroke-width="1"/>
+            <rect x="24" y="24" width="372" height="452" fill="none" stroke="rgba(22,22,20,0.22)" stroke-width="0.75"/>
+            <!-- Western golden-section construction lines -->
+            <line x1="24" y1="303" x2="396" y2="303" stroke="rgba(22,22,20,0.18)" stroke-width="0.75" stroke-dasharray="3 4"/>
+            <line x1="254" y1="24" x2="254" y2="476" stroke="rgba(22,22,20,0.18)" stroke-width="0.75" stroke-dasharray="3 4"/>
+            <rect x="64" y="72" width="292" height="231" fill="none" stroke="rgba(22,22,20,0.28)" stroke-width="0.9"/>
+            <rect x="254" y="72" width="102" height="102" fill="none" stroke="rgba(22,22,20,0.2)" stroke-width="0.75"/>
+            <path d="M 64 303 A 231 231 0 0 1 295 72" fill="none" stroke="#161614" stroke-width="1.15" opacity="0.55"/>
+            <!-- Eastern enso / breathing void -->
+            <circle cx="204" cy="242" r="108" fill="none" stroke="#161614" stroke-width="8" stroke-linecap="round" stroke-dasharray="610 74" opacity="0.88"/>
+            <circle cx="204" cy="242" r="108" fill="none" stroke="#161614" stroke-width="2" stroke-dasharray="220 460" transform="rotate(35 204 242)" opacity="0.35"/>
+            <!-- Focal vermilion seal point at golden intersection -->
+            <rect x="241" y="290" width="26" height="26" fill="#C83E2B"/>
+            <text x="254" y="307" text-anchor="middle" fill="#F6F2EA" font-size="11" font-family="Noto Serif SC, serif" font-weight="700">美</text>
+            <!-- Quiet archival annotations -->
+            <text x="42" y="54" fill="#524F48" font-size="10.5" font-family="Inter, sans-serif">PLATE 00</text>
+            <text x="378" y="54" text-anchor="end" fill="#524F48" font-size="10.5" font-family="Noto Serif SC, serif">比例与留白</text>
+            <text x="42" y="454" fill="#524F48" font-size="10" font-family="Inter, sans-serif">1 : 1.618 / ORDER</text>
+            <text x="378" y="454" text-anchor="end" fill="#524F48" font-size="10" font-family="Noto Serif SC, serif">虚实相生 / VOID</text>
+          </svg>
+          <figcaption class="plate-caption">
+            图版 00：西方的黄金分割线与东方的圆相留白落于同一张纸面，交汇处即为秩序与呼吸的平衡点。
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Chapter I: What is Beauty -->
+    <section id="ch-what" class="chapter">
+      <div class="container">
+        <div class="chapter-head">
+          <span class="chapter-num">第一章</span>
+          <h2 class="chapter-title">美到底是什么</h2>
+          <p class="chapter-dek">两千五百年来，东西方思想家从完全相反的起点出发，最后却在同一个路口相遇。</p>
+        </div>
+
+        <div class="essay-two-col">
+          <div class="essay-prose">
+            <p>
+              问一百个人什么是美，你会得到一百种直觉。可如果我们把人类两千多年的美学史摊开在桌面上，会发现所有严肃的回答大致沿着两条河流动。
+            </p>
+            <p>
+              西方那条河从数字与结构发源。毕达哥拉斯听见铁匠铺里的琴弦共鸣，认定和谐的数学比例就是美。柏拉图与亚里士多德紧随其后，在《诗学》里把美锚定在秩序、匀称与有机整体之上。到了启蒙时代，狄德罗在《百科全书》中提出「美在关系」，指出孤立的色块谈不上美，关系才让美诞生。一七九零年，康德写下《判断力批判》，把视角从客体彻底转向人的心灵：审美是一种无利害的愉悦，当想象力与知性摆脱概念束缚、进入自由嬉戏，人便感受到了美。
+            </p>
+          </div>
+          <div class="essay-prose">
+            <p>
+              东方那条河从自然与心境流淌出来。庄子在《知北游》里只说了七个字：天地有大美而不言。真正的至美藏在四时运转与万物自成里，言语一多反而落了下乘。二十世纪的中国美学家把这条脉络讲得格外透彻：宗白华在《美学散步》里拆解中国画的虚实空灵，指出留白处恰恰装着宇宙最丰沛的气韵；朱光潜写《谈美》，借心理距离与移情说明，只有松开斤斤计较的实用算盘，人才能看见一棵古松的真模样；李泽厚在《美的历程》中用「积淀说」串联起青铜、盛唐与宋元，揭示美是人类实践在文化心理中的深层结晶。
+            </p>
+            <p>
+              走到当代，器物匠人与脑科学家给出了一致的注脚。日本民艺之父柳宗悦在无名工匠的茶碗里看见「用之美」；工业设计大师 Dieter Rams 用「少即更好」削去一切多余装饰；伦敦大学学院神经美学开创者 Semir Zeki 用脑成像证明，无论面对名画、音乐还是数学公式，只要体验到美，大脑内侧眶额叶皮层 mOFC 就会同步亮起。
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive 1: East & West Coordinate Explorer -->
+        <div id="east-west-atlas" class="interactive-stage" aria-labelledby="ew-heading">
+          <div class="stage-bar">
+            <div>
+              <h3 id="ew-heading" class="stage-title">交互实验一：中西古今美学坐标谱</h3>
+              <p class="stage-desc">切换四个时代坐标，对照东方「气韵、留白、物我合一」与西方「比例、理性、形式秩序」的同题异答。</p>
+            </div>
+            <div class="era-tabs" role="tablist" aria-label="美学时代坐标">
+              <button type="button" class="era-tab is-active" role="tab" aria-selected="true" data-era="classical">古典本源</button>
+              <button type="button" class="era-tab" role="tab" aria-selected="false" data-era="enlightenment">心智转向</button>
+              <button type="button" class="era-tab" role="tab" aria-selected="false" data-era="modern">现代觉醒</button>
+              <button type="button" class="era-tab" role="tab" aria-selected="false" data-era="contemporary">器物与脑科学</button>
+            </div>
+          </div>
+
+          <div class="ew-grid" id="ew-panel" role="tabpanel">
+            <article class="ew-column ew-east" aria-label="东方美学坐标">
+              <div class="ew-col-head">
+                <span class="ew-axis-tag">东方脉络 · 气韵与留白</span>
+                <span class="ew-era-label" id="east-era">先秦 · 公元前 4 世纪</span>
+              </div>
+              <h4 class="ew-thinker" id="east-thinker">庄子</h4>
+              <p class="ew-work" id="east-work">《庄子·知北游》《人间世》</p>
+              <blockquote class="ew-quote" id="east-quote">天地有大美而不言，四时有明法而不议。</blockquote>
+              <div class="ew-diagram" id="east-svg" aria-hidden="true"></div>
+              <p class="ew-reading" id="east-reading"></p>
+              <p class="ew-source" id="east-source"></p>
+            </article>
+
+            <article class="ew-column ew-west" aria-label="西方美学坐标">
+              <div class="ew-col-head">
+                <span class="ew-axis-tag">西方脉络 · 比例与秩序</span>
+                <span class="ew-era-label" id="west-era">古希腊 · 公元前 6–4 世纪</span>
+              </div>
+              <h4 class="ew-thinker" id="west-thinker">毕达哥拉斯、柏拉图与亚里士多德</h4>
+              <p class="ew-work" id="west-work">《诗学》《形而上学》</p>
+              <blockquote class="ew-quote" id="west-quote">美在于体积与秩序，在于各部分之间恰如其分的比例。</blockquote>
+              <div class="ew-diagram" id="west-svg" aria-hidden="true"></div>
+              <p class="ew-reading" id="west-reading"></p>
+              <p class="ew-source" id="west-source"></p>
+            </article>
+          </div>
+
+          <div class="ew-synthesis">
+            <span class="ew-synthesis-label">坐标交汇</span>
+            <p id="ew-bridge" class="ew-bridge"></p>
+          </div>
+
+          <div class="thinker-strip" aria-label="本卷收录思想家索引">
+            <span class="strip-label">全谱系快速跳转：</span>
+            <div class="strip-buttons" id="thinker-pills"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter II: Why Beauty Matters -->
+    <section id="ch-why" class="chapter chapter-tinted">
+      <div class="container">
+        <div class="chapter-head">
+          <span class="chapter-num">第二章</span>
+          <h2 class="chapter-title">为什么美这么重要</h2>
+          <p class="chapter-dek">审美绝非闲情逸致。它是大脑在混沌世界里识别秩序、安全与尊严的底层雷达。</p>
+        </div>
+
+        <div class="essay-narrow">
+          <p>
+            很多人把追求美误解为小资情调，以为那是吃饱穿暖之后才配谈论的附加题。神经科学与认知心理学给出了完全不同的答案。
+          </p>
+          <p>
+            一九九五年，日立设计中心的黑须正明与鹿村香织测试了二十六种自动取款机界面。结果让工程师大吃一惊：在功能完全一致的前提下，视觉上更协调的界面，被用户一致评价为「更好用、更可靠」。认知科学家 Donald Norman 后来在《情感化设计》中把这一现象概括为「审美可用性效应」：好看的东西确实更好用。因为清晰的视觉结构降低了大脑的处理阻力，带来认知流畅度，进而触发正向情绪，让人在面对复杂任务时更有耐心与创造力。
+          </p>
+          <p>
+            反过来看，粗制滥造的界面、密不透风的幻灯片、刺眼失衡的配色，每一秒都在暗中消耗你的工作记忆。审美力决定了你能不能在信息噪音与平庸模板的轰炸中，守住自己的注意力与判断力。
+          </p>
+        </div>
+
+        <div class="monograph-trio" aria-label="美的三层底层作用">
+          <article class="trio-item">
+            <span class="trio-index">一</span>
+            <h3>识别秩序的雷达</h3>
+            <p>视觉皮层在几百毫秒内就能分辨混沌与结构。清晰的比例与克制的留白让大脑瞬间确认安全与可靠，大幅降低理解门槛。</p>
+            <p class="trio-cite">依据：认知流畅度与 Semir Zeki 神经美学 mOFC 奖赏机制研究</p>
+          </article>
+          <article class="trio-item">
+            <span class="trio-index">二</span>
+            <h3>抵抗噪音的滤网</h3>
+            <p>当短视频特效与廉价广告都在比拼谁更喧哗，审美敏感度就是一道免疫系统。它让你一眼看穿浮夸的堆砌，把时间留给真正经得起细看的作品。</p>
+            <p class="trio-cite">依据：Dieter Rams 好设计十原则与注意力稀缺规律</p>
+          </article>
+          <article class="trio-item">
+            <span class="trio-index">三</span>
+            <h3>守护尊严的底线</h3>
+            <p>即便预算有限、工具寻常，依然愿意把文档排得舒朗、把桌面理得清净，是在用行动宣告：人活在日常里，值得被认真而体面地对待。</p>
+            <p class="trio-cite">依据：朱光潜《谈美》人生艺术化与柳宗悦日常器物观</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter III: Beauty in Work and Life -->
+    <section id="ch-utility" class="chapter">
+      <div class="container">
+        <div class="chapter-head">
+          <span class="chapter-num">第三章</span>
+          <h2 class="chapter-title">美对工作与生活的真实作用</h2>
+          <p class="chapter-dek">从一份提案的阅读完成率，到傍晚书桌上的一盏暖灯，美每天都在默默改写结果。</p>
+        </div>
+
+        <div class="split-ledger">
+          <div class="ledger-col">
+            <h3 class="ledger-title">在工作里：美是看不见的生产力</h3>
+            <dl class="ledger-list">
+              <div class="ledger-row">
+                <dt>好排版直接抬高阅读转化</dt>
+                <dd>
+                  行宽收束在三十五到四十个汉字、标题与正文拉开清晰倍率、段间留出呼吸缝隙。一份本来会被直接划走的方案书，因为好读，客户多停留了三分钟，决策结果从此不同。
+                </dd>
+              </div>
+              <div class="ledger-row">
+                <dt>好色彩消除长时间认知疲劳</dt>
+                <dd>
+                  用感知亮度均衡的色阶替代刺眼的纯色高饱和，把高对比度留给唯一需要提醒的异常数据。看满八小时后台系统，眼睛依然清亮，失误率随之下降。
+                </dd>
+              </div>
+              <div class="ledger-row">
+                <dt>好几何在开口前建立品牌信任</dt>
+                <dd>
+                  曲率连续的圆角、统一模数的网格、克制克勤的图标笔画，都在向用户传递同一句潜台词：连像素边角都如此考究的团队，底层的代码与服务大概率也值得托付。
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="ledger-col">
+            <h3 class="ledger-title">在生活里：美是日常的呼吸节奏</h3>
+            <dl class="ledger-list">
+              <div class="ledger-row">
+                <dt>把琐碎日复一日过出停顿</dt>
+                <dd>
+                  早晨阳光斜切过杯沿的折射、翻书时纸张的粗糙肌理、雨天窗玻璃上的水痕。当你带着朱光潜所说的心理距离去凝视它们，庸常的通勤与家务就长出了节奏。
+                </dd>
+              </div>
+              <div class="ledger-row">
+                <dt>器物诚实，情绪便安稳</dt>
+                <dd>
+                  柳宗悦推崇的民艺从不昂贵，一只握感贴合掌心的粗陶碗、一把开合干脆的剪刀，因为忠实于用途而自然生美，日复一日地安抚着使用者的神经。
+                </dd>
+              </div>
+              <div class="ledger-row">
+                <dt>留白让人重新听见自己</dt>
+                <dd>
+                  房子塞满物品会令人窒息，日程排满会议会让人麻木。学会像宋画那样主动留出三分空白，生活才有了回旋的余地。
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter IV: Utility of the Useless -->
+    <section id="ch-useless" class="chapter chapter-tinted">
+      <div class="container">
+        <div class="chapter-head">
+          <span class="chapter-num">第四章</span>
+          <h2 class="chapter-title">无用而用，为之大用</h2>
+          <p class="chapter-dek">庄子说「人皆知有用之用，而莫知无用之用也」。在今天的产品与内容世界，这句话依然一针见血。</p>
+        </div>
+
+        <div class="essay-narrow">
+          <p>
+            只讲直接功利，做到六十分其实非常容易：把所有卖点加粗塞进首屏，把按钮涂成最刺眼的红，把每一寸留白填满促销标签。信息一条没漏，功能一个不少，按检查清单打分完全及格。
+          </p>
+          <p>
+            可为什么用户会在三秒内关掉它？因为所有人都用同一套六十分的功利算计去抢夺注意力时，画面就变成了一场刺耳的菜市场叫卖。真正能拉开十倍差距的，恰恰是那些看起来「没法直接算账」的无用功夫：删掉一半修饰词、多留四成空白、校准中英混排的字距、让色彩与光影轻声退后一步。
+          </p>
+          <p>
+            亲手切一下下面的开关，用眼睛直接感受六十分与九十五分之间，到底隔着哪几条「无用」的线。
+          </p>
+        </div>
+
+        <!-- Interactive 2: Useless Utility Contrast Lab -->
+        <div id="useless-lab" class="interactive-stage" aria-labelledby="lab-heading">
+          <div class="stage-bar lab-bar">
+            <div>
+              <h3 id="lab-heading" class="stage-title">交互实验二：「无用之用」反差实验</h3>
+              <p class="stage-desc">完全相同的文字信息，一键切换「60分纯功利版」与「注入比例、字体、色彩、光影的美化版」。</p>
+            </div>
+
+            <div class="lab-controls">
+              <div class="scenario-tabs" role="tablist" aria-label="实验场景切换">
+                <button type="button" class="scenario-tab is-active" role="tab" aria-selected="true" data-scenario="poster">展览海报</button>
+                <button type="button" class="scenario-tab" role="tab" aria-selected="false" data-scenario="pricing">订阅方案</button>
+                <button type="button" class="scenario-tab" role="tab" aria-selected="false" data-scenario="brief">团队简报</button>
+              </div>
+              <div class="mode-switch" role="group" aria-label="设计版本切换">
+                <button type="button" class="mode-btn is-active" id="btn-mode-60" data-mode="utilitarian" aria-pressed="true">60分 纯功利版</button>
+                <button type="button" class="mode-btn" id="btn-mode-95" data-mode="beautified" aria-pressed="false">95分 无用之用版</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-viewport" id="lab-viewport" data-mode="utilitarian">
+            <!-- Rendered dynamically by js/manifesto.js -->
+          </div>
+
+          <div class="lab-diff" aria-live="polite">
+            <div class="diff-head">
+              <span class="diff-badge" id="diff-mode-label">当前状态：60分 纯功利版（信息全在，认知过载）</span>
+              <span class="diff-metric" id="diff-metric">预估首屏扫读阻力：高 · 视觉留白：14%</span>
+            </div>
+            <ul class="diff-list" id="diff-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter V: Master Index & Manifesto Card -->
+    <section id="ch-atlas" class="chapter">
+      <div class="container">
+        <div class="chapter-head">
+          <span class="chapter-num">第五章</span>
+          <h2 class="chapter-title">Visual Atlas 全刊总录</h2>
+          <p class="chapter-dek">从「为什么美」到「字、色、光、品牌」，五卷构成一套完整的视觉素养地图。</p>
+        </div>
+
+        <!-- Interactive 3A: Master Index -->
+        <div id="master-index" class="atlas-directory">
+          <div class="atlas-list" role="tablist" aria-label="Visual Atlas 五卷目录">
+            <!-- Populated by js/manifesto.js -->
+          </div>
+          <aside class="atlas-detail" id="atlas-detail" role="tabpanel" aria-live="polite">
+            <!-- Populated by js/manifesto.js -->
+          </aside>
+        </div>
+
+        <!-- Interactive 3B: Manifesto Card Studio -->
+        <div id="ch-card" class="card-studio-wrap">
+          <div class="studio-head">
+            <h3 class="stage-title">生成我的美的宣言卡</h3>
+            <p class="stage-desc">挑一句与你共鸣的宣言，或写下你自己的审美信条，加盖一枚印章，导出高清书签海报分享。</p>
+          </div>
+
+          <div class="studio-grid">
+            <div class="studio-controls">
+              <div class="control-block">
+                <label class="control-label">一、选择宣言金句</label>
+                <div class="axiom-chips" id="axiom-chips"></div>
+              </div>
+
+              <div class="control-block">
+                <label class="control-label" for="custom-axiom">二、或自由改写（最多 42 字）</label>
+                <textarea id="custom-axiom" class="studio-input" rows="2" maxlength="42" placeholder="输入你自己的美的宣言..."></textarea>
+              </div>
+
+              <div class="control-row">
+                <div class="control-block">
+                  <label class="control-label">三、选择印章</label>
+                  <div class="seal-choices" id="seal-choices" role="radiogroup" aria-label="选择印章文字">
+                    <button type="button" class="seal-choice is-active" data-seal="大美" aria-checked="true" role="radio">大美</button>
+                    <button type="button" class="seal-choice" data-seal="无用" aria-checked="false" role="radio">无用</button>
+                    <button type="button" class="seal-choice" data-seal="空灵" aria-checked="false" role="radio">空灵</button>
+                    <button type="button" class="seal-choice" data-seal="克制" aria-checked="false" role="radio">克制</button>
+                  </div>
+                </div>
+
+                <div class="control-block">
+                  <label class="control-label" for="card-author">四、署名（选填）</label>
+                  <input id="card-author" class="studio-input" type="text" maxlength="18" placeholder="例如：林深 / 一位读者">
+                </div>
+              </div>
+
+              <div class="studio-actions">
+                <button type="button" class="btn-primary" id="btn-download-card">下载高清宣言卡 PNG</button>
+                <button type="button" class="btn-secondary" id="btn-copy-quote">复制宣言文字</button>
+                <span class="action-feedback" id="action-feedback" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="studio-preview-col">
+              <div class="manifesto-card" id="manifesto-card-preview" aria-label="美的宣言卡片实时预览">
+                <div class="mc-inner">
+                  <div class="mc-top">
+                    <span class="mc-issue">VISUAL ATLAS · ISSUE 00</span>
+                    <span class="mc-seal" id="preview-seal">大美</span>
+                  </div>
+                  <p class="mc-quote" id="preview-quote"></p>
+                  <div class="mc-bottom">
+                    <span class="mc-author" id="preview-author">署名：视觉地图读者</span>
+                    <span class="mc-mark">美的宣言 · Manifesto of Beauty</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="container">
+      <div class="colophon-grid">
+        <div>
+          <h2 class="colophon-title">参考书目与一手文献溯源</h2>
+          <p class="colophon-intro">本卷所有观点、实验与引文均标注原始出处，供延伸阅读与查证。</p>
+          <ol class="source-list">
+            <li><a href="https://plato.stanford.edu/entries/beauty/" target="_blank" rel="noopener noreferrer">Stanford Encyclopedia of Philosophy: Beauty</a>（毕达哥拉斯、柏拉图、亚里士多德比例秩序与狄德罗关系说）</li>
+            <li><a href="https://plato.stanford.edu/entries/kant-aesthetics/" target="_blank" rel="noopener noreferrer">Stanford Encyclopedia of Philosophy: Kant's Aesthetics and Teleology</a>（康德《判断力批判》无利害愉悦与自由嬉戏）</li>
+            <li><a href="https://ctext.org/zhuangzi" target="_blank" rel="noopener noreferrer">中国哲学书电子化计划：《庄子·知北游》《庄子·人间世》</a>（天地有大美而不言；无用之用）</li>
+            <li>宗白华《美学散步》（上海人民出版社）：虚实相生与空灵空间意识；朱光潜《谈美》（开明书店 / 复旦版）：心理距离与移情说；李泽厚《美的历程》（文物出版社，1981）：实践美学与积淀说</li>
+            <li><a href="https://mingeikan.or.jp/english/" target="_blank" rel="noopener noreferrer">Japan Folk Crafts Museum: Yanagi Soetsu &amp; Mingei</a>（柳宗悦民艺运动与用之美）</li>
+            <li><a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2011.00054/full" target="_blank" rel="noopener noreferrer">Semir Zeki &amp; Tomohiro Ishizu (2011): Toward a Brain-Based Theory of Beauty</a>（Frontiers in Human Neuroscience，mOFC 神经美学实验）</li>
+            <li><a href="https://www.vitsoe.com/gb/about/good-design" target="_blank" rel="noopener noreferrer">Vitsoe: Dieter Rams' Ten Principles for Good Design</a>（少即更好，Weniger, aber besser）</li>
+            <li><a href="https://lawsofux.com/aesthetic-usability-effect/" target="_blank" rel="noopener noreferrer">Laws of UX &amp; NN/g: Aesthetic-Usability Effect</a>（黑须正明与鹿村香织 1995 年 ATM 实验；Donald Norman《情感化设计》）</li>
+            <li><a href="https://practicaltypography.com/" target="_blank" rel="noopener noreferrer">Matthew Butterick: Practical Typography</a>（排版、行宽与阅读转化实证）</li>
+          </ol>
+        </div>
+        <div class="colophon-meta">
+          <h3>版权与开源协议</h3>
+          <p>Visual Atlas 卷首特辑《美的宣言》（Issue 00）。</p>
+          <p>源代码采用 <strong>MIT</strong> 协议开源；文章与图版内容采用 <strong>CC BY-SA 4.0</strong> 协议共享。</p>
+          <p class="colophon-links">
+            <a href="https://github.com/tom61-bl/visual-atlas" target="_blank" rel="noopener noreferrer">GitHub 主仓库</a>
+            <span>·</span>
+            <a href="#main-content">返回卷首</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/manifesto.js" defer></script>
+</body>
+</html>

@@ -684,11 +684,74 @@ body {
   border-color: var(--va-ink);
 }
 
-/* Editorial Press Rows for Issues 01-04 */
+/* Season Grouping Headers inside Spread 3 */
+.season-block {
+  margin-top: 2.25rem;
+}
+
+.season-block--first {
+  margin-top: 0;
+}
+
+.season-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem 1.25rem;
+  padding-bottom: 0.7rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--va-hairline);
+}
+
+.season-header-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.season-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 2px;
+  font-family: var(--va-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: var(--va-ink);
+  color: #f5f1e8;
+}
+
+.season-badge--s2 {
+  background: var(--va-accent-warm);
+  color: #fffaf3;
+}
+
+.season-title {
+  margin: 0;
+  font-family: var(--va-font-display);
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.season-dek {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--va-ink-muted);
+}
+
+/* Editorial Press Rows for Season 1 (01-04) & Season 2 (05-07) */
 .editorial-issue-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem 2.25rem;
+}
+
+.editorial-issue-list--s2 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem 1.85rem;
 }
 
 .editorial-issue-entry {
@@ -876,7 +939,8 @@ input:focus-visible {
   .hero-spread-grid,
   .manifesto-broadsheet,
   .arch-columns,
-  .archive-grid {
+  .archive-grid,
+  .editorial-issue-list--s2 {
     grid-template-columns: minmax(0, 1fr);
   }
   .specimen-polaroid,

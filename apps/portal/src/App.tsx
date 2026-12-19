@@ -38,11 +38,11 @@ const MANIFESTO_ISSUE: IssueVolume = {
     "无用之用反差实验：一键切换 60 分功利排版与比例美学版本，亲眼感受秩序带来的信任感",
     "Visual Atlas 全刊总录与个人美的宣言卡一键生成",
   ],
-  liveHref: "https://tom61-bl.github.io/visual-atlas/manifesto/",
+  liveHref: "./manifesto/",
   repoHref: "https://github.com/tom61-bl/visual-atlas/tree/main/apps/manifesto",
 };
 
-const TETRALOGY_ISSUES: IssueVolume[] = [
+const SEASON_1_ISSUES: IssueVolume[] = [
   {
     num: "01",
     shortTag: "01 字",
@@ -105,6 +105,56 @@ const TETRALOGY_ISSUES: IssueVolume[] = [
   },
 ];
 
+const SEASON_2_ISSUES: IssueVolume[] = [
+  {
+    num: "05",
+    shortTag: "05 秩序",
+    title: "秩序与破格志",
+    englishTitle: "Order & Rupture",
+    accent: "#D13B27",
+    hook: "拆掉雕花只为把秩序还给内容；网格一旦沦为牢笼，真正的生命力就从破格处诞生。",
+    labs: [
+      "百年海报时间轴变形器：同一场贝多芬第九交响曲海报跨越 1895–2026 五个时代，一键开启网格 X-Ray",
+      "留白压力测试台：拉动留白比例与字号倍率，亲眼看传单如何蜕变为画廊海报",
+      "比例 X-Ray 透视仪：叠印帕特农神庙、ISO A4 (1:√2)、浮世绘与 16:9 屏幕的黄金螺旋与网格",
+    ],
+    liveHref: "./order-rupture/",
+    repoHref: "https://github.com/tom61-bl/visual-atlas/tree/main/apps/order-rupture",
+  },
+  {
+    num: "06",
+    shortTag: "06 风土",
+    title: "风土与器物志",
+    englishTitle: "East & West",
+    accent: "#5B8A8A",
+    hook: "中国的气韵留白、日本的侘寂与间、欧美的几何理性，三套底层美学操作系统决定了眼睛如何观看世界、器物如何面对时间。",
+    labs: [
+      "同物三文明切换器：茶器、庭院、书封在宋代风雅、日本侘寂与德国包豪斯间实时变形并拆解文化基因",
+      "焦点透视 vs 散点透视画布：拖动西方单一灭点，对照东方长卷游目骋怀的多视角画卷",
+      "时间包浆滑块 (0 → 50 年)：工业铝壳越用越旧，手工粗陶却长出开片包浆与金缮痕迹",
+    ],
+    liveHref: "./east-west/",
+    repoHref: "https://github.com/tom61-bl/visual-atlas/tree/main/apps/east-west",
+  },
+  {
+    num: "07",
+    shortTag: "07 符号",
+    title: "符号与隐喻志",
+    englishTitle: "Signs & Metaphors",
+    accent: "#E04F26",
+    hook: "推不开的门常常源自撒谎的把手。从活化石软盘图标到 288 元矿泉水，日常器物一直在无声发送符号指令。",
+    labs: [
+      "诺曼门排雷盲测：四道直觉陷阱题盲测 + 一键修复 Affordance，测出你的日常防坑生存分",
+      "图标演化考古滑块 (1984 → 2026)：拖动抽象度看软盘、听筒、快门、文件夹如何脱离物理原型",
+      "2 元 vs 288 元矿泉水符号调音台：调动瓶型、材质、字体、留白与文案神话，实时围观感知身价飙升",
+    ],
+    liveHref: "./signs-metaphors/",
+    repoHref: "https://github.com/tom61-bl/visual-atlas/tree/main/apps/signs-metaphors",
+  },
+];
+
+const ALL_ISSUES: IssueVolume[] = [MANIFESTO_ISSUE, ...SEASON_1_ISSUES, ...SEASON_2_ISSUES];
+
 const HUE_SPECIMENS = [
   { name: "黄 60°", hslHue: 54, oklchHue: 95 },
   { name: "绿 145°", hslHue: 142, oklchHue: 148 },
@@ -152,10 +202,22 @@ const ACTION_ARCHIVE_ITEMS: ArchiveAction[] = [
     note: "消除山寨界面的生硬视觉割裂",
   },
   {
-    id: "vote-issue-05",
-    issue: "ROADMAP",
-    title: "前往 GitHub 为 Issue 05（版式 / 构图 / 动效）投出一票",
-    note: "决定下一卷互动实验的方向",
+    id: "grid-whitespace",
+    issue: "ISSUE 05",
+    title: "在《秩序与破格志》把一张传单的留白从 15% 拉到 45%，感受层级呼吸感",
+    note: "留白给眼睛留出落脚点",
+  },
+  {
+    id: "patina-time",
+    issue: "ISSUE 06",
+    title: "在《风土与器物志》拖动 50 年时间滑块，观察工业铝壳与粗陶茶碗如何面对衰老",
+    note: "看见不同文明的时间哲学",
+  },
+  {
+    id: "norman-door-audit",
+    issue: "ISSUE 07",
+    title: "通关《符号与隐喻志》诺曼门盲测，并在 288 元矿泉水调音台里拆穿溢价神话",
+    note: "识别身边无声的符号指令",
   },
 ];
 
@@ -284,7 +346,16 @@ export default function App() {
         <rect width="100%" height="100%" filter="url(#va-paper-grain)" />
       </svg>
 
-      <AtlasShellHeader current="portal" />
+      <AtlasShellHeader
+        current="portal"
+        links={{
+          portal: "./",
+          manifesto: "./manifesto/",
+          "order-rupture": "./order-rupture/",
+          "east-west": "./east-west/",
+          "signs-metaphors": "./signs-metaphors/",
+        }}
+      />
 
       <main>
         {/* Spread 1: Warm Archival Paper Masthead */}
@@ -295,25 +366,22 @@ export default function App() {
           <div className="zine-inner hero-spread-grid">
             <div>
               <p className="portal-kicker">
-                INDEPENDENT VISUAL MONOGRAPH · 00 宣言 · 01 字 · 02 色 · 03 光 · 04 品牌
+                INDEPENDENT VISUAL MONOGRAPH · 00 宣言 · S1 01–04 · S2 05–07
               </p>
-              <h1 className="portal-headline">把审美直觉拆成亲手可测的光学与几何</h1>
+              <h1 className="portal-headline">把审美直觉拆成亲手可测的光学、秩序与符号</h1>
               <p className="portal-lead">
-                从卷首《美的宣言》追问「无用而用，为之大用」出发，到字形、色彩、布光与品牌几何四卷实战。为什么两个亮度同为
-                50% 的按钮摆在一起像设计事故？为什么山寨圆角在反光边缘断了腰？打开浏览器，亲手拖动滑块验证答案。
+                从卷首《美的宣言》出发，第一季（01–04）拆解字形、色彩、光影与品牌几何，第二季（05–07）深入网格秩序、东西方风土器物与日常符号隐喻。全八卷开源互动，打开浏览器亲手拖动滑块验证答案。
               </p>
 
               <div className="portal-cta-row">
-                <a
-                  href={MANIFESTO_ISSUE.liveHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="portal-btn-primary"
-                >
+                <a href={MANIFESTO_ISSUE.liveHref} className="portal-btn-primary">
                   先读 00 《美的宣言》
                 </a>
+                <a href="#season-2" className="portal-btn-secondary">
+                  直达第二季 05–07 新刊
+                </a>
                 <a href="#proof-bench" className="portal-btn-secondary">
-                  3 秒进入实时实验台
+                  3 秒实时实验台
                 </a>
                 <a
                   href="https://github.com/tom61-bl/visual-atlas"
@@ -325,32 +393,35 @@ export default function App() {
                 </a>
               </div>
 
-              <div className="portal-quick-strip" aria-label="直达全五卷在线特辑">
-                {[MANIFESTO_ISSUE, ...TETRALOGY_ISSUES].map((issue) => (
-                  <a
-                    key={issue.num}
-                    href={issue.liveHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="portal-quick-chip"
-                  >
-                    <span className="portal-quick-num">{issue.num}</span>
-                    <span>{issue.title}</span>
-                  </a>
-                ))}
+              <div className="portal-quick-strip" aria-label="直达全八卷在线特辑">
+                {ALL_ISSUES.map((issue) => {
+                  const isExternal = issue.liveHref.startsWith("http");
+                  return (
+                    <a
+                      key={issue.num}
+                      href={issue.liveHref}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noreferrer" : undefined}
+                      className="portal-quick-chip"
+                    >
+                      <span className="portal-quick-num">{issue.num}</span>
+                      <span>{issue.title}</span>
+                    </a>
+                  );
+                })}
               </div>
             </div>
 
             <figure className="specimen-polaroid" style={{ margin: 0 }}>
               <div className="specimen-plate">
-                <span className="specimen-plate-stamp">PLATE 00 / ARCHIVAL EDITION</span>
+                <span className="specimen-plate-stamp">SEASON 1 + SEASON 2 / 00—07</span>
                 <p className="specimen-plate-quote">无用而用，为之大用。</p>
                 <span className="specimen-plate-sub">
-                  OKLCH · WCAG 2.2 / APCA · 1/d² OPTICS · G2 SUPERELLIPSE
+                  OKLCH · G2 SQUIRCLE · GRID X-RAY · WABI-SABI · SEMIOTICS
                 </span>
               </div>
               <figcaption className="specimen-caption">
-                <span>五卷互动特辑 · 零依赖数学引擎</span>
+                <span>全八卷互动特辑 · 零依赖数学引擎</span>
                 <span className="specimen-caption-hand">编辑批注：别背口诀，动手拉滑块</span>
               </figcaption>
             </figure>
@@ -696,26 +767,26 @@ export default function App() {
           </div>
         </section>
 
-        {/* Spread 3: Warm Paper Five-Part Curatorial Monograph Index */}
+        {/* Spread 3: Warm Paper Eight-Volume Curatorial Monograph Index (00 + Season 1 + Season 2) */}
         <section
           id="issues"
           className="zine-spread zine-spread--paper"
-          aria-label="Visual Atlas 五卷特辑总录"
+          aria-label="Visual Atlas 全八卷特辑总录"
         >
           <span className="zine-bleed-word" aria-hidden="true">
-            00—04
+            00—07
           </span>
           <div className="zine-inner">
             <div className="spread-head">
               <div>
-                <p className="section-eyebrow">CURATORIAL INDEX · FIVE INTERACTIVE VOLUMES</p>
-                <h2 className="section-title">全五卷特辑总录</h2>
+                <p className="section-eyebrow">CURATORIAL INDEX · EIGHT INTERACTIVE VOLUMES</p>
+                <h2 className="section-title">全八卷特辑总录</h2>
                 <p className="section-sub">
-                  卷首 00 宣言定调审美底层逻辑，01 至 04 四卷逐层拆解视觉工程。
+                  卷首 00 宣言定调审美原点，第一季（01–04）拆解视觉工程，第二季（05–07）贯通秩序、风土与日常符号。
                 </p>
               </div>
               <div className="zine-marginalia">
-                <span>推荐阅读顺序：00 → 01 → 02 → 03 → 04</span>
+                <span>推荐阅读路径：00 → S1 (01–04) → S2 (05–07)</span>
               </div>
             </div>
 
@@ -732,12 +803,7 @@ export default function App() {
                 </h3>
                 <p className="issue-hook">{MANIFESTO_ISSUE.hook}</p>
                 <div className="issue-actions">
-                  <a
-                    href={MANIFESTO_ISSUE.liveHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="issue-link-live"
-                  >
+                  <a href={MANIFESTO_ISSUE.liveHref} className="issue-link-live">
                     阅读卷首宣言
                   </a>
                   <a
@@ -759,49 +825,109 @@ export default function App() {
               </div>
             </article>
 
-            <div className="editorial-issue-list">
-              {TETRALOGY_ISSUES.map((issue) => (
-                <article
-                  key={issue.num}
-                  className="editorial-issue-entry"
-                  style={{ borderTopColor: issue.accent }}
-                >
-                  <div>
-                    <div className="issue-top">
-                      <span className="issue-num-badge" style={{ color: issue.accent }}>
-                        ISSUE {issue.num} · {issue.shortTag}
-                      </span>
-                      <span className="issue-en">{issue.englishTitle}</span>
-                    </div>
-                    <h3 className="issue-title">{issue.title}</h3>
-                    <p className="issue-hook">{issue.hook}</p>
-                    <ul className="issue-labs">
-                      {issue.labs.map((lab) => (
-                        <li key={lab}>{lab}</li>
-                      ))}
-                    </ul>
-                  </div>
+            <div id="season-1" className="season-block season-block--first">
+              <div className="season-header">
+                <div className="season-header-left">
+                  <span className="season-badge">SEASON 1 · 01–04</span>
+                  <h3 className="season-title">第一季 · 视觉工程四卷（字、色、光、品牌）</h3>
+                </div>
+                <p className="season-dek">从微观字形与感知色彩，到光学物理与工业级曲率几何</p>
+              </div>
 
-                  <div className="issue-actions">
-                    <a
-                      href={issue.liveHref}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="issue-link-live"
-                    >
-                      打开在线特辑
-                    </a>
-                    <a
-                      href={issue.repoHref}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="issue-link-repo"
-                    >
-                      查看仓库源码
-                    </a>
-                  </div>
-                </article>
-              ))}
+              <div className="editorial-issue-list">
+                {SEASON_1_ISSUES.map((issue) => (
+                  <article
+                    key={issue.num}
+                    className="editorial-issue-entry"
+                    style={{ borderTopColor: issue.accent }}
+                  >
+                    <div>
+                      <div className="issue-top">
+                        <span className="issue-num-badge" style={{ color: issue.accent }}>
+                          ISSUE {issue.num} · {issue.shortTag}
+                        </span>
+                        <span className="issue-en">{issue.englishTitle}</span>
+                      </div>
+                      <h3 className="issue-title">{issue.title}</h3>
+                      <p className="issue-hook">{issue.hook}</p>
+                      <ul className="issue-labs">
+                        {issue.labs.map((lab) => (
+                          <li key={lab}>{lab}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="issue-actions">
+                      <a
+                        href={issue.liveHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="issue-link-live"
+                      >
+                        打开在线特辑
+                      </a>
+                      <a
+                        href={issue.repoHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="issue-link-repo"
+                      >
+                        查看仓库源码
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div id="season-2" className="season-block">
+              <div className="season-header">
+                <div className="season-header-left">
+                  <span className="season-badge season-badge--s2">SEASON 2 · 05–07 · NEW</span>
+                  <h3 className="season-title">第二季 · 秩序、风土与符号三卷</h3>
+                </div>
+                <p className="season-dek">从现代主义网格与跨文明审美系统，直击日常器物与隐喻解码</p>
+              </div>
+
+              <div className="editorial-issue-list editorial-issue-list--s2">
+                {SEASON_2_ISSUES.map((issue) => (
+                  <article
+                    key={issue.num}
+                    className="editorial-issue-entry"
+                    style={{ borderTopColor: issue.accent }}
+                  >
+                    <div>
+                      <div className="issue-top">
+                        <span className="issue-num-badge" style={{ color: issue.accent }}>
+                          ISSUE {issue.num} · {issue.shortTag}
+                        </span>
+                        <span className="issue-en">{issue.englishTitle}</span>
+                      </div>
+                      <h3 className="issue-title">{issue.title}</h3>
+                      <p className="issue-hook">{issue.hook}</p>
+                      <ul className="issue-labs">
+                        {issue.labs.map((lab) => (
+                          <li key={lab}>{lab}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="issue-actions">
+                      <a href={issue.liveHref} className="issue-link-live">
+                        阅读本卷特辑
+                      </a>
+                      <a
+                        href={issue.repoHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="issue-link-repo"
+                      >
+                        查看源码目录
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -838,20 +964,20 @@ export default function App() {
               <div className="arch-column">
                 <div className="arch-pkg">@visual-atlas/design-system</div>
                 <p className="arch-desc">
-                  跨卷共享编辑部组件与设计令牌：包含五卷统一导航栏、实时无障碍对比度徽章、双栏对照实验台与可追溯文献面板。
+                  跨卷共享编辑部组件与设计令牌：包含全八卷统一导航栏（00–07）、实时无障碍对比度徽章、双栏对照实验台与可追溯文献面板。
                 </p>
               </div>
             </div>
 
-            <div className="vote-banner" aria-label="下一期特辑投票">
+            <div className="vote-banner" aria-label="第三季特辑投票">
               <div>
                 <h3 style={{ margin: 0, fontFamily: "var(--va-font-display)", fontSize: "1.45rem" }}>
-                  下一卷你想拆解什么？参与 Issue 05 选题投票
+                  第三季你想拆解什么？参与 Season 3 选题投票
                 </h3>
                 <div className="vote-candidates">
-                  <span className="vote-pill">05 版式志 · Layout &amp; Grid</span>
-                  <span className="vote-pill">06 构图志 · Composition</span>
-                  <span className="vote-pill">07 动效志 · Motion &amp; Spring</span>
+                  <span className="vote-pill">08 动效志 · Motion &amp; Spring</span>
+                  <span className="vote-pill">09 空间与建筑 · Space &amp; Architecture</span>
+                  <span className="vote-pill">10 声音与触感 · Sound &amp; Haptics</span>
                 </div>
               </div>
               <a
@@ -925,7 +1051,7 @@ export default function App() {
                 </div>
                 <p style={{ margin: "0.4rem 0 0", fontSize: "0.84rem", color: "var(--va-ink-muted)" }}>
                   {completedCount === ACTION_ARCHIVE_ITEMS.length
-                    ? "全部 6 项视觉实验已归档完成，像素眼已就绪。"
+                    ? `全部 ${ACTION_ARCHIVE_ITEMS.length} 项视觉实验已归档完成，像素眼已就绪。`
                     : `已完成 ${completedPct}%，挑一项顺手在今天的项目里试试。`}
                 </p>
                 <button type="button" className="passport-reset" onClick={resetArchive}>
@@ -938,8 +1064,8 @@ export default function App() {
       </main>
 
       <SourcePanel
-        chapter="Visual Atlas 五卷本美学、光学与几何基准"
-        updated="2026-12-12"
+        chapter="Visual Atlas 全八卷美学、光学、秩序与符号基准"
+        updated="2026-12-19"
         sources={[
           {
             label: "Björn Ottosson: A perceptual color space for image processing (Oklab / OKLCH)",

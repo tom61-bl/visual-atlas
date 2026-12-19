@@ -4,7 +4,10 @@ export type AtlasId =
   | "type-atlas"
   | "chromatic-atlas"
   | "light-shadow"
-  | "brand-anatomy";
+  | "brand-anatomy"
+  | "order-rupture"
+  | "east-west"
+  | "signs-metaphors";
 
 export interface AtlasShellHeaderProps {
   current: AtlasId;
@@ -43,6 +46,21 @@ const DEFAULT_LINKS: Record<AtlasId, { label: string; shortLabel: string; href: 
     shortLabel: "04 品牌",
     href: "https://tom61-bl.github.io/brand-aesthetics-deconstruction/",
   },
+  "order-rupture": {
+    label: "05 秩序",
+    shortLabel: "05 秩序",
+    href: "https://tom61-bl.github.io/visual-atlas/order-rupture/",
+  },
+  "east-west": {
+    label: "06 风土",
+    shortLabel: "06 风土",
+    href: "https://tom61-bl.github.io/visual-atlas/east-west/",
+  },
+  "signs-metaphors": {
+    label: "07 符号",
+    shortLabel: "07 符号",
+    href: "https://tom61-bl.github.io/visual-atlas/signs-metaphors/",
+  },
 };
 
 const ISSUE_ORDER: AtlasId[] = [
@@ -51,6 +69,9 @@ const ISSUE_ORDER: AtlasId[] = [
   "chromatic-atlas",
   "light-shadow",
   "brand-anatomy",
+  "order-rupture",
+  "east-west",
+  "signs-metaphors",
 ];
 
 export function AtlasShellHeader({

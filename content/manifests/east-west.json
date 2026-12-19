@@ -1,0 +1,115 @@
+{
+  "id": "east-west",
+  "name": "风土与器物志",
+  "englishName": "East & West: Three Cultural Operating Systems of Beauty",
+  "tagline": "拆解中国气韵、日本侘寂与欧美几何三套底层美学系统，在透视、留白与时间包浆中读懂器物里的文明代码。",
+  "codeLicense": "MIT",
+  "contentLicense": "CC-BY-SA-4.0",
+  "chapters": [
+    {
+      "id": "three-cultural-os",
+      "number": "01",
+      "title": "三套底层美学操作系统",
+      "subtitle": "Three Cultural Operating Systems of Beauty",
+      "summary": "以同物三文明切换器对照宋代风雅、日本侘寂与德国包豪斯，在茶器、庭院与书封中看清气韵、间与几何理性的分野。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "宗白华《美学散步》（上海人民出版社）",
+          "href": "https://book.douban.com/subject/1007914/",
+          "note": "关于中国艺术空间意识、虚实相生与气韵生动的经典论述"
+        },
+        {
+          "label": "Leonard Koren: Wabi-Sabi for Artists, Designers, Poets & Philosophers",
+          "href": "https://leonardkoren.com/wabi-sabi/",
+          "note": "系统梳理日本侘寂美学的非对称、不完整与无常特质"
+        },
+        {
+          "label": "Vitsoe: Dieter Rams' Ten Principles for Good Design",
+          "href": "https://www.vitsoe.com/gb/about/good-design",
+          "note": "包豪斯与乌尔姆传统延续下的欧美几何理性与少即更好原则"
+        }
+      ]
+    },
+    {
+      "id": "perspective-optics",
+      "number": "02",
+      "title": "眼睛怎么看世界：散点 vs 焦点透视",
+      "subtitle": "Multi-Point Scroll vs Linear Vanishing-Point Perspective",
+      "summary": "通过可交互光学画布体验文艺复兴焦点透视的定点凝视，与中国山水长卷高远、深远、平远的步移景异。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Leon Battista Alberti: De Pictura (1435)",
+          "href": "https://www.britannica.com/biography/Leon-Battista-Alberti",
+          "note": "文艺复兴单点焦点透视与画面如窗理论的奠基文献"
+        },
+        {
+          "label": "郭熙《林泉高致》· 中国哲学书电子化计划",
+          "href": "https://ctext.org/wiki.pl?if=gb&res=413191",
+          "note": "宋代山水画三远法（高远、深远、平远）与散点游观视角"
+        }
+      ]
+    },
+    {
+      "id": "attitudes-to-emptiness",
+      "number": "03",
+      "title": "面对“空”的三种态度",
+      "subtitle": "Qi-Void, Ma, and Negative Space",
+      "summary": "对比中国计白当黑的流动气韵、日本间的时空停顿与欧美负空间的图底秩序，理解空白如何塑造画面呼吸。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "原研哉《白》（Kenya Hara: White）",
+          "href": "https://www.ndc.co.jp/hara/en/",
+          "note": "从日本平面设计与建筑视角探讨白、空与接收容器的概念"
+        },
+        {
+          "label": "谷崎润一郎《阴翳礼赞》（In Praise of Shadows, 1933）",
+          "href": "https://www.britannica.com/biography/Tanizaki-Junichiro",
+          "note": "东方居室、纸窗与暗影中的留白与空间感受"
+        }
+      ]
+    },
+    {
+      "id": "philosophies-of-time",
+      "number": "04",
+      "title": "面对“时间”的两种哲学",
+      "subtitle": "Fear of Decay vs Cultivation of Patina",
+      "summary": "借由零至五十年时间包浆滑块，对比阳极氧化铝工业外壳的磨损折旧与手作陶碗的开片、茶养与金缮新生。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Leonard Koren: Wabi-Sabi — Impermanence and Patina",
+          "href": "https://leonardkoren.com/wabi-sabi/",
+          "note": "器物随时间老化而获得温润与尊严的东方时间观"
+        },
+        {
+          "label": "The Metropolitan Museum of Art: Kintsugi & Japanese Ceramics",
+          "href": "https://www.metmuseum.org/toah/hd/jcer/hd_jcer.htm",
+          "note": "日本茶陶与金缮工艺对裂痕与修复痕迹的审美转化"
+        }
+      ]
+    },
+    {
+      "id": "artifact-atlas-and-field-checklist",
+      "number": "05",
+      "title": "跨文明器物图谱与审美田野清单",
+      "subtitle": "Cross-Civilization Artifacts & Field Observation Archive",
+      "summary": "解剖宋瓷、京都枯山水与 Braun SK4 三件文明标本，并用可持久化的审美田野清单在日常里练习跨文明观看。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "National Palace Museum: Northern Song Ru Ware",
+          "href": "https://www.npm.gov.tw/",
+          "note": "北宋汝窑天青釉器物的形制比例、开片与支钉工艺考证"
+        },
+        {
+          "label": "Braun Design Collection: SK 4 Phonosuper (1956)",
+          "href": "https://www.moma.org/collection/works/2522",
+          "note": "MoMA 馆藏 Dieter Rams 与 Hans Gugelot 设计的 Braun SK 4 唱片机档案"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "signs-metaphors",
+  "name": "符号与隐喻志",
+  "englishName": "Signs & Metaphors",
+  "tagline": "诺曼门排雷盲测、图标演化考古滑块、2 元 vs 288 元矿泉水符号调音台与街头观察清单。",
+  "codeLicense": "MIT",
+  "contentLicense": "CC-BY-SA-4.0",
+  "chapters": [
+    {
+      "id": "norman-doors-affordance",
+      "number": "01",
+      "title": "不是你笨，是门在撒谎",
+      "subtitle": "Affordance & Signifier",
+      "summary": "借唐·诺曼的示能与意符理论，通过四轮诺曼门排雷盲测，拆解推拉门、炉灶旋钮、弹窗与电梯面板的直觉陷阱。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Don Norman: The Design of Everyday Things (jnd.org)",
+          "href": "https://jnd.org/books/the-design-of-everyday-things-revised-and-expanded-edition/",
+          "note": "唐·诺曼关于示能（Affordance）、意符（Signifier）与自然映射的经典论述"
+        },
+        {
+          "label": "Nielsen Norman Group: Affordances, Signifiers, and Conceptual Models",
+          "href": "https://www.nngroup.com/articles/signifiers-not-affordances/",
+          "note": "区分物理示能与视觉意符，解释为何好设计无需贴纸说明"
+        }
+      ]
+    },
+    {
+      "id": "living-fossil-icons",
+      "number": "02",
+      "title": "活化石图标：为什么保存键还是软盘？",
+      "subtitle": "Skeuomorphic Fossils · 1984–2026",
+      "summary": "以索绪尔能指与所指的任意性为镜，拖动考古滑块观察软盘、听筒、快门与文件夹如何脱离实物独立存活。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Encyclopaedia Britannica: Ferdinand de Saussure & Semiotics",
+          "href": "https://www.britannica.com/biography/Ferdinand-de-Saussure",
+          "note": "索绪尔《普通语言学教程》中能指（Signifier）与所指（Signified）的任意联结"
+        },
+        {
+          "label": "Interaction Design Foundation: Skeuomorphism",
+          "href": "https://www.interaction-design.org/literature/topics/skeuomorphism",
+          "note": "拟物设计如何作为认知桥梁，最终沉淀为抽象文化符号"
+        }
+      ]
+    },
+    {
+      "id": "water-bottle-mythology",
+      "number": "03",
+      "title": "一瓶水为什么能卖 288 元？",
+      "subtitle": "Roland Barthes · Mythologies & Consumer Signs",
+      "summary": "用罗兰·巴特神话学解剖消费符号的二次编码，在五维符号调音台里亲手把同一瓶 H2O 从 2 元调成 288 元。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Encyclopaedia Britannica: Roland Barthes & Mythologies",
+          "href": "https://www.britannica.com/biography/Roland-Barthes",
+          "note": "罗兰·巴特《神话学》（1957）关于日常商品如何被二次编码为阶级与文化神话"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy: Semiotics",
+          "href": "https://plato.stanford.edu/entries/peirce-semiotics/",
+          "note": "符号学谱系：像似符、指示符与规约符如何共同构建社会意义"
+        }
+      ]
+    },
+    {
+      "id": "dark-patterns-spatial-power",
+      "number": "04",
+      "title": "看不见的推手：暗黑模式与空间权力",
+      "subtitle": "Deceptive Patterns & Spatial Power",
+      "summary": "揭开界面暗黑模式与物理空间规训背后的视觉不对称、路径摩擦与隐形诱导。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Harry Brignull: Deceptive Patterns (formerly Dark Patterns)",
+          "href": "https://www.deceptive.design/",
+          "note": "Harry Brignull 整理的界面欺骗模式分类与消费者保护案例库"
+        },
+        {
+          "label": "Federal Trade Commission: Bringing Dark Patterns to Light (2022)",
+          "href": "https://www.ftc.gov/reports/staff-report-bringing-dark-patterns-light",
+          "note": "美国联邦贸易委员会关于视觉误导与退订摩擦的官方调查报告"
+        }
+      ]
+    },
+    {
+      "id": "street-decoder-archive",
+      "number": "05",
+      "title": "日常符号解码手册",
+      "subtitle": "Field Decoder & Street Observation Archive",
+      "summary": "随身可用的四维符号解码速查卡，配合本地持久化的街头观察清单，把批判性视觉训练带回真实日常。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Visual Atlas Open Source Anthology",
+          "href": "https://github.com/tom61-bl/visual-atlas",
+          "note": "Visual Atlas 开源互动视觉美学丛书主仓库"
+        }
+      ]
+    }
+  ]
+}

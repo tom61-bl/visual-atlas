@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07 符号与隐喻志 · Signs &amp; Metaphors | Visual Atlas</title>
+  <meta name="description" content="Visual Atlas 第七卷《符号与隐喻志》：诺曼门排雷盲测、图标演化考古滑块、2元 vs 288元矿泉水符号调音台与街头观察清单。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Long+Cang&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/signs-metaphors.css">
+</head>
+<body>
+  <!-- Subtle Fixed Archival Paper Grain Overlay (feTurbulence) -->
+  <svg class="paper-grain" aria-hidden="true" focusable="false">
+    <filter id="zine-paper-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#zine-paper-noise)" />
+  </svg>
+
+  <a class="skip-link" href="#main-content">跳至正文</a>
+
+  <header class="va-shell-header" aria-label="Visual Atlas 系列导航">
+    <div class="va-shell-inner">
+      <a class="va-shell-brand" href="../">Visual Atlas</a>
+      <nav class="va-shell-nav" aria-label="特辑切换">
+        <a class="va-shell-link" href="../manifesto/">00 宣言</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/font-magazine-v1/">01 字</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/color-atlas/">02 色</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/light-shadow/">03 光</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/brand-aesthetics-deconstruction/">04 品牌</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../order-rupture/">05 秩序</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../east-west/">06 风土</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link is-active" href="./" aria-current="page">07 符号</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Spread 00: Hero (Editorial Paper #F5F3EE + Oversized Bleed 07) -->
+    <section class="hero spread-paper" aria-labelledby="hero-title">
+      <div class="bleed-backdrop bleed-hero" aria-hidden="true">07</div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-seal-row">
+            <span class="seal-stamp" aria-label="符号零七">符号<br>零七</span>
+            <p class="hero-meta">ISSUE 07 · Visual Atlas 符号学特辑 · 独立刊物版</p>
+          </div>
+          <h1 id="hero-title" class="hero-title">符号与隐喻志</h1>
+          <p class="hero-en" lang="en">Signs &amp; Metaphors — How Design Speaks Without Words</p>
+          <p class="hero-thesis">
+            好设计从不靠贴纸解释自己。一个把手、一枚图标、一寸留白，早在文字开口前就下达了指令。
+          </p>
+          <p class="hero-lead">
+            从让你推拉迟疑的玻璃门，到早已灭绝却稳坐工具栏的软盘，再到把普通 H2O 卖出百倍高价的消费神话，本卷带你拆解日常世界里沉默却锋利的符号语言。
+          </p>
+          <p class="editor-margin-note">
+            <svg class="hand-arrow" viewBox="0 0 56 26" aria-hidden="true">
+              <path d="M 3 19 C 16 4, 34 4, 49 13 M 41 6 L 50 13 L 40 19" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>编者手记：先别急着读结论，下面三台实验室都在等你上手。</span>
+          </p>
+          <nav class="chapter-jump" aria-label="本卷目录">
+            <a href="#ch-norman">01 诺曼门排雷</a>
+            <a href="#ch-fossils">02 活化石图标</a>
+            <a href="#ch-myth">03 288元水调音台</a>
+            <a href="#ch-dark">04 暗黑模式与权力</a>
+            <a href="#ch-field">05 日常解码手册</a>
+          </nav>
+        </div>
+
+        <figure class="hero-plate specimen-tilt" aria-label="符号学三层解剖图版">
+          <svg viewBox="0 0 420 500" role="img" aria-label="能指与所指、诺曼门推板与软盘符号的叠合编辑图版">
+            <rect x="14" y="14" width="392" height="472" fill="#F5F3EE" stroke="#121317" stroke-width="1.2"/>
+            <rect x="24" y="24" width="372" height="452" fill="none" stroke="rgba(18,19,23,0.22)" stroke-width="0.75"/>
+            <!-- Signal grid -->
+            <line x1="24" y1="176" x2="396" y2="176" stroke="rgba(18,19,23,0.16)" stroke-width="0.75" stroke-dasharray="3 4"/>
+            <line x1="24" y1="336" x2="396" y2="336" stroke="rgba(18,19,23,0.16)" stroke-width="0.75" stroke-dasharray="3 4"/>
+            <line x1="210" y1="24" x2="210" y2="476" stroke="rgba(18,19,23,0.16)" stroke-width="0.75" stroke-dasharray="3 4"/>
+
+            <!-- Top-left: Signifier / Signified equation -->
+            <rect x="44" y="64" width="144" height="90" fill="#121317"/>
+            <text x="116" y="98" text-anchor="middle" fill="#F5F3EE" font-size="13" font-family="Noto Serif SC, serif" font-weight="700">能指 SIGNIFIER</text>
+            <line x1="64" y1="112" x2="168" y2="112" stroke="#E04F26" stroke-width="2"/>
+            <text x="116" y="136" text-anchor="middle" fill="#E8C547" font-size="13" font-family="Noto Serif SC, serif" font-weight="700">所指 SIGNIFIED</text>
+
+            <!-- Top-right: Push Plate vs Pull Handle -->
+            <rect x="236" y="64" width="60" height="90" fill="none" stroke="#121317" stroke-width="1.4"/>
+            <rect x="274" y="92" width="12" height="36" fill="#E04F26"/>
+            <text x="266" y="168" text-anchor="middle" fill="#52555E" font-size="9" font-family="JetBrains Mono, monospace">PUSH PLATE</text>
+
+            <rect x="314" y="64" width="60" height="90" fill="none" stroke="#121317" stroke-width="1.4"/>
+            <path d="M 358 88 L 366 88 L 366 130 L 358 130" fill="none" stroke="#1C7C6B" stroke-width="2.4" stroke-linecap="round"/>
+            <text x="344" y="168" text-anchor="middle" fill="#52555E" font-size="9" font-family="JetBrains Mono, monospace">PULL BAR</text>
+
+            <!-- Middle: Giant Semiotic Eye & Floppy Fossil -->
+            <circle cx="210" cy="256" r="68" fill="#121317"/>
+            <circle cx="210" cy="256" r="56" fill="none" stroke="#E8C547" stroke-width="1" stroke-dasharray="4 4"/>
+            <!-- Minimal Floppy icon inside circle -->
+            <path d="M 184 228 H 228 L 238 238 V 284 H 184 Z" fill="none" stroke="#F5F3EE" stroke-width="2.2" stroke-linejoin="round"/>
+            <rect x="195" y="228" width="26" height="18" fill="#E04F26"/>
+            <rect x="194" y="256" width="32" height="28" fill="none" stroke="#F5F3EE" stroke-width="1.6"/>
+            <line x1="201" y1="265" x2="219" y2="265" stroke="#E8C547" stroke-width="1.5"/>
+            <line x1="201" y1="272" x2="215" y2="272" stroke="#E8C547" stroke-width="1.5"/>
+
+            <!-- Signal badges -->
+            <rect x="44" y="232" width="76" height="24" fill="#1C7C6B"/>
+            <text x="82" y="248" text-anchor="middle" fill="#F5F3EE" font-size="10" font-family="JetBrains Mono, monospace">AFFORDANCE</text>
+            <rect x="300" y="258" width="76" height="24" fill="#E04F26"/>
+            <text x="338" y="274" text-anchor="middle" fill="#F5F3EE" font-size="10" font-family="JetBrains Mono, monospace">MYTHOLOGY</text>
+
+            <!-- Bottom: Price Spectrum 2 -> 288 -->
+            <text x="44" y="366" fill="#121317" font-size="10" font-family="JetBrains Mono, monospace">H₂O SIGN VALUE SPECTRUM</text>
+            <rect x="44" y="382" width="332" height="16" fill="#E6E2D8" stroke="#121317" stroke-width="1"/>
+            <rect x="44" y="382" width="44" height="16" fill="#1C7C6B"/>
+            <rect x="88" y="382" width="110" height="16" fill="#E8C547"/>
+            <rect x="198" y="382" width="178" height="16" fill="#E04F26"/>
+            <text x="44" y="416" fill="#121317" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600">¥2</text>
+            <text x="198" y="416" text-anchor="middle" fill="#121317" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600">¥28</text>
+            <text x="376" y="416" text-anchor="end" fill="#E04F26" font-size="12" font-family="JetBrains Mono, monospace" font-weight="600">¥288</text>
+
+            <!-- Handwritten editorial pointer -->
+            <path d="M 106 314 Q 134 300 150 282" fill="none" stroke="#E04F26" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M 142 283 L 151 281 L 149 290" fill="none" stroke="#E04F26" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="44" y="324" fill="#E04F26" font-size="13" font-family="Long Cang, cursive">活化石能指</text>
+
+            <text x="42" y="46" fill="#52555E" font-size="10" font-family="JetBrains Mono, monospace">PLATE 07 / 4:5</text>
+            <text x="378" y="46" text-anchor="end" fill="#52555E" font-size="10.5" font-family="Noto Serif SC, serif">沉默的指令系统</text>
+            <text x="42" y="458" fill="#52555E" font-size="9.5" font-family="JetBrains Mono, monospace">SAUSSURE · NORMAN · BARTHES</text>
+            <text x="378" y="458" text-anchor="end" fill="#52555E" font-size="10" font-family="Noto Serif SC, serif">视觉符号学</text>
+          </svg>
+          <figcaption class="plate-caption">
+            <span class="caption-tick">FIG. 07</span>
+            物理形态发出动作暗示，历史习惯沉淀为活化石图标，包装语境则把同一瓶水编码成阶层神话。
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Spread 01: CH 01 Norman Doors (Editorial Paper #F5F3EE + Bleed 门) -->
+    <section id="ch-norman" class="chapter spread-paper">
+      <div class="bleed-backdrop bleed-right" aria-hidden="true">门</div>
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 01</span>
+            <span class="chapter-sub-en" lang="en">Affordance &amp; Signifier</span>
+          </div>
+          <h2 class="chapter-title">不是你笨，是门在撒谎</h2>
+          <p class="chapter-dek">当你在一扇玻璃门前拉了半天却纹丝不动，错在门把手给了错误信号。</p>
+        </div>
+
+        <div class="essay-two-col">
+          <div class="essay-prose">
+            <p>
+              认知科学家唐·诺曼提出两个核心词：示能决定物体能怎么用，意符告诉人该在哪里动手。一块平坦金属板天然暗示前推，一根竖直拉手天然邀请握拉。
+            </p>
+          </div>
+          <div class="essay-prose">
+            <p>
+              一旦推门装上拉手，设计师就只好补贴一张写着「推」的纸条。需要文字打补丁的日常器物，往往意味着视觉信号已经先说了一次谎。
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Lab 01: Norman Door Blind Test -->
+        <div id="norman-lab" class="interactive-stage" aria-labelledby="norman-heading">
+          <div class="stage-bar">
+            <div>
+              <span class="stage-tick">INTERACTIVE LAB 01 · BLIND TEST</span>
+              <h3 id="norman-heading" class="stage-title">诺曼门排雷盲测</h3>
+              <p class="stage-desc">四道高频日常直觉陷阱。先凭第一反应作答，再一键修复示能，看看好设计如何消除犹豫。</p>
+            </div>
+            <div class="round-stepper" id="norman-stepper" role="tablist" aria-label="盲测关卡">
+              <button type="button" class="step-pill is-active touch-manipulation" role="tab" aria-selected="true" data-round="0">01 玻璃门</button>
+              <button type="button" class="step-pill touch-manipulation" role="tab" aria-selected="false" data-round="1">02 燃气灶</button>
+              <button type="button" class="step-pill touch-manipulation" role="tab" aria-selected="false" data-round="2">03 退订窗</button>
+              <button type="button" class="step-pill touch-manipulation" role="tab" aria-selected="false" data-round="3">04 电梯板</button>
+            </div>
+          </div>
+
+          <div class="norman-stage-grid" id="norman-stage-grid">
+            <div class="norman-visual-panel">
+              <div class="visual-meta-bar">
+                <span class="visual-status-badge" id="norman-status-badge">状态：原始陷阱现场</span>
+                <span class="visual-round-tag" id="norman-round-tag">ROUND 1 / 4</span>
+              </div>
+              <div class="norman-svg-wrap" id="norman-svg-wrap">
+                <!-- Dynamic interactive SVG injected by JS -->
+              </div>
+            </div>
+
+            <div class="norman-control-panel">
+              <h4 class="norman-prompt-title" id="norman-prompt-title"></h4>
+              <p class="norman-prompt-desc" id="norman-prompt-desc"></p>
+
+              <div class="norman-choices" id="norman-choices" role="group" aria-label="盲测选项">
+                <!-- Populated by JS -->
+              </div>
+
+              <div class="norman-feedback" id="norman-feedback" aria-live="polite" hidden>
+                <div class="feedback-verdict" id="norman-verdict"></div>
+                <p class="feedback-explain" id="norman-explain"></p>
+                <div class="feedback-actions">
+                  <button type="button" class="btn-fix touch-manipulation" id="btn-fix-affordance">一键修复示能</button>
+                  <button type="button" class="btn-next touch-manipulation" id="btn-next-round">下一题 →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Survival Score Card (Shown after completing all 4 rounds) -->
+          <div class="norman-scorecard" id="norman-scorecard" hidden aria-live="polite">
+            <div class="scorecard-left">
+              <span class="stage-tick">INTUITION SURVIVAL REPORT</span>
+              <h4 class="scorecard-title" id="scorecard-rank">直觉幸存报告</h4>
+              <p class="scorecard-summary" id="scorecard-summary"></p>
+            </div>
+            <div class="scorecard-right">
+              <div class="score-big">
+                <span id="score-num">0</span><span class="score-denom">/4</span>
+              </div>
+              <span class="score-label">直觉幸存率</span>
+              <button type="button" class="btn-secondary touch-manipulation" id="btn-replay-norman">重测四关</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spread 02: CH 02 Living Fossil Icons (Full-Bleed Signal Black #121317 + Bleed 02) -->
+    <section id="ch-fossils" class="chapter spread-dark">
+      <div class="bleed-backdrop bleed-left bleed-on-dark" aria-hidden="true">02</div>
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 02</span>
+            <span class="chapter-sub-en" lang="en">Skeuomorphic Fossils · 1984–2026</span>
+          </div>
+          <h2 class="chapter-title">活化石图标：为什么保存键还是软盘？</h2>
+          <p class="chapter-dek">两千零零年后出生的人从未摸过 3.5 寸软盘，却能在一秒内认出它代表保存。</p>
+        </div>
+
+        <div class="why-editorial-grid">
+          <div class="essay-narrow">
+            <p>
+              语言学家索绪尔指出，能指与所指之间本无必然血缘，全靠群体约定俗成。早期数字界面借用物理世界的软盘、听筒与文件夹，帮人类跨越陌生门槛。
+            </p>
+            <p>
+              四十年后，这些实体陆续退场，图标却留在屏幕里成了活化石。当拟物细节逐层剥离，它们脱离了原本的器物，直接演化成全人类通用的抽象文字。
+            </p>
+          </div>
+          <aside class="dark-marginalia" aria-label="图标演化数据旁注">
+            <div class="metric-callout">
+              <span class="metric-num">42<span class="metric-suffix">YR</span></span>
+              <span class="metric-unit">1984 – 2026 符号存续期</span>
+              <p class="metric-note">索尼停产 3.5 寸软盘已逾十年，但软盘轮廓仍是全球识别度最高的保存图标。</p>
+            </div>
+            <p class="editor-margin-note on-dark">
+              <svg class="hand-arrow" viewBox="0 0 56 26" aria-hidden="true">
+                <path d="M 4 6 C 14 22, 34 22, 50 11 M 41 9 L 51 11 L 45 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>拖动滑块，看实体如何一步步蒸发成线条。</span>
+            </p>
+          </aside>
+        </div>
+
+        <!-- Interactive Lab 02: Icon Evolution Archaeology Slider -->
+        <div id="fossil-lab" class="interactive-stage stage-on-dark" aria-labelledby="fossil-heading">
+          <div class="stage-bar">
+            <div>
+              <span class="stage-tick">INTERACTIVE LAB 02 · ARCHAEOLOGY SLIDER</span>
+              <h3 id="fossil-heading" class="stage-title">图标演化考古滑块</h3>
+              <p class="stage-desc">切换四枚数字活化石，拖动抽象度滑块，观察 1984 物理原型如何平滑蜕变为 2026 极简符号。</p>
+            </div>
+            <div class="fossil-tabs" id="fossil-tabs" role="tablist" aria-label="选择考古图标">
+              <button type="button" class="fossil-tab is-active touch-manipulation" role="tab" aria-selected="true" data-icon="floppy">保存 · 软盘</button>
+              <button type="button" class="fossil-tab touch-manipulation" role="tab" aria-selected="false" data-icon="phone">通话 · 听筒</button>
+              <button type="button" class="fossil-tab touch-manipulation" role="tab" aria-selected="false" data-icon="camera">拍照 · 快门</button>
+              <button type="button" class="fossil-tab touch-manipulation" role="tab" aria-selected="false" data-icon="folder">归档 · 文件夹</button>
+            </div>
+          </div>
+
+          <div class="fossil-grid">
+            <div class="fossil-canvas-col">
+              <div class="fossil-stage-frame">
+                <div class="fossil-corner-tag" id="fossil-year-tag">1984 · PHYSICAL</div>
+                <div class="fossil-svg-host" id="fossil-svg-host" aria-live="polite">
+                  <!-- Dynamic smooth-morphing inline SVG -->
+                </div>
+                <div class="fossil-stage-caption" id="fossil-stage-caption">物理原型：金属滑片、写保护缺口与纸质标签清晰可见</div>
+              </div>
+            </div>
+
+            <div class="fossil-controls-col">
+              <div class="slider-header">
+                <label class="slider-label" for="fossil-slider">抽象演化轴</label>
+                <span class="slider-readout" id="fossil-readout">0% · 物理原型</span>
+              </div>
+              <input id="fossil-slider" class="fossil-slider touch-manipulation" type="range" min="0" max="100" value="0" step="1" aria-label="图标抽象程度滑块">
+              <div class="slider-stops" role="group" aria-label="快速跳转时代">
+                <button type="button" class="stop-btn is-active touch-manipulation" data-val="0">1984<br><span>物理原型</span></button>
+                <button type="button" class="stop-btn touch-manipulation" data-val="34">2007<br><span>拟物高光</span></button>
+                <button type="button" class="stop-btn touch-manipulation" data-val="68">2014<br><span>扁平几何</span></button>
+                <button type="button" class="stop-btn touch-manipulation" data-val="100">2026<br><span>极简符号</span></button>
+              </div>
+
+              <div class="fossil-telemetry">
+                <div class="tele-card">
+                  <span class="tele-label">几何元素数</span>
+                  <span class="tele-val" id="tele-elements">14</span>
+                </div>
+                <div class="tele-card">
+                  <span class="tele-label">实体依赖度</span>
+                  <span class="tele-val" id="tele-physical">100%</span>
+                </div>
+                <div class="tele-card">
+                  <span class="tele-label">跨代识别率</span>
+                  <span class="tele-val" id="tele-recognition">96%</span>
+                </div>
+              </div>
+
+              <div class="fossil-note-box">
+                <span class="fossil-note-kicker" id="fossil-note-kicker">考古笔记 · 实物参照期</span>
+                <p class="fossil-note-text" id="fossil-note-text"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spread 03: CH 03 2 Yuan vs 288 Yuan Water Bottle (Editorial Paper #F5F3EE + Bleed 水) -->
+    <section id="ch-myth" class="chapter spread-paper">
+      <div class="bleed-backdrop bleed-right" aria-hidden="true">水</div>
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 03</span>
+            <span class="chapter-sub-en" lang="en">Roland Barthes · Mythologies &amp; Consumer Signs</span>
+          </div>
+          <h2 class="chapter-title">一瓶水为什么能卖 288 元？</h2>
+          <p class="chapter-dek">瓶子里永远是两个氢原子配一个氧原子。真正涨价一百四十四倍的，是包在瓶外的符号神话。</p>
+        </div>
+
+        <div class="essay-two-col">
+          <div class="essay-prose">
+            <p>
+              法国符号学家罗兰·巴特在《神话学》里拆穿了消费社会的魔术：商品先指代实用功能，再被包装、材质与故事二次编码，摇身变成品位与阶层的图腾。
+            </p>
+          </div>
+          <div class="essay-prose">
+            <p>
+              消费者买单时，解渴只是顺带的副产品。你真正放进会议室或餐桌的，是一张向旁人静默广播身份与审美坐标的通行证。
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Lab 03: 2 Yuan vs 288 Yuan Semiotic Water Bottle Console -->
+        <div id="water-lab" class="interactive-stage water-console" aria-labelledby="water-heading">
+          <div class="stage-bar">
+            <div>
+              <span class="stage-tick">INTERACTIVE LAB 03 · SEMIOTIC CONSOLE</span>
+              <h3 id="water-heading" class="stage-title">2 元 vs 288 元矿泉水符号调音台</h3>
+              <p class="stage-desc">瓶内恒定为 500ml 普通 H2O。拨动五个符号旋钮，实时见证包装语言如何改写心理定价。</p>
+            </div>
+            <div class="water-presets" role="group" aria-label="快捷配方预设">
+              <button type="button" class="preset-btn is-active touch-manipulation" data-preset="convenience">¥2 便利店基准</button>
+              <button type="button" class="preset-btn touch-manipulation" data-preset="boutique">¥28 精品买手店</button>
+              <button type="button" class="preset-btn touch-manipulation" data-preset="myth">¥288 顶级神话</button>
+            </div>
+          </div>
+
+          <div class="water-grid">
+            <!-- Left: Live High-Precision SVG Bottle + Price Meter -->
+            <div class="water-stage-col">
+              <div class="water-truth-bar">
+                <span class="truth-pill">瓶内成分恒定：100% H₂O · 500ml</span>
+                <span class="truth-cost">液体物理成本：¥0.32</span>
+              </div>
+
+              <div class="bottle-showcase" id="bottle-showcase">
+                <!-- Live SVG Bottle rendered by JS -->
+              </div>
+
+              <div class="price-meter-card" aria-live="polite">
+                <div class="price-meter-top">
+                  <div>
+                    <span class="price-kicker">感知心理定价 · PERCEIVED PRICE</span>
+                    <div class="price-display">
+                      <span class="price-currency">¥</span><span id="price-value">2</span>
+                      <span class="price-mult" id="price-mult">1× 基准价</span>
+                    </div>
+                  </div>
+                  <span class="price-tier-badge" id="price-tier-badge">日常刚需解渴</span>
+                </div>
+                <div class="price-bar-track" aria-hidden="true">
+                  <div class="price-bar-fill" id="price-bar-fill"></div>
+                </div>
+                <div class="price-scale-labels">
+                  <span>¥2 便利店</span>
+                  <span>¥28 精品馆</span>
+                  <span>¥288 米其林餐桌</span>
+                </div>
+                <div class="signal-tags-wrap">
+                  <span class="signal-tags-label">解码出的社交信号：</span>
+                  <div class="signal-tags" id="signal-tags"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: 5 Semiotic Dials -->
+            <div class="water-dials-col" id="water-dials">
+              <div class="dial-group" data-dial="silhouette">
+                <div class="dial-head">
+                  <span class="dial-num">01</span>
+                  <span class="dial-name">瓶身廓形 Silhouette</span>
+                </div>
+                <div class="dial-options" role="radiogroup" aria-label="瓶身廓形">
+                  <button type="button" class="dial-btn is-active touch-manipulation" data-value="pet" role="radio" aria-checked="true">软塑料瓶</button>
+                  <button type="button" class="dial-btn touch-manipulation" data-value="glass" role="radio" aria-checked="false">玻璃方瓶</button>
+                  <button type="button" class="dial-btn touch-manipulation" data-value="alu" role="radio" aria-checked="false">磨砂铝罐</button>
+                </div>
+              </div>
+
+              <div class="dial-group" data-dial="label">
+                <div class="dial-head">
+                  <span class="dial-num">02</span>
+                  <span class="dial-name">标签材质 Label Texture</span>
+                </div>
+                <div class="dial-options" role="radiogroup" aria-label="标签材质">
+                  <button type="button" class="dial-btn is-active touch-manipulation" data-value="gloss" role="radio" aria-checked="true">亮面热缩膜</button>
+                  <button type="button" class="dial-btn touch-manipulation" data-value="cotton" role="radio" aria-checked="false">棉质压纹纸</button>
+                  <button type="button" class="dial-btn touch-manipulation" data-value="direct" role="radio" aria-checked="false">无标丝网直印</button>
+                </div>
+              </div>
+
+              <div class="dial-group" data-dial="typography">
+                <div class="dial-head">
+                  <span class="dial-num">03</span>
+                  <span class="dial-name">字体气质 Typography Tone</span>
+                </div>
+                <div class="dial-options" role="radiogroup" aria-label="字体气质">
+                  <button type="button" class="dial-btn is-active touch-manipulation" data-value="promo" role="radio" aria-checked="true">粗黑促销体</button>
+                  <button type="button" class="dial-btn touch-manipulation" data-value="serif" role="radio" aria-checked="false">极细衬线体</button>
+                  <button type="button" class="dial-btn touch-manipulation" data-value="swiss" role="radio" aria-checked="false">瑞士等宽体</button>
+                </div>
+              </div>
+
+              <div class="dial-group" data-dial="whitespace">
+                <div class="dial-head">
+                  <span class="dial-num">04</span>
+                  <span class="dial-name">留白比例 Whitespace Ratio</span>
+                </div>
+                <div class="dial-options" role="radiogroup" aria-label="留白比例">
+                  <button type="button" class="dial-btn is-active touch-manipulation" data-value="crowded" role="radio" aria-checked="true">10% 满版促销</button>
+                  <button type="button" class="dial-btn touch-manipulation" data-value="balanced" role="radio" aria-checked="false">45% 克制留白</button>
+                  <button type="button" class="dial-btn touch-manipulation" data-value="minimal" role="radio" aria-checked="false">80% 极致空旷</button>
+                </div>
+              </div>
+
+              <div class="dial-group" data-dial="copy">
+                <div class="dial-head">
+                  <span class="dial-num">05</span>
+                  <span class="dial-name">文案神话 Copy Myth</span>
+                </div>
+                <div class="dial-options" role="radiogroup" aria-label="文案神话">
+                  <button type="button" class="dial-btn is-active touch-manipulation" data-value="thirst" role="radio" aria-checked="true">冰爽解渴</button>
+                  <button type="button" class="dial-btn touch-manipulation" data-value="mineral" role="radio" aria-checked="false">深层弱碱矿泉</button>
+                  <button type="button" class="dial-btn touch-manipulation" data-value="glacier" role="radio" aria-checked="false">阿尔卑斯 3000m 零碳冰川</button>
+                </div>
+              </div>
+
+              <div class="myth-decode-box">
+                <span class="myth-decode-label">巴特神话拆解</span>
+                <p id="myth-decode-text" class="myth-decode-text"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spread 04: CH 04 Dark Patterns & Spatial Power (Full-Bleed Signal Black #121317 + Bleed 04) -->
+    <section id="ch-dark" class="chapter spread-dark">
+      <div class="bleed-backdrop bleed-left bleed-on-dark" aria-hidden="true">04</div>
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 04</span>
+            <span class="chapter-sub-en" lang="en">Deceptive Patterns &amp; Spatial Power</span>
+          </div>
+          <h2 class="chapter-title">看不见的推手：暗黑模式与空间权力</h2>
+          <p class="chapter-dek">当符号设计师把同理心换成转化率指标，善意引导便滑向隐形操纵。</p>
+        </div>
+
+        <div class="essay-narrow">
+          <p>
+            英国交互研究者 Harry Brignull 命名了暗黑模式：界面故意利用人的阅读惯性、默认偏好与疲劳感，引导你在不知不觉中交出钱包或隐私。
+          </p>
+          <p>
+            同样的权力剧场也发生在物理空间。没有时钟的赌场大厅、故意倾斜的防久坐长椅、必须绕完所有货架的迷宫动线，都在无声地替你做决定。
+          </p>
+        </div>
+
+        <div class="monograph-trio" aria-label="暗黑模式与空间权力三类机制">
+          <article class="trio-item">
+            <span class="trio-index">01 · MISDIRECTION</span>
+            <div class="trio-svg-box" aria-hidden="true">
+              <svg viewBox="0 0 260 96">
+                <rect x="12" y="14" width="236" height="68" rx="4" fill="#1C1E24" stroke="rgba(245,243,238,0.2)"/>
+                <rect x="28" y="30" width="136" height="36" rx="3" fill="#E04F26"/>
+                <text x="96" y="52" text-anchor="middle" fill="#F5F3EE" font-size="11" font-family="Noto Sans SC, sans-serif" font-weight="700">立即开通自动续费</text>
+                <text x="206" y="52" text-anchor="middle" fill="#5A5E6B" font-size="8.5" font-family="Noto Sans SC, sans-serif">残忍拒绝</text>
+              </svg>
+            </div>
+            <h3>视觉不对称误导</h3>
+            <p>把平台希望你点的按钮涂成高饱和亮色，把拒绝选项藏成低对比小灰字，再配上羞辱式文案，制造心理负罪感。</p>
+            <p class="trio-cite">依据：Harry Brignull · Confirmshaming &amp; Visual Interference</p>
+          </article>
+
+          <article class="trio-item">
+            <span class="trio-index">02 · ROACH MOTEL</span>
+            <div class="trio-svg-box" aria-hidden="true">
+              <svg viewBox="0 0 260 96">
+                <rect x="12" y="14" width="236" height="68" rx="4" fill="#1C1E24" stroke="rgba(245,243,238,0.2)"/>
+                <circle cx="44" cy="36" r="7" fill="#1C7C6B"/>
+                <line x1="51" y1="36" x2="210" y2="36" stroke="#1C7C6B" stroke-width="2"/>
+                <polygon points="210,31 220,36 210,41" fill="#1C7C6B"/>
+                <text x="132" y="29" text-anchor="middle" fill="#9DE0D2" font-size="8.5" font-family="JetBrains Mono, monospace">1-CLICK JOIN</text>
+                <path d="M 218 62 L 182 62 L 174 54 L 166 70 L 158 54 L 150 70 L 142 62 L 50 62" fill="none" stroke="#E04F26" stroke-width="1.6" stroke-dasharray="3 2"/>
+                <text x="132" y="78" text-anchor="middle" fill="#E8C547" font-size="8.5" font-family="JetBrains Mono, monospace">7-STEP CANCEL MAZE</text>
+              </svg>
+            </div>
+            <h3>单向摩擦陷阱</h3>
+            <p>订阅只需指纹一碰，退订却要翻越五级菜单、限时人工客服与二次问卷。摩擦被精准分配在阻力对商家最有利的一侧。</p>
+            <p class="trio-cite">依据：FTC Bringing Dark Patterns to Light (2022)</p>
+          </article>
+
+          <article class="trio-item">
+            <span class="trio-index">03 · SPATIAL POWER</span>
+            <div class="trio-svg-box" aria-hidden="true">
+              <svg viewBox="0 0 260 96">
+                <rect x="12" y="14" width="236" height="68" rx="4" fill="#1C1E24" stroke="rgba(245,243,238,0.2)"/>
+                <path d="M 30 66 H 78 V 32 H 126 V 66 H 174 V 32 H 222" fill="none" stroke="#E8C547" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="30" cy="66" r="4" fill="#1C7C6B"/>
+                <circle cx="222" cy="32" r="4" fill="#E04F26"/>
+                <text x="40" y="29" fill="#B5B8C2" font-size="8.5" font-family="JetBrains Mono, monospace">FORCED PATHWAY</text>
+              </svg>
+            </div>
+            <h3>物理空间规训</h3>
+            <p>商场把电梯错开摆放，让你多经过三排橱窗；公园长椅加上中间扶手，悄悄决定谁被欢迎、谁该尽快离开。</p>
+            <p class="trio-cite">依据：环境行为学与防御性城市建筑研究</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spread 05: CH 05 Field Decoder & Street Observation Archive (Editorial Paper #F5F3EE + Bleed 05) -->
+    <section id="ch-field" class="chapter spread-paper">
+      <div class="bleed-backdrop bleed-right" aria-hidden="true">05</div>
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 05</span>
+            <span class="chapter-sub-en" lang="en">Field Decoder &amp; Street Observation Archive</span>
+          </div>
+          <h2 class="chapter-title">日常符号解码手册</h2>
+          <p class="chapter-dek">看懂符号的人，从此不再轻易被一扇门羞辱，也不再糊里糊涂为神话买单。</p>
+        </div>
+
+        <div class="decoder-grid" aria-label="四维符号解码速查卡">
+          <article class="decoder-card">
+            <span class="decoder-num">LENS 01</span>
+            <h3>示能核对</h3>
+            <p>遇到需要贴纸提醒「请推」或「勿碰」的物体，立刻看它的形状是否与真实功能打架。</p>
+          </article>
+          <article class="decoder-card">
+            <span class="decoder-num">LENS 02</span>
+            <h3>活化石识别</h3>
+            <p>留意屏幕里的信封、铃铛与放大镜，观察古老实物如何被压缩成几根通用线条。</p>
+          </article>
+          <article class="decoder-card">
+            <span class="decoder-num">LENS 03</span>
+            <h3>神话剥离</h3>
+            <p>面对高溢价消费品，先在脑中剥掉字体、留白与产地故事，只看瓶内的基础物理成分。</p>
+          </article>
+          <article class="decoder-card">
+            <span class="decoder-num">LENS 04</span>
+            <h3>摩擦警觉</h3>
+            <p>每当一个按钮大得异常、另一个选项淡得发灰，停顿两秒，先读清文字再落指。</p>
+          </article>
+        </div>
+
+        <!-- Zine Action Archive: Street Observation Checklist (localStorage persisted) -->
+        <div id="action-archive" class="action-archive" aria-labelledby="archive-heading">
+          <div class="archive-head">
+            <div>
+              <span class="stage-tick">ZINE ACTION ARCHIVE · LOCALSTORAGE</span>
+              <h3 id="archive-heading" class="stage-title">街头观察清单：去现实世界抓捕符号</h3>
+              <p class="stage-desc">勾选进度自动保存在当前浏览器。集齐五件现场样本，你便拥有了一双自带 X 光的眼睛。</p>
+            </div>
+            <div class="archive-status">
+              <span class="archive-counter" id="archive-counter">0 / 5 已归档</span>
+              <button type="button" class="btn-ghost-reset touch-manipulation" id="btn-reset-archive">重置清单</button>
+            </div>
+          </div>
+
+          <div class="archive-progress-track" aria-hidden="true">
+            <div class="archive-progress-fill" id="archive-progress-fill"></div>
+          </div>
+
+          <ul class="archive-list" id="archive-list"></ul>
+          <p class="archive-hand-note" id="archive-hand-note" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="container">
+      <div class="colophon-grid">
+        <div>
+          <h2 class="colophon-title">参考书目与一手文献溯源</h2>
+          <p class="colophon-intro">本卷核心概念、实验案例与理论模型均标明出处，供查证与延伸阅读。</p>
+          <ol class="source-list">
+            <li><a href="https://jnd.org/books/the-design-of-everyday-things-revised-and-expanded-edition/" target="_blank" rel="noopener noreferrer">Don Norman: The Design of Everyday Things</a>（示能、意符、自然映射与诺曼门原型）</li>
+            <li><a href="https://www.nngroup.com/articles/signifiers-not-affordances/" target="_blank" rel="noopener noreferrer">Nielsen Norman Group: Signifiers, Not Affordances</a>（区分物理可能性与可感知视觉线索）</li>
+            <li><a href="https://www.britannica.com/biography/Ferdinand-de-Saussure" target="_blank" rel="noopener noreferrer">Ferdinand de Saussure: Course in General Linguistics</a>（能指、所指与符号任意性原理）</li>
+            <li><a href="https://www.britannica.com/biography/Roland-Barthes" target="_blank" rel="noopener noreferrer">Roland Barthes: Mythologies (1957)</a>（日常商品与大众文化的二次神话编码）</li>
+            <li><a href="https://www.deceptive.design/" target="_blank" rel="noopener noreferrer">Harry Brignull: Deceptive Patterns</a>（暗黑模式分类谱系与界面误导案例）</li>
+            <li><a href="https://www.ftc.gov/reports/staff-report-bringing-dark-patterns-light" target="_blank" rel="noopener noreferrer">FTC Staff Report: Bringing Dark Patterns to Light (2022)</a>（视觉不对称与退订摩擦调查）</li>
+          </ol>
+        </div>
+        <div class="colophon-meta">
+          <h3>版权与开源协议</h3>
+          <p>Visual Atlas 第七卷《符号与隐喻志》（Issue 07）。</p>
+          <p>源代码采用 <strong>MIT</strong> 协议开源；文章与图版内容采用 <strong>CC BY-SA 4.0</strong> 协议共享。</p>
+          <p class="colophon-links">
+            <a href="../">返回 Visual Atlas 总览</a>
+            <span>·</span>
+            <a href="#main-content">返回卷首</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/signs-metaphors.js" defer></script>
+</body>
+</html>

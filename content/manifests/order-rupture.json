@@ -1,0 +1,110 @@
+{
+  "id": "order-rupture",
+  "name": "秩序与破格志",
+  "englishName": "Order & Rupture",
+  "tagline": "从古典中轴对称到包豪斯、瑞士网格与当代破格构图，用三座互动实验室拆解比例、模数与留白。",
+  "codeLicense": "MIT",
+  "contentLicense": "CC-BY-SA-4.0",
+  "chapters": [
+    {
+      "id": "why-strip-ornament",
+      "number": "01",
+      "title": "为什么要拆掉雕花？",
+      "subtitle": "From Classical Symmetry to Modernist Structure",
+      "summary": "回溯阿道夫·路斯与包豪斯对繁复雕花的决裂，并在百年海报时间轴变形器中实时对比五个时代的排版语法。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Adolf Loos (1908): Ornament and Crime (Ornament und Verbrechen)",
+          "href": "https://www.britannica.com/biography/Adolf-Loos",
+          "note": "阿道夫·路斯关于剥离冗余装饰、回归材料与结构诚实度的现代主义宣言"
+        },
+        {
+          "label": "Bauhaus-Archiv / Museum für Gestaltung: Bauhaus Typography & Graphics",
+          "href": "https://www.bauhaus.de/en/",
+          "note": "包豪斯魏玛与德绍时期的非对称构图、无衬线字体与几何三原色实验"
+        }
+      ]
+    },
+    {
+      "id": "invisible-rulers",
+      "number": "02",
+      "title": "看不见的尺子：比例与节奏",
+      "subtitle": "Golden Ratio, ISO Root-2 & Visual Rhythm",
+      "summary": "用比例 X-Ray 透视仪叠加黄金螺旋、根号二对折线与三分网格，检验神庙、A4 纸、浮世绘与宽银幕背后的数理骨架。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "ISO 216: Writing paper and certain classes of printed matter (DIN 476)",
+          "href": "https://www.iso.org/standard/36631.html",
+          "note": "国际标准 A 系列纸张 1:√2 比例体系，对折后长宽比保持恒定"
+        },
+        {
+          "label": "Markus Kuhn: International Standard Paper Sizes",
+          "href": "https://www.cl.cam.ac.uk/~mgk25/iso-paper.html",
+          "note": "剑桥大学对 DIN 476 与 ISO 216 数学原理及历史演进的技术考证"
+        }
+      ]
+    },
+    {
+      "id": "grid-invention-and-betrayal",
+      "number": "03",
+      "title": "网格的发明与背叛",
+      "subtitle": "Swiss Modular Systems & Deliberate Rupture",
+      "summary": "拆解约瑟夫·米勒-布罗克曼的瑞士国际主义网格体系，以及后现代排版如何在立稳规矩之后精准越界。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Josef Müller-Brockmann: Grid Systems in Graphic Design (Raster Systeme)",
+          "href": "https://www.niggliverlag.com/en/produkt/grid-systems-in-graphic-design/",
+          "note": "瑞士平面设计模数网格、栏间距与数学秩序的奠基之作"
+        },
+        {
+          "label": "Museum für Gestaltung Zürich: Swiss Style & International Typographic Style",
+          "href": "https://museum-gestaltung.ch/en/",
+          "note": "苏黎世设计博物馆收藏的瑞士海报与网格排版文献"
+        }
+      ]
+    },
+    {
+      "id": "whitespace-as-tension",
+      "number": "04",
+      "title": "留白不是没填满",
+      "subtitle": "Active Whitespace & Typographic Hierarchy",
+      "summary": "在留白压力测试台上拖动留白比例与字号反差滑杆，亲眼见证同一张海报如何从窒息传单进化为美术馆藏品。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Jan Tschichold: Die neue Typographie (The New Typography, 1928)",
+          "href": "https://www.ucpress.edu/books/the-new-typography/paper",
+          "note": "扬·奇肖尔德关于非对称留白与清晰字号层级的现代排版准则"
+        },
+        {
+          "label": "Butterick's Practical Typography: Page Margins & Hierarchy",
+          "href": "https://practicaltypography.com/",
+          "note": "留白占比与层级对比对阅读速度和视觉信任度的实证说明"
+        }
+      ]
+    },
+    {
+      "id": "classic-order-gallery",
+      "number": "05",
+      "title": "经典秩序陈列馆与日常排版打卡",
+      "subtitle": "Archival Order Specimens & Daily Layout Checklist",
+      "summary": "巡览现代构图史上的四件里程碑标本，并将六条可执行的日常排版习惯归档至本地行动清单。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Bauhaus Dessau Foundation: Archival Collection",
+          "href": "https://www.bauhaus-dessau.de/en/",
+          "note": "德绍包豪斯基金会关于 1923 年魏玛大展与现代平面构成的一手馆藏"
+        },
+        {
+          "label": "MoMA: Josef Müller-Brockmann Collection",
+          "href": "https://www.moma.org/artists/4154",
+          "note": "纽约现代艺术博物馆收藏的米勒-布罗克曼苏黎世音乐厅系列海报"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05 秩序与破格志 · Order &amp; Rupture | Visual Atlas</title>
+  <meta name="description" content="Visual Atlas 第五卷：从古典对称到现代主义网格，包含百年海报时间轴变形器、比例 X-Ray 透视仪与留白压力测试台。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Long+Cang&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/order-rupture.css">
+</head>
+<body>
+  <!-- Fixed Archival Paper Grain Overlay (feTurbulence) -->
+  <svg class="paper-grain" aria-hidden="true" focusable="false">
+    <filter id="zine-paper-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#zine-paper-noise)" />
+  </svg>
+
+  <a class="skip-link" href="#main-content">跳至正文</a>
+
+  <header class="va-shell-header" aria-label="Visual Atlas 系列导航">
+    <div class="va-shell-inner">
+      <a class="va-shell-brand" href="../">Visual Atlas</a>
+      <nav class="va-shell-nav" aria-label="全刊八卷切换">
+        <a class="va-shell-link" href="../manifesto/">00 宣言</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/font-magazine-v1/">01 字</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/color-atlas/">02 色</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/light-shadow/">03 光</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/brand-aesthetics-deconstruction/">04 品牌</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link is-active" href="./" aria-current="page">05 秩序</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../east-west/">06 风土</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../signs-metaphors/">07 符号</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Spread: Warm Archival Paper #F4F0E6 + Oversized Bleed 05 -->
+    <section class="hero spread-paper" aria-labelledby="hero-title">
+      <div class="bleed-backdrop bleed-hero" aria-hidden="true">05</div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-seal-row">
+            <span class="seal-stamp" aria-label="秩序破格">秩序<br>破格</span>
+            <p class="hero-meta">ISSUE 05 · Visual Atlas 构图与网格卷 · 独立刊物版</p>
+          </div>
+          <h1 id="hero-title" class="hero-title">秩序与破格志</h1>
+          <p class="hero-en" lang="en">Order &amp; Rupture</p>
+          <p class="hero-thesis">
+            网格替眼睛扛住混沌。破格只在规矩立稳之后才算数。
+          </p>
+          <p class="hero-lead">
+            从古典中轴雕花到包豪斯几何与瑞士模数，一百年里设计师先筑起铁律，再学会精准拆墙。
+          </p>
+          <p class="editor-margin-note">
+            <svg class="hand-arrow" viewBox="0 0 56 26" aria-hidden="true">
+              <path d="M 3 19 C 16 4, 34 4, 49 13 M 41 6 L 50 13 L 40 19" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>编者手记：先摸清尺子的刻度，再决定哪一刀该斜着切。</span>
+          </p>
+          <nav class="chapter-jump" aria-label="本卷目录">
+            <a href="#ch-ornament">01 为什么要拆掉雕花</a>
+            <a href="#ch-proportion">02 看不见的尺子</a>
+            <a href="#ch-grid">03 网格的发明与背叛</a>
+            <a href="#ch-whitespace">04 留白不是没填满</a>
+            <a href="#ch-gallery">05 经典秩序陈列馆</a>
+          </nav>
+        </div>
+
+        <figure class="hero-plate specimen-tilt" aria-label="包豪斯三原色与瑞士网格破格构图图版">
+          <svg viewBox="0 0 420 500" role="img" aria-label="蓝图网格、包豪斯红圆、黄斜楔与黑色排版块组成的构图标本">
+            <rect x="14" y="14" width="392" height="472" fill="#F4F0E6" stroke="#141518" stroke-width="1.2"/>
+            <!-- Blueprint 4-column modular grid -->
+            <g stroke="#2554A3" stroke-width="0.7" opacity="0.28">
+              <line x1="56" y1="24" x2="56" y2="476"/>
+              <line x1="142" y1="24" x2="142" y2="476"/>
+              <line x1="154" y1="24" x2="154" y2="476"/>
+              <line x1="240" y1="24" x2="240" y2="476"/>
+              <line x1="252" y1="24" x2="252" y2="476"/>
+              <line x1="338" y1="24" x2="338" y2="476"/>
+              <line x1="24" y1="96" x2="396" y2="96"/>
+              <line x1="24" y1="186" x2="396" y2="186"/>
+              <line x1="24" y1="276" x2="396" y2="276"/>
+              <line x1="24" y1="366" x2="396" y2="366"/>
+            </g>
+            <!-- Diagonal rupture axis -->
+            <line x1="34" y1="452" x2="386" y2="58" stroke="#2554A3" stroke-width="1" stroke-dasharray="4 4" opacity="0.65"/>
+            <!-- Bauhaus Yellow diagonal wedge -->
+            <polygon points="56,366 240,186 240,276 154,366" fill="#D9A426" opacity="0.92"/>
+            <!-- Bauhaus Red circle breaking column line -->
+            <circle cx="268" cy="196" r="76" fill="#D13B27"/>
+            <!-- Blueprint Blue structural square -->
+            <rect x="56" y="96" width="86" height="86" fill="#2554A3"/>
+            <!-- Bold Swiss typographic bars -->
+            <rect x="154" y="294" width="184" height="22" fill="#141518"/>
+            <rect x="154" y="326" width="126" height="10" fill="#141518" opacity="0.72"/>
+            <rect x="154" y="344" width="96" height="6" fill="#141518" opacity="0.45"/>
+            <!-- Rupture red stamp crossing border -->
+            <rect x="318" y="348" width="54" height="54" fill="#141518"/>
+            <text x="345" y="382" text-anchor="middle" fill="#F4F0E6" font-size="22" font-family="Noto Serif SC, serif" font-weight="900">破</text>
+            <!-- Hand-drawn editorial pointer -->
+            <path d="M 102 414 Q 140 398 164 368" fill="none" stroke="#D13B27" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M 156 369 L 165 367 L 163 376" fill="none" stroke="#D13B27" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="58" y="432" fill="#D13B27" font-size="13" font-family="Long Cang, cursive">唯一越界点</text>
+            <!-- Drafting metadata -->
+            <text x="32" y="48" fill="#555861" font-size="9.5" font-family="JetBrains Mono, monospace">PLATE 05 / 1:√2 GRID</text>
+            <text x="388" y="48" text-anchor="end" fill="#2554A3" font-size="9.5" font-family="JetBrains Mono, monospace">4 COL · 12PX GUTTER</text>
+            <text x="32" y="468" fill="#555861" font-size="9.5" font-family="JetBrains Mono, monospace">ORDER: 82% · RUPTURE: 18%</text>
+            <text x="388" y="468" text-anchor="end" fill="#141518" font-size="10" font-family="Noto Serif SC, serif" font-weight="700">秩序与破格</text>
+          </svg>
+          <figcaption class="plate-caption">
+            <span class="caption-tick">FIG. 05</span>
+            八成元素严守蓝图模数，只放纵一枚红圆与黑块越界，张力立刻成立。
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Spread 01: Classical vs Modernist + Interactive Lab 01 -->
+    <section id="ch-ornament" class="chapter spread-paper">
+      <div class="bleed-backdrop bleed-right" aria-hidden="true">破</div>
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 01</span>
+            <span class="chapter-sub-en" lang="en">Classical Symmetry vs Modernist Structure</span>
+          </div>
+          <h2 class="chapter-title">为什么要拆掉雕花？</h2>
+          <p class="chapter-dek">十九世纪末的海报像一座雕满藤蔓的礼堂，现代主义只问一句：信息在哪？</p>
+        </div>
+
+        <div class="essay-two-col">
+          <div class="essay-prose">
+            <p>
+              一九零八年，维也纳建筑师阿道夫·路斯发表演说《装饰与罪恶》。他直指繁复雕花既浪费工匠生命，又掩盖了材料与结构的本来面貌。
+            </p>
+          </div>
+          <div class="essay-prose">
+            <p>
+              十五年后，包豪斯在魏玛把居中对称掀翻在地。三原色、斜轴线与无衬线黑体登上纸面，排版从此按阅读动线发力，不再靠花边撑场面。
+            </p>
+          </div>
+        </div>
+
+        <!-- Visual Comparison Strip: Classical vs Modernist -->
+        <div class="duel-strip" aria-label="古典中轴与现代非对称构成对照">
+          <figure class="duel-card">
+            <div class="duel-svg-wrap">
+              <svg viewBox="0 0 320 140" role="img" aria-label="古典中轴对称构图示意">
+                <rect x="8" y="8" width="304" height="124" fill="#FAF7F0" stroke="#141518" stroke-width="1"/>
+                <rect x="16" y="16" width="288" height="108" fill="none" stroke="#D9A426" stroke-width="1" stroke-dasharray="3 2"/>
+                <line x1="160" y1="16" x2="160" y2="124" stroke="#D13B27" stroke-width="0.9" stroke-dasharray="4 3"/>
+                <path d="M 36 28 Q 52 20 68 28 M 252 28 Q 268 20 284 28" fill="none" stroke="#141518" stroke-width="1.2"/>
+                <rect x="96" y="42" width="128" height="16" fill="#141518"/>
+                <rect x="116" y="68" width="88" height="8" fill="#555861"/>
+                <rect x="128" y="86" width="64" height="6" fill="#555861" opacity="0.6"/>
+                <circle cx="160" cy="108" r="4" fill="#D9A426"/>
+              </svg>
+            </div>
+            <figcaption class="duel-meta">
+              <span class="duel-tag">古典中轴 · SYMMETRY</span>
+              <p>一切元素向中心线聚拢，庄严平稳，视线停在原地。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="duel-card">
+            <div class="duel-svg-wrap">
+              <svg viewBox="0 0 320 140" role="img" aria-label="现代主义非对称张力构图示意">
+                <rect x="8" y="8" width="304" height="124" fill="#FAF7F0" stroke="#141518" stroke-width="1"/>
+                <line x1="94" y1="8" x2="94" y2="132" stroke="#2554A3" stroke-width="0.9" stroke-dasharray="3 3"/>
+                <line x1="214" y1="8" x2="214" y2="132" stroke="#2554A3" stroke-width="0.9" stroke-dasharray="3 3"/>
+                <circle cx="54" cy="56" r="28" fill="#D13B27"/>
+                <rect x="94" y="34" width="176" height="22" fill="#141518"/>
+                <rect x="94" y="66" width="110" height="8" fill="#2554A3"/>
+                <rect x="214" y="92" width="74" height="24" fill="#D9A426"/>
+              </svg>
+            </div>
+            <figcaption class="duel-meta">
+              <span class="duel-tag">现代非对称 · ASYMMETRY</span>
+              <p>用大小、色块与留白配平视觉重量，视线主动奔向重点。</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- INTERACTIVE LAB 01: Century Poster Timeline Morpher -->
+        <div id="poster-morph-lab" class="interactive-stage" aria-labelledby="lab1-heading">
+          <div class="stage-bar">
+            <div>
+              <span class="stage-tick">INTERACTIVE LAB 01 · 60FPS SVG MORPH</span>
+              <h3 id="lab1-heading" class="stage-title">百年海报时间轴变形器</h3>
+              <p class="stage-desc">同一场贝多芬第九交响曲音乐会，看海报骨架如何穿越五个时代。开启蓝图 X-Ray 可透视隐藏网格。</p>
+            </div>
+            <div class="lab1-toolbar">
+              <button type="button" id="btn-poster-xray" class="xray-toggle-btn touch-manipulation" aria-pressed="false">
+                <span class="xray-dot" aria-hidden="true"></span>
+                网格 X-Ray 透视
+              </button>
+            </div>
+          </div>
+
+          <div class="timeline-track" role="tablist" aria-label="海报时代切换">
+            <button type="button" class="era-tab is-active touch-manipulation" role="tab" aria-selected="true" data-era="1895">
+              <span class="era-year">1895</span>
+              <span class="era-name">新艺术</span>
+            </button>
+            <button type="button" class="era-tab touch-manipulation" role="tab" aria-selected="false" data-era="1923">
+              <span class="era-year">1923</span>
+              <span class="era-name">包豪斯</span>
+            </button>
+            <button type="button" class="era-tab touch-manipulation" role="tab" aria-selected="false" data-era="1958">
+              <span class="era-year">1958</span>
+              <span class="era-name">瑞士网格</span>
+            </button>
+            <button type="button" class="era-tab touch-manipulation" role="tab" aria-selected="false" data-era="1995">
+              <span class="era-year">1995</span>
+              <span class="era-name">后现代破格</span>
+            </button>
+            <button type="button" class="era-tab touch-manipulation" role="tab" aria-selected="false" data-era="2026">
+              <span class="era-year">2026</span>
+              <span class="era-name">数字极简</span>
+            </button>
+          </div>
+
+          <div class="poster-lab-grid">
+            <div class="poster-canvas-shell">
+              <svg id="beethoven-poster-svg" class="beethoven-poster era-1895" viewBox="0 0 400 540" role="img" aria-label="贝多芬第九交响曲百年海报变形画布">
+                <!-- Dynamic Poster Canvas -->
+                <rect id="p-bg" class="p-morph" x="0" y="0" width="400" height="540" fill="#F1E7D0"/>
+
+                <!-- Era 1895 Art Nouveau Frame & Botanical Curves -->
+                <g id="layer-nouveau" class="p-layer">
+                  <rect x="20" y="20" width="360" height="500" rx="18" fill="none" stroke="#6E5536" stroke-width="2"/>
+                  <rect x="30" y="30" width="340" height="480" rx="12" fill="none" stroke="#A67C46" stroke-width="1"/>
+                  <path d="M 46 86 C 46 46, 120 46, 200 66 C 280 46, 354 46, 354 86" fill="none" stroke="#8C6239" stroke-width="2.2"/>
+                  <path d="M 60 464 C 120 492, 280 492, 340 464" fill="none" stroke="#8C6239" stroke-width="1.8"/>
+                  <circle cx="200" cy="66" r="6" fill="#A67C46"/>
+                  <circle cx="76" cy="76" r="4" fill="#8C6239"/>
+                  <circle cx="324" cy="76" r="4" fill="#8C6239"/>
+                  <ellipse cx="200" cy="272" rx="116" ry="116" fill="#E6D6B5" stroke="#8C6239" stroke-width="1.4"/>
+                  <ellipse cx="200" cy="272" rx="102" ry="102" fill="none" stroke="#A67C46" stroke-width="0.9" stroke-dasharray="4 3"/>
+                </g>
+
+                <!-- Shared Morphing Geometric Primitives (smooth CSS transitions) -->
+                <g id="layer-shapes">
+                  <circle id="shape-red" class="p-morph" cx="200" cy="272" r="48" fill="#8C3B2B" opacity="0.22"/>
+                  <rect id="shape-blue" class="p-morph" x="152" y="256" width="96" height="32" fill="#2554A3" opacity="0"/>
+                  <rect id="shape-yellow" class="p-morph" x="80" y="388" width="240" height="6" fill="#A67C46" opacity="0.5"/>
+                  <rect id="shape-bar" class="p-morph" x="120" y="138" width="160" height="2" fill="#6E5536" opacity="0.7"/>
+                </g>
+
+                <!-- Swiss Concentric Arcs (visible in 1958) -->
+                <g id="layer-swiss-arcs" class="p-layer" opacity="0">
+                  <path d="M 56 320 A 144 144 0 0 1 200 176" fill="none" stroke="#D13B27" stroke-width="24"/>
+                  <path d="M 96 320 A 104 104 0 0 1 200 216" fill="none" stroke="#141518" stroke-width="18"/>
+                  <path d="M 136 320 A 64 64 0 0 1 200 256" fill="none" stroke="#2554A3" stroke-width="14"/>
+                </g>
+
+                <!-- Postmodern Noise / Tear Lines (visible in 1995) -->
+                <g id="layer-postmodern" class="p-layer" opacity="0">
+                  <polygon points="18,168 388,118 394,158 12,208" fill="#D9A426" opacity="0.9"/>
+                  <line x1="0" y1="364" x2="400" y2="296" stroke="#D13B27" stroke-width="3"/>
+                  <rect x="260" y="340" width="122" height="148" fill="none" stroke="#F4F0E6" stroke-width="1.5" stroke-dasharray="6 4"/>
+                </g>
+
+                <!-- Morphing Typography Blocks (same concert content across all 5 eras) -->
+                <g id="p-type-kicker" class="p-morph" transform="translate(200, 114)">
+                  <text id="t-kicker" text-anchor="middle" fill="#6E5536" font-size="11" font-family="Instrument Serif, serif" letter-spacing="3">SYMPHONIEKONZERT · WIEN</text>
+                </g>
+                <g id="p-type-num" class="p-morph" transform="translate(200, 294)">
+                  <text id="t-num" text-anchor="middle" fill="#3B2B1E" font-size="82" font-family="Instrument Serif, serif" font-weight="700">IX</text>
+                </g>
+                <g id="p-type-title" class="p-morph" transform="translate(200, 174)">
+                  <text id="t-title" text-anchor="middle" fill="#2A1E14" font-size="30" font-family="Noto Serif SC, serif" font-weight="900">贝多芬第九交响曲</text>
+                </g>
+                <g id="p-type-en" class="p-morph" transform="translate(200, 204)">
+                  <text id="t-en" text-anchor="middle" fill="#6E5536" font-size="14" font-family="Instrument Serif, serif" font-style="italic">Beethoven · 9. Symphonie d-Moll</text>
+                </g>
+                <g id="p-type-meta" class="p-morph" transform="translate(200, 434)">
+                  <text id="t-meta1" text-anchor="middle" fill="#3B2B1E" font-size="12" font-family="Noto Serif SC, serif">19:30 · 市政音乐厅大礼堂</text>
+                  <text id="t-meta2" y="20" text-anchor="middle" fill="#6E5536" font-size="10.5" font-family="JetBrains Mono, monospace">OP. 125 · CHORAL FINALE</text>
+                </g>
+
+                <!-- Grid X-Ray Overlay (toggled live) -->
+                <g id="poster-xray-overlay" class="xray-overlay" aria-hidden="true"></g>
+              </svg>
+            </div>
+
+            <aside class="poster-readout" aria-live="polite">
+              <div class="readout-head">
+                <span class="readout-era-badge" id="era-badge">1895 · ART NOUVEAU</span>
+                <span class="readout-xray-tag" id="xray-status-tag">X-Ray: 关闭</span>
+              </div>
+              <h4 class="readout-title" id="era-title">新艺术运动：雕花框与绝对中轴</h4>
+              <p class="readout-summary" id="era-summary"></p>
+
+              <dl class="readout-specs">
+                <div class="spec-row">
+                  <dt>骨架法则</dt>
+                  <dd id="era-grid-rule"></dd>
+                </div>
+                <div class="spec-row">
+                  <dt>字体策略</dt>
+                  <dd id="era-type-rule"></dd>
+                </div>
+                <div class="spec-row">
+                  <dt>破格动作</dt>
+                  <dd id="era-rupture-move"></dd>
+                </div>
+              </dl>
+
+              <div class="readout-note">
+                <span class="note-label">历史坐标</span>
+                <p id="era-history-note"></p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spread 02: Invisible Rulers (Dark Drafting Board #141518) + Interactive Lab 02 -->
+    <section id="ch-proportion" class="chapter spread-draft">
+      <div class="bleed-backdrop bleed-left bleed-on-dark" aria-hidden="true">尺</div>
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 02</span>
+            <span class="chapter-sub-en" lang="en">Invisible Rulers: Proportion &amp; Rhythm</span>
+          </div>
+          <h2 class="chapter-title">看不见的尺子：比例与节奏</h2>
+          <p class="chapter-dek">眼睛还没开始读字，大脑已经用几何比例替画面打完分。</p>
+        </div>
+
+        <div class="draft-editorial-grid">
+          <div class="essay-narrow">
+            <p>
+              古希腊神庙立面藏着 1:1.618 的黄金矩形，德国工业标准用 1:√2 让 A4 纸无限对折都不变形。好比例把杂乱元素收进同一拍节奏里。
+            </p>
+            <p>
+              比例尺从来不替设计师做决定。它只负责划出重心落点，告诉你视觉锚点放在哪里最稳，偏移几毫米最有张力。
+            </p>
+          </div>
+          <aside class="draft-marginalia" aria-label="ISO 216 比例数据旁注">
+            <div class="metric-callout">
+              <span class="metric-num">1 : √2</span>
+              <span class="metric-unit">ISO 216 / DIN 476 · 1922</span>
+              <p class="metric-note">唯一对折后长宽比保持 1.4142 不变的矩形，撑起了全球印刷与办公纸张秩序。</p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- INTERACTIVE LAB 02: Proportion X-Ray Analyzer -->
+        <div id="proportion-xray-lab" class="interactive-stage stage-on-draft" aria-labelledby="lab2-heading">
+          <div class="stage-bar">
+            <div>
+              <span class="stage-tick">INTERACTIVE LAB 02 · PROPORTION X-RAY</span>
+              <h3 id="lab2-heading" class="stage-title">比例 X-Ray 透视仪</h3>
+              <p class="stage-desc">切换四件经典画幅，叠加黄金螺旋、√2 对折线或三分九宫格，看清视觉重心如何落位。</p>
+            </div>
+            <div class="subject-tabs" role="tablist" aria-label="透视对象切换">
+              <button type="button" class="subject-tab is-active touch-manipulation" role="tab" aria-selected="true" data-subject="parthenon">帕特农神庙</button>
+              <button type="button" class="subject-tab touch-manipulation" role="tab" aria-selected="false" data-subject="a4">ISO A4 纸</button>
+              <button type="button" class="subject-tab touch-manipulation" role="tab" aria-selected="false" data-subject="ukiyoe">浮世绘构图</button>
+              <button type="button" class="subject-tab touch-manipulation" role="tab" aria-selected="false" data-subject="screen">16:9 银幕</button>
+            </div>
+          </div>
+
+          <div class="overlay-switches" role="group" aria-label="辅助几何透视线开关">
+            <span class="switch-prefix">叠加透视线：</span>
+            <button type="button" class="overlay-chip is-active touch-manipulation" data-overlay="golden" aria-pressed="true">
+              <span class="chip-swatch swatch-yellow"></span>黄金螺旋 1:1.618
+            </button>
+            <button type="button" class="overlay-chip touch-manipulation" data-overlay="root2" aria-pressed="false">
+              <span class="chip-swatch swatch-blue"></span>√2 对折线 1:1.414
+            </button>
+            <button type="button" class="overlay-chip touch-manipulation" data-overlay="thirds" aria-pressed="false">
+              <span class="chip-swatch swatch-red"></span>三分法九宫格
+            </button>
+          </div>
+
+          <div class="xray-stage-grid">
+            <div class="xray-canvas-wrap">
+              <svg id="proportion-svg" viewBox="0 0 560 360" role="img" aria-label="比例 X-Ray 透视画布">
+                <!-- Populated dynamically by js/order-rupture.js -->
+              </svg>
+            </div>
+            <aside class="xray-info-panel" aria-live="polite">
+              <span class="xray-ratio-pill" id="prop-ratio-pill">RATIO · 1 : 1.618</span>
+              <h4 class="xray-subject-title" id="prop-title">帕特农神庙立面</h4>
+              <p class="xray-subject-desc" id="prop-desc"></p>
+              <div class="xray-anchor-box">
+                <span class="anchor-kicker">视觉落点拆解</span>
+                <p id="prop-anchor"></p>
+              </div>
+              <p class="editor-margin-note on-dark xray-margin">
+                <svg class="hand-arrow" viewBox="0 0 56 26" aria-hidden="true">
+                  <path d="M 4 6 C 14 22, 34 22, 50 11 M 41 9 L 51 11 L 45 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span id="prop-hand-note">同时打开两条线，对比哪一把尺子最贴合原画。</span>
+              </p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spread 03: Invention & Betrayal of the Grid (Warm Paper #F4F0E6) -->
+    <section id="ch-grid" class="chapter spread-paper">
+      <div class="bleed-backdrop bleed-right" aria-hidden="true">格</div>
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 03</span>
+            <span class="chapter-sub-en" lang="en">Invention &amp; Betrayal of the Grid</span>
+          </div>
+          <h2 class="chapter-title">网格的发明与背叛</h2>
+          <p class="chapter-dek">瑞士设计师把数学模数请进版面，后现代叛逆者再挑出最精准的一块撞碎它。</p>
+        </div>
+
+        <div class="essay-two-col">
+          <div class="essay-prose">
+            <p>
+              二十世纪五十年代，约瑟夫·米勒-布罗克曼在苏黎世确立了模数网格系统。栏宽、栏距与基线严丝合缝，复杂多语种信息瞬间清澈可读。
+            </p>
+          </div>
+          <div class="essay-prose">
+            <p>
+              规矩立稳之后，沃尔夫冈·魏因加特开始故意错位与越界。高明破格总有底线：版面八成守规矩，观众才一眼看懂那两成反叛的用意。
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive 3-Column Grid Anatomy Cards -->
+        <div class="grid-anatomy-trio" aria-label="三种核心网格形态与破格法则">
+          <article class="anatomy-card">
+            <div class="anatomy-head">
+              <span class="anatomy-num">01</span>
+              <span class="anatomy-en">COLUMN GRID</span>
+            </div>
+            <h3>分栏网格：稳住长文阅读</h3>
+            <div class="anatomy-diagram">
+              <svg viewBox="0 0 260 130" role="img" aria-label="三栏网格结构图">
+                <rect x="10" y="10" width="240" height="110" fill="#F4F0E6" stroke="#141518" stroke-width="1"/>
+                <rect x="22" y="22" width="66" height="86" fill="rgba(37,84,163,0.12)" stroke="#2554A3" stroke-width="0.8"/>
+                <rect x="97" y="22" width="66" height="86" fill="rgba(37,84,163,0.12)" stroke="#2554A3" stroke-width="0.8"/>
+                <rect x="172" y="22" width="66" height="86" fill="rgba(37,84,163,0.12)" stroke="#2554A3" stroke-width="0.8"/>
+                <rect x="28" y="30" width="54" height="6" fill="#141518"/>
+                <rect x="28" y="42" width="46" height="4" fill="#555861"/>
+                <rect x="103" y="30" width="54" height="26" fill="#D13B27"/>
+                <rect x="178" y="30" width="54" height="4" fill="#141518"/>
+                <rect x="178" y="40" width="50" height="4" fill="#555861"/>
+              </svg>
+            </div>
+            <p>杂志与报刊的骨架。固定栏宽管住单行字数，栏间距给视线留出折返停顿。</p>
+          </article>
+
+          <article class="anatomy-card">
+            <div class="anatomy-head">
+              <span class="anatomy-num">02</span>
+              <span class="anatomy-en">MODULAR GRID</span>
+            </div>
+            <h3>模数网格：精密矩阵调度</h3>
+            <div class="anatomy-diagram">
+              <svg viewBox="0 0 260 130" role="img" aria-label="瑞士模数网格结构图">
+                <rect x="10" y="10" width="240" height="110" fill="#F4F0E6" stroke="#141518" stroke-width="1"/>
+                <g fill="rgba(37,84,163,0.1)" stroke="#2554A3" stroke-width="0.75">
+                  <rect x="22" y="22" width="48" height="38"/>
+                  <rect x="78" y="22" width="48" height="38"/>
+                  <rect x="134" y="22" width="48" height="38"/>
+                  <rect x="190" y="22" width="48" height="38"/>
+                  <rect x="22" y="68" width="48" height="38"/>
+                  <rect x="78" y="68" width="48" height="38"/>
+                  <rect x="134" y="68" width="48" height="38"/>
+                  <rect x="190" y="68" width="48" height="38"/>
+                </g>
+                <rect x="22" y="22" width="104" height="38" fill="#141518"/>
+                <rect x="134" y="68" width="104" height="38" fill="#D9A426"/>
+                <circle cx="214" cy="41" r="12" fill="#D13B27"/>
+              </svg>
+            </div>
+            <p>横纵双轴切出等大单元格，文字、图版与留白按整倍数拼合，适合展馆、画册与数据界面。</p>
+          </article>
+
+          <article class="anatomy-card anatomy-rupture">
+            <div class="anatomy-head">
+              <span class="anatomy-num">03</span>
+              <span class="anatomy-en">CONTROLLED RUPTURE</span>
+            </div>
+            <h3>精准破格：守八破二</h3>
+            <div class="anatomy-diagram">
+              <svg viewBox="0 0 260 130" role="img" aria-label="精准破格构图示意">
+                <rect x="10" y="10" width="240" height="110" fill="#F4F0E6" stroke="#141518" stroke-width="1"/>
+                <g stroke="#2554A3" stroke-width="0.75" opacity="0.45">
+                  <line x1="70" y1="10" x2="70" y2="120"/>
+                  <line x1="130" y1="10" x2="130" y2="120"/>
+                  <line x1="190" y1="10" x2="190" y2="120"/>
+                  <line x1="10" y1="65" x2="250" y2="65"/>
+                </g>
+                <rect x="22" y="24" width="42" height="32" fill="#141518"/>
+                <rect x="22" y="74" width="42" height="32" fill="#141518" opacity="0.25"/>
+                <rect x="196" y="74" width="42" height="32" fill="#2554A3"/>
+                <g transform="rotate(-11 142 64)">
+                  <rect x="86" y="40" width="114" height="44" fill="#D13B27"/>
+                  <text x="143" y="68" text-anchor="middle" fill="#F4F0E6" font-size="14" font-family="Syne, sans-serif" font-weight="800">RUPTURE</text>
+                </g>
+              </svg>
+            </div>
+            <p>其余栏位纹丝不动，只让主角跨栏、倾斜或冲出裁切边。秩序越稳，这一刀越锋利。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spread 04: Whitespace Stress-Test Bench (Dark Drafting #141518) + Interactive Lab 03 -->
+    <section id="ch-whitespace" class="chapter spread-draft">
+      <div class="bleed-backdrop bleed-left bleed-on-dark" aria-hidden="true">白</div>
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 04</span>
+            <span class="chapter-sub-en" lang="en">Active Whitespace &amp; Scale Tension</span>
+          </div>
+          <h2 class="chapter-title">留白不是没填满</h2>
+          <p class="chapter-dek">留白像乐谱里的休止符。把每一寸纸塞满，声音就成了噪音。</p>
+        </div>
+
+        <div class="essay-narrow">
+          <p>
+            街头传单总怕浪费纸面，把标题、卖点、二维码和装饰框挤在同一层。所有字都在喊叫，读者反而一个字也听不见。
+          </p>
+          <p>
+            拉开留白占比与字号倍率，主角立刻浮出纸面。试着拖动下面两根滑杆，亲手把一张窒息传单改造成美术馆海报。
+          </p>
+        </div>
+
+        <!-- INTERACTIVE LAB 03: Whitespace Stress-Test Bench -->
+        <div id="whitespace-lab" class="interactive-stage stage-on-draft" aria-labelledby="lab3-heading">
+          <div class="stage-bar">
+            <div>
+              <span class="stage-tick">INTERACTIVE LAB 03 · LIVE REFLOW BENCH</span>
+              <h3 id="lab3-heading" class="stage-title">留白压力测试台：传单 → 画廊</h3>
+              <p class="stage-desc">实时调节留白比例与字号反差，观察同一组活动信息如何改变气质，并读取主编毒舌诊断。</p>
+            </div>
+            <div class="preset-pills" role="group" aria-label="快捷预设">
+              <button type="button" class="preset-pill touch-manipulation" data-ws="14" data-scale="1.3">菜场传单</button>
+              <button type="button" class="preset-pill touch-manipulation" data-ws="36" data-scale="2.4">瑞士刊物</button>
+              <button type="button" class="preset-pill touch-manipulation" data-ws="56" data-scale="3.4">美术馆画廊</button>
+            </div>
+          </div>
+
+          <div class="ws-lab-grid">
+            <div class="ws-controls-col">
+              <div class="slider-card">
+                <div class="slider-header">
+                  <label for="slider-whitespace">留白比例 Whitespace</label>
+                  <output id="val-whitespace" class="slider-val">16%</output>
+                </div>
+                <input id="slider-whitespace" class="draft-range touch-manipulation" type="range" min="10" max="65" step="1" value="16">
+                <div class="slider-ticks">
+                  <span>10% 塞满</span>
+                  <span>38% 舒朗</span>
+                  <span>65% 极空</span>
+                </div>
+              </div>
+
+              <div class="slider-card">
+                <div class="slider-header">
+                  <label for="slider-scale">字号层级反差 Scale Contrast</label>
+                  <output id="val-scale" class="slider-val">1.3x</output>
+                </div>
+                <input id="slider-scale" class="draft-range touch-manipulation" type="range" min="1.2" max="4.0" step="0.1" value="1.3">
+                <div class="slider-ticks">
+                  <span>1.2x 扁平</span>
+                  <span>2.5x 清晰</span>
+                  <span>4.0x 剧烈</span>
+                </div>
+              </div>
+
+              <!-- Chief-Editor Critique Panel -->
+              <div class="critique-panel" aria-live="polite">
+                <div class="critique-top">
+                  <span class="critique-badge" id="ws-verdict-badge">街头传单 · 窒息过载</span>
+                  <span class="critique-score" id="ws-scan-time">首屏扫读：4.8s</span>
+                </div>
+                <p class="critique-quote" id="ws-critique-text"></p>
+                <div class="critique-bars">
+                  <div class="cbar-row">
+                    <span>呼吸感</span>
+                    <div class="cbar-track"><div class="cbar-fill" id="bar-breath"></div></div>
+                  </div>
+                  <div class="cbar-row">
+                    <span>主次感</span>
+                    <div class="cbar-track"><div class="cbar-fill cbar-blue" id="bar-hierarchy"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Reflowing Event Poster -->
+            <div class="ws-preview-col">
+              <div class="live-poster-frame" id="live-poster-frame" style="--ws-pad: 14px; --ws-gap: 6px; --title-scale: 1.3;">
+                <div class="lp-top">
+                  <span class="lp-kicker">2026 AUTUMN BIENNALE</span>
+                  <span class="lp-tag" id="lp-corner-tag">限时早鸟 · 扫码抢票</span>
+                </div>
+                <div class="lp-body">
+                  <h4 class="lp-title">秩序与破格</h4>
+                  <p class="lp-sub">空间、模数与留白建筑展</p>
+                  <div class="lp-divider" aria-hidden="true"></div>
+                  <p class="lp-copy">
+                    汇集包豪斯原版图册、瑞士网格海报与当代空间装置，探讨克制比例如何塑造安静而有力的公共场所。
+                  </p>
+                </div>
+                <div class="lp-foot">
+                  <span>10.18 – 11.30</span>
+                  <span>上海当代艺术博物馆</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spread 05: Classic Order Gallery + localStorage Daily Layout Checklist (Warm Paper #F4F0E6) -->
+    <section id="ch-gallery" class="chapter spread-paper">
+      <div class="bleed-backdrop bleed-right" aria-hidden="true">05</div>
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 05</span>
+            <span class="chapter-sub-en" lang="en">Classic Order Gallery &amp; Action Archive</span>
+          </div>
+          <h2 class="chapter-title">经典秩序陈列馆</h2>
+          <p class="chapter-dek">四件改变百年视觉语法的里程碑标本，外加一张带回日常的排版打卡单。</p>
+        </div>
+
+        <!-- Classic Order Gallery -->
+        <div id="order-gallery" class="gallery-directory">
+          <div class="gallery-list" role="tablist" aria-label="经典秩序标本索引" id="gallery-list">
+            <!-- Populated by js/order-rupture.js -->
+          </div>
+          <aside class="gallery-detail" id="gallery-detail" role="tabpanel" aria-live="polite">
+            <!-- Populated by js/order-rupture.js -->
+          </aside>
+        </div>
+
+        <!-- Zine Action Archive (localStorage Persisted Daily Layout Checklist) -->
+        <div id="action-archive" class="action-archive" aria-labelledby="archive-heading">
+          <div class="archive-head">
+            <div>
+              <span class="stage-tick">ZINE ACTION ARCHIVE · LOCALSTORAGE</span>
+              <h3 id="archive-heading" class="stage-title">日常排版打卡清单</h3>
+              <p class="stage-desc">勾选进度自动保存在当前浏览器。做完一条，你的文档与幻灯片就少一分杂乱。</p>
+            </div>
+            <div class="archive-status">
+              <span class="archive-counter" id="archive-counter">0 / 6 已归档</span>
+              <button type="button" class="btn-ghost-reset touch-manipulation" id="btn-reset-archive">重置档案</button>
+            </div>
+          </div>
+
+          <div class="archive-progress-track" aria-hidden="true">
+            <div class="archive-progress-fill" id="archive-progress-fill"></div>
+          </div>
+
+          <ul class="archive-list" id="archive-list"></ul>
+          <p class="archive-hand-note" id="archive-hand-note" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="container">
+      <div class="colophon-grid">
+        <div>
+          <h2 class="colophon-title">参考书目与一手文献溯源</h2>
+          <p class="colophon-intro">本卷历史节点、比例标准与网格理论均对照公开文献核验。</p>
+          <ol class="source-list">
+            <li><a href="https://www.britannica.com/biography/Adolf-Loos" target="_blank" rel="noopener noreferrer">Adolf Loos: Ornament and Crime (1908)</a> · 剥离冗余装饰与结构诚实度宣言</li>
+            <li><a href="https://www.bauhaus.de/en/" target="_blank" rel="noopener noreferrer">Bauhaus-Archiv / Museum für Gestaltung</a> · 包豪斯魏玛与德绍平面构成档案</li>
+            <li><a href="https://www.niggliverlag.com/en/produkt/grid-systems-in-graphic-design/" target="_blank" rel="noopener noreferrer">Josef Müller-Brockmann: Grid Systems in Graphic Design</a> · 瑞士模数网格经典教材</li>
+            <li><a href="https://www.moma.org/artists/4154" target="_blank" rel="noopener noreferrer">MoMA: Josef Müller-Brockmann Collection</a> · 苏黎世音乐厅海报与几何节奏标本</li>
+            <li><a href="https://www.iso.org/standard/36631.html" target="_blank" rel="noopener noreferrer">ISO 216 / DIN 476 International Paper Sizes</a> · 1:√2 国际纸张标准体系</li>
+            <li><a href="https://www.ucpress.edu/books/the-new-typography/paper" target="_blank" rel="noopener noreferrer">Jan Tschichold: The New Typography (1928)</a> · 现代非对称排版与留白原则</li>
+          </ol>
+        </div>
+        <div class="colophon-meta">
+          <h3>版权与开源协议</h3>
+          <p>Visual Atlas 第五卷《秩序与破格志》Issue 05。</p>
+          <p>源代码采用 <strong>MIT</strong> 协议开源；文章与图版内容采用 <strong>CC BY-SA 4.0</strong> 协议共享。</p>
+          <p class="colophon-links">
+            <a href="../">返回 Visual Atlas 总门户</a>
+            <span>·</span>
+            <a href="#main-content">返回卷首</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/order-rupture.js" defer></script>
+</body>
+</html>

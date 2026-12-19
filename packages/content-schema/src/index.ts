@@ -18,7 +18,16 @@ export const ChapterSchema = z.object({
 });
 
 export const AtlasManifestSchema = z.object({
-  id: z.enum(["manifesto", "type-atlas", "chromatic-atlas", "light-shadow", "brand-anatomy"]),
+  id: z.enum([
+    "manifesto",
+    "type-atlas",
+    "chromatic-atlas",
+    "light-shadow",
+    "brand-anatomy",
+    "order-rupture",
+    "east-west",
+    "signs-metaphors",
+  ]),
   name: z.string().min(1),
   englishName: z.string().min(1),
   tagline: z.string().min(4),

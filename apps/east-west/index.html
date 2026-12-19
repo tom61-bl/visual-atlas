@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06 风土与器物志 · East &amp; West | Visual Atlas</title>
+  <meta name="description" content="Visual Atlas 第六卷《风土与器物志》：中国气韵、日本侘寂与欧美几何三套底层美学操作系统，含同物三文明切换器、散点与焦点透视画布及 50 年时间包浆实验室。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Long+Cang&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/east-west.css">
+</head>
+<body>
+  <!-- Fixed Archival Xuan Paper Grain Overlay (feTurbulence) -->
+  <svg class="paper-grain" aria-hidden="true" focusable="false">
+    <filter id="zine-paper-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#zine-paper-noise)" />
+  </svg>
+
+  <a class="skip-link" href="#main-content">跳至正文</a>
+
+  <header class="va-shell-header" aria-label="Visual Atlas 系列导航">
+    <div class="va-shell-inner">
+      <a class="va-shell-brand" href="../">Visual Atlas</a>
+      <nav class="va-shell-nav" aria-label="全刊特辑切换">
+        <a class="va-shell-link" href="../manifesto/">00 宣言</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/font-magazine-v1/">01 字</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/color-atlas/">02 色</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/light-shadow/">03 光</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/brand-aesthetics-deconstruction/">04 品牌</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../order-rupture/">05 秩序</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link is-active" href="./" aria-current="page">06 风土</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../signs-metaphors/">07 符号</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Spread 00: Hero (Xuan Paper #F2EFE9 + Oversized Bleed 06) -->
+    <section class="hero spread-paper" aria-labelledby="hero-title">
+      <div class="bleed-backdrop bleed-hero" aria-hidden="true">06</div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-seal-row">
+            <span class="seal-stamp" aria-label="卷陆风土">卷陆<br>风土</span>
+            <p class="hero-meta">ISSUE 06 · Visual Atlas 跨文明器物卷 · 独立刊物版</p>
+          </div>
+          <h1 id="hero-title" class="hero-title">风土与器物志</h1>
+          <p class="hero-en" lang="en">East &amp; West: Three Cultural Operating Systems of Beauty</p>
+          <p class="hero-thesis">
+            一只茶碗的弧度、一扇窗的比例，背后跑着整座文明看待空间与时间的底层系统。
+          </p>
+          <p class="hero-lead">
+            宋瓷的天青、枯山水的灰褐、包豪斯的砖红，分别对应三套截然不同的视觉语法。本卷用三座实时实验室，让你亲手切换文明坐标。
+          </p>
+          <p class="editor-margin-note">
+            <svg class="hand-arrow" viewBox="0 0 56 26" aria-hidden="true">
+              <path d="M 3 19 C 16 4, 34 4, 49 13 M 41 6 L 50 13 L 40 19" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>编者手记：风格只是表皮，风土长出的眼睛与时间观才是内核。</span>
+          </p>
+          <nav class="chapter-jump" aria-label="本卷目录">
+            <a href="#ch-os">01 三套底层系统</a>
+            <a href="#ch-optics">02 散点与焦点透视</a>
+            <a href="#ch-void">03 面对空的态度</a>
+            <a href="#ch-time">04 怕旧与养旧</a>
+            <a href="#ch-atlas">05 器物图谱与清单</a>
+          </nav>
+        </div>
+
+        <figure class="hero-plate specimen-tilt" aria-label="三大文明美学操作系统叠合图版">
+          <svg viewBox="0 0 420 500" role="img" aria-label="宋瓷天青弧线、日本侘寂圆相与德国包豪斯几何网格的叠合图版">
+            <rect x="12" y="12" width="396" height="476" fill="#F2EFE9" stroke="#1A1D1B" stroke-width="1"/>
+            <rect x="22" y="22" width="376" height="456" fill="none" stroke="rgba(26,29,27,0.2)" stroke-width="0.75"/>
+
+            <!-- Europe Bauhaus Grid & Brick Geometry -->
+            <g stroke="rgba(200,67,43,0.22)" stroke-width="0.75" stroke-dasharray="3 4">
+              <line x1="22" y1="168" x2="398" y2="168"/>
+              <line x1="22" y1="334" x2="398" y2="334"/>
+              <line x1="154" y1="22" x2="154" y2="478"/>
+              <line x1="286" y1="22" x2="286" y2="478"/>
+            </g>
+            <rect x="242" y="286" width="96" height="96" fill="none" stroke="#C8432B" stroke-width="1.5"/>
+            <rect x="274" y="318" width="32" height="32" fill="#C8432B" opacity="0.9"/>
+
+            <!-- Japan Wabi-Sabi Organic Enso & Sand Ripples -->
+            <path d="M 118 242 C 118 176, 174 128, 240 134 C 304 140, 344 198, 332 260 C 322 314, 272 350, 212 346" fill="none" stroke="#9C7A54" stroke-width="7.5" stroke-linecap="round" opacity="0.76"/>
+            <path d="M 74 396 Q 140 384 206 396 T 342 396" fill="none" stroke="#9C7A54" stroke-width="1.15" opacity="0.6"/>
+            <path d="M 74 410 Q 140 398 206 410 T 342 410" fill="none" stroke="#9C7A54" stroke-width="1.15" opacity="0.4"/>
+
+            <!-- China Celadon Song Vessel Silhouette -->
+            <path d="M 162 108 C 166 132, 134 156, 128 214 C 122 272, 146 322, 168 342 L 222 342 C 244 322, 268 272, 262 214 C 256 156, 224 132, 228 108 Z" fill="rgba(91,138,138,0.16)" stroke="#5B8A8A" stroke-width="2"/>
+            <ellipse cx="195" cy="108" rx="33" ry="6.5" fill="#F2EFE9" stroke="#5B8A8A" stroke-width="1.6"/>
+            <line x1="168" y1="342" x2="222" y2="342" stroke="#1A1D1B" stroke-width="1.6"/>
+
+            <!-- Legend Swatches -->
+            <g font-family="JetBrains Mono, monospace" font-size="9.5">
+              <circle cx="46" cy="48" r="4.5" fill="#5B8A8A"/>
+              <text x="58" y="51" fill="#1A1D1B">CHINA · CELADON #5B8A8A</text>
+              <circle cx="46" cy="68" r="4.5" fill="#9C7A54"/>
+              <text x="58" y="71" fill="#1A1D1B">JAPAN · WABI #9C7A54</text>
+              <circle cx="46" cy="88" r="4.5" fill="#C8432B"/>
+              <text x="58" y="91" fill="#1A1D1B">EUROPE · BRICK #C8432B</text>
+            </g>
+
+            <!-- Hand-drawn pointer -->
+            <path d="M 88 292 Q 112 278 132 266" fill="none" stroke="#1A1D1B" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M 124 264 L 133 266 L 128 274" fill="none" stroke="#1A1D1B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="42" y="308" fill="#1A1D1B" font-size="13" font-family="Long Cang, cursive">三系交叠</text>
+
+            <text x="38" y="458" fill="#545855" font-size="9.5" font-family="JetBrains Mono, monospace">PLATE 06 / TRIAD OS</text>
+            <text x="382" y="458" text-anchor="end" fill="#545855" font-size="10" font-family="Noto Serif SC, serif">气韵 · 间 · 模数</text>
+          </svg>
+          <figcaption class="plate-caption">
+            <span class="caption-tick">FIG. 06</span>
+            宋瓷的柔韧曲线、侘寂的残缺圆相与包豪斯的直角模数落于同幅宣纸，构成三种视觉坐标。
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Spread 01: Three Cultural OS + Lab 01 (Xuan Paper #F2EFE9 + Bleed 境) -->
+    <section id="ch-os" class="chapter spread-paper">
+      <div class="bleed-backdrop bleed-right" aria-hidden="true">境</div>
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 01</span>
+            <span class="chapter-sub-en" lang="en">Three Cultural Operating Systems</span>
+          </div>
+          <h2 class="chapter-title">三套底层美学操作系统</h2>
+          <p class="chapter-dek">地理气候、建筑材料与哲学传统，在千年间为三大文明写下了不同的审美内核。</p>
+        </div>
+
+        <div class="essay-two-col">
+          <p class="essay-short">
+            中国文人把器物看作宇宙气韵的缩影，讲究线条的含蓄张力与留白处的生机流动。天青釉面与山水长卷，追求的是可游可居的意境。
+          </p>
+          <p class="essay-short">
+            日本在孤岛多震的地理里修出侘寂与间，拥抱残缺与停顿；欧美自古希腊延续至包豪斯，则以几何、模数与诚实结构对抗混沌。
+          </p>
+        </div>
+
+        <!-- Triad OS Quick Spec Cards -->
+        <div class="triad-os-grid" aria-label="三套文明美学系统速览">
+          <article class="os-card os-song">
+            <div class="os-card-head">
+              <span class="os-swatch" aria-hidden="true"></span>
+              <span class="os-code">OS-01 · CHINA</span>
+            </div>
+            <h3>中国 · 气韵与留白</h3>
+            <p class="os-kernel">核心语法：虚实相生 · 天人合一 · 曲线藏锋</p>
+            <p class="os-note">以极简釉色承托天光，用三分实笔唤起七分想象。</p>
+          </article>
+
+          <article class="os-card os-wabi">
+            <div class="os-card-head">
+              <span class="os-swatch" aria-hidden="true"></span>
+              <span class="os-code">OS-02 · JAPAN</span>
+            </div>
+            <h3>日本 · 侘寂与间</h3>
+            <p class="os-kernel">核心语法：非对称 · 素朴无常 · 留存停顿</p>
+            <p class="os-note">珍视泥土颗粒与手工歪斜，让微光在阴影里呼吸。</p>
+          </article>
+
+          <article class="os-card os-bauhaus">
+            <div class="os-card-head">
+              <span class="os-swatch" aria-hidden="true"></span>
+              <span class="os-code">OS-03 · EUROPE</span>
+            </div>
+            <h3>欧美 · 几何与理性</h3>
+            <p class="os-kernel">核心语法：黄金模数 · 形式追随功能 · 诚实材质</p>
+            <p class="os-note">剥离多余饰纹，让圆、方、三角与结构直接对话。</p>
+          </article>
+        </div>
+
+        <!-- INTERACTIVE LAB 01: Same Object × Three Civilizations Switcher -->
+        <div id="triad-lab" class="interactive-stage" aria-labelledby="lab1-heading">
+          <div class="stage-bar">
+            <div>
+              <span class="stage-tick">INTERACTIVE LAB 01</span>
+              <h3 id="lab1-heading" class="stage-title">同物三文明切换器</h3>
+              <p class="stage-desc">选定同一件日常物件，在宋代风雅、日本侘寂与德国包豪斯间实时切换，观察轮廓、肌理与留白重心的迁徙。</p>
+            </div>
+            <div class="lab1-controls">
+              <div class="control-group" role="tablist" aria-label="选择器物对象">
+                <button type="button" class="pill-btn is-active touch-manipulation" role="tab" aria-selected="true" data-object="teaware">一只茶器</button>
+                <button type="button" class="pill-btn touch-manipulation" role="tab" aria-selected="false" data-object="garden">一座庭院</button>
+                <button type="button" class="pill-btn touch-manipulation" role="tab" aria-selected="false" data-object="bookcover">一张书封</button>
+              </div>
+              <div class="control-group civ-group" role="tablist" aria-label="切换文明系统">
+                <button type="button" class="civ-btn is-active touch-manipulation" role="tab" aria-selected="true" data-civ="song">宋代风雅</button>
+                <button type="button" class="civ-btn touch-manipulation" role="tab" aria-selected="false" data-civ="wabi">日本侘寂</button>
+                <button type="button" class="civ-btn touch-manipulation" role="tab" aria-selected="false" data-civ="bauhaus">德国包豪斯</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="triad-stage-grid">
+            <div class="triad-canvas-wrap">
+              <div class="triad-hud">
+                <span class="hud-badge" id="triad-hud-title">茶器 · 宋代风雅</span>
+                <span class="hud-metric" id="triad-hud-void">留白重心：偏右上 54%</span>
+              </div>
+              <div class="triad-svg-stage" id="triad-svg-stage" aria-live="polite">
+                <!-- Dynamically rendered crisp inline SVG -->
+              </div>
+            </div>
+
+            <aside class="triad-dna-panel" aria-label="文明基因拆解">
+              <div class="dna-header">
+                <span class="dna-tag" id="dna-tag">CHINA CELADON OS</span>
+                <h4 class="dna-title" id="dna-title">北宋莲花式温碗</h4>
+                <p class="dna-subtitle" id="dna-subtitle">雨过天青的克制曲线</p>
+              </div>
+              <dl class="dna-list" id="dna-list">
+                <!-- 3 crisp cultural-DNA callouts populated by JS -->
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spread 02: Perspective Optics + Lab 02 (Sumi Ink #1A1D1B + Bleed 眼) -->
+    <section id="ch-optics" class="chapter spread-ink">
+      <div class="bleed-backdrop bleed-left bleed-on-dark" aria-hidden="true">眼</div>
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 02</span>
+            <span class="chapter-sub-en" lang="en">Linear Perspective vs Multi-Point Scroll</span>
+          </div>
+          <h2 class="chapter-title">眼睛怎么看世界：散点 vs 焦点透视</h2>
+          <p class="chapter-dek">文艺复兴把观者钉在窗前一点，宋元长卷则邀请双脚走进画里漫步。</p>
+        </div>
+
+        <div class="essay-two-col">
+          <p class="essay-short">
+            一四三五年，阿尔伯蒂在《论绘画》中把画框定义为一扇透明玻璃窗。所有平行线收束于唯一灭点，空间从此可测量、可掌控。
+          </p>
+          <p class="essay-short">
+            北宋郭熙在《林泉高致》提出高远、深远、平远三远法。视线随画卷展开自由游走，一幅画能装下整段山河与流逝的时间。
+          </p>
+        </div>
+
+        <!-- INTERACTIVE LAB 02: Optical Perspective Canvas -->
+        <div id="optics-lab" class="interactive-stage stage-on-ink" aria-labelledby="lab2-heading">
+          <div class="stage-bar">
+            <div>
+              <span class="stage-tick">INTERACTIVE LAB 02</span>
+              <h3 id="lab2-heading" class="stage-title">焦点透视 vs 散点透视光学画布</h3>
+              <p class="stage-desc">在西方画布中拖拽灭点观察空间锁死，或在东方长卷中水平拖曳画窗体验步移景异。</p>
+            </div>
+            <div class="control-group" role="tablist" aria-label="透视模式切换">
+              <button type="button" class="ink-tab is-active touch-manipulation" role="tab" aria-selected="true" data-optics="split">双重视野对照</button>
+              <button type="button" class="ink-tab touch-manipulation" role="tab" aria-selected="false" data-optics="linear">西方焦点透视</button>
+              <button type="button" class="ink-tab touch-manipulation" role="tab" aria-selected="false" data-optics="scroll">中国散点长卷</button>
+            </div>
+          </div>
+
+          <div class="optics-grid" id="optics-grid" data-view="split">
+            <!-- Western Single Vanishing-Point Panel -->
+            <div class="optics-panel" id="panel-linear">
+              <div class="optics-panel-head">
+                <div>
+                  <span class="optics-badge badge-brick">WEST · LINEAR PERSPECTIVE</span>
+                  <h4 class="optics-panel-title">文艺复兴焦点透视窗</h4>
+                </div>
+                <span class="optics-readout" id="linear-readout">VP (50%, 48%)</span>
+              </div>
+              <div class="canvas-box">
+                <canvas id="canvas-linear" class="optics-canvas touch-manipulation" width="560" height="340" aria-label="可拖拽灭点的西方单点焦点透视画布"></canvas>
+              </div>
+              <div class="optics-footer">
+                <span class="optics-hint">在画布上拖拽红色灭点，观察柱廊与地砖透视线实时重算。</span>
+                <button type="button" class="btn-mini-ink touch-manipulation" id="btn-reset-vp">复位视平线</button>
+              </div>
+            </div>
+
+            <!-- Chinese Multi-Point Scroll Panel -->
+            <div class="optics-panel" id="panel-scroll">
+              <div class="optics-panel-head">
+                <div>
+                  <span class="optics-badge badge-celadon">EAST · MULTI-POINT SCROLL</span>
+                  <h4 class="optics-panel-title">宋元山水散点长卷</h4>
+                </div>
+                <span class="optics-readout" id="scroll-readout">平远 · 孤舟入江</span>
+              </div>
+              <div class="canvas-box">
+                <canvas id="canvas-scroll" class="optics-canvas touch-manipulation" width="560" height="340" aria-label="可水平拖拽游观的中国山水散点透视长卷画布"></canvas>
+              </div>
+              <div class="optics-footer scroll-footer">
+                <label class="scroll-slider-label" for="scroll-scrubber">展卷进度</label>
+                <input id="scroll-scrubber" class="zine-range range-celadon touch-manipulation" type="range" min="0" max="100" value="18" aria-label="散点长卷展卷位置">
+                <button type="button" class="btn-mini-ink touch-manipulation" id="btn-toggle-glide">自动游观</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spread 03: Three Attitudes to Emptiness (Xuan Paper #F2EFE9 + Bleed 空) -->
+    <section id="ch-void" class="chapter spread-paper">
+      <div class="bleed-backdrop bleed-right" aria-hidden="true">空</div>
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 03</span>
+            <span class="chapter-sub-en" lang="en">Three Philosophies of Emptiness</span>
+          </div>
+          <h2 class="chapter-title">面对“空”的三种态度</h2>
+          <p class="chapter-dek">同样是没有落墨的空白，中国视作气，日本视作间，欧美视作结构留白。</p>
+        </div>
+
+        <div class="void-intro-row">
+          <p class="essay-short">
+            宗白华说中国画的空白处满载灵气，原研哉把白看作承接想象的容器，瑞士网格则用负空间把信息秩序雕刻得棱角分明。
+          </p>
+          <div class="void-ratio-control">
+            <div class="void-ratio-head">
+              <label for="void-slider">调节三幅画面的空白张力</label>
+              <span class="void-ratio-val" id="void-ratio-val">空白占比 62%</span>
+            </div>
+            <input id="void-slider" class="zine-range touch-manipulation" type="range" min="25" max="82" value="62" aria-label="调节空白张力百分比">
+          </div>
+        </div>
+
+        <div class="void-triptych" id="void-triptych">
+          <!-- China: Ji Bai Dang Hei -->
+          <article class="void-card void-china">
+            <div class="void-card-top">
+              <span class="void-tag">CHINA · 计白当黑</span>
+              <span class="void-term">气韵流转</span>
+            </div>
+            <div class="void-plate" id="void-svg-china"></div>
+            <h3>白是水，也是云雾</h3>
+            <p>墨笔只点出峰顶与一叶小舟，大片宣纸留白自动转化为浩渺烟波，观者呼吸随之舒展。</p>
+          </article>
+
+          <!-- Japan: Ma -->
+          <article class="void-card void-japan">
+            <div class="void-card-top">
+              <span class="void-tag">JAPAN · 间 Ma</span>
+              <span class="void-term">时空停顿</span>
+            </div>
+            <div class="void-plate" id="void-svg-japan"></div>
+            <h3>空是两步之间的静默</h3>
+            <p>庭院飞石之间、茶室挂轴之侧，刻意空出的距离让脚步放慢，听见风与自己的心跳。</p>
+          </article>
+
+          <!-- Europe: Negative Space -->
+          <article class="void-card void-europe">
+            <div class="void-card-top">
+              <span class="void-tag">EUROPE · Negative Space</span>
+              <span class="void-term">图底秩序</span>
+            </div>
+            <div class="void-plate" id="void-svg-europe"></div>
+            <h3>空是让焦点浮现的标尺</h3>
+            <p>借助模数边距与高对比图底关系，负空间切断视觉干扰，让核心几何与文字精准传达。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spread 04: Two Philosophies of Time + Lab 03 (Sumi Ink #1A1D1B + Bleed 旧) -->
+    <section id="ch-time" class="chapter spread-ink">
+      <div class="bleed-backdrop bleed-left bleed-on-dark" aria-hidden="true">旧</div>
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 04</span>
+            <span class="chapter-sub-en" lang="en">Fear of Decay vs Cultivation of Patina</span>
+          </div>
+          <h2 class="chapter-title">面对“时间”的两种哲学</h2>
+          <p class="chapter-dek">工业美学追求永恒崭新，东方器物却把岁月摩挲写进第二层生命。</p>
+        </div>
+
+        <div class="essay-two-col">
+          <p class="essay-short">
+            在现代流水线逻辑里，出厂拆封那一秒便是物件的巅峰。一旦阳极氧化铝出现划痕，完美假象破灭，折旧立刻开始。
+          </p>
+          <p class="essay-short">
+            手作陶碗走着相反的曲线。茶汤浸润出温润包浆，冰裂开片逐年生长，哪怕磕出裂纹也能以金缮修补，愈旧愈珍贵。
+          </p>
+        </div>
+
+        <!-- INTERACTIVE LAB 03: Time Patina Slider (0 -> 50 Years) -->
+        <div id="patina-lab" class="interactive-stage stage-on-ink" aria-labelledby="lab3-heading">
+          <div class="stage-bar">
+            <div>
+              <span class="stage-tick">INTERACTIVE LAB 03</span>
+              <h3 id="lab3-heading" class="stage-title">时间包浆滑块（0 → 50 年）</h3>
+              <p class="stage-desc">拖动时间轴，观察阳极氧化铝工业机身与手作粗陶茶碗在五十年里的相反命运。</p>
+            </div>
+            <div class="age-presets" role="group" aria-label="时间节点快速跳转">
+              <button type="button" class="ink-tab is-active touch-manipulation" data-age="0">0 年 · 初造</button>
+              <button type="button" class="ink-tab touch-manipulation" data-age="8">8 年 · 日用</button>
+              <button type="button" class="ink-tab touch-manipulation" data-age="25">25 年 · 历练</button>
+              <button type="button" class="ink-tab touch-manipulation" data-age="50">50 年 · 传世</button>
+            </div>
+          </div>
+
+          <div class="patina-slider-bar">
+            <div class="patina-year-display">
+              <span class="year-num" id="patina-year-num">0</span>
+              <span class="year-unit">YEARS / 岁月刻度</span>
+            </div>
+            <div class="patina-track-wrap">
+              <input id="patina-slider" class="zine-range range-wabi touch-manipulation" type="range" min="0" max="50" value="0" aria-label="时间年份滑块 0 到 50 年">
+              <div class="patina-ticks" aria-hidden="true">
+                <span>0Y</span>
+                <span>10Y</span>
+                <span>20Y</span>
+                <span>30Y</span>
+                <span>40Y</span>
+                <span>50Y</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="patina-compare-grid">
+            <!-- Left: Anodized Aluminum Gadget -->
+            <article class="patina-card patina-industrial">
+              <div class="patina-card-head">
+                <span class="optics-badge badge-brick">FEAR OF DECAY · 怕旧</span>
+                <span class="patina-status" id="ind-status">出厂无瑕巅峰</span>
+              </div>
+              <div class="patina-svg-box" id="patina-svg-industrial">
+                <!-- Dynamic SVG updated at 60fps -->
+              </div>
+              <div class="patina-metrics">
+                <div class="meter-row">
+                  <span>审美完整度</span>
+                  <strong id="ind-score">100%</strong>
+                </div>
+                <div class="meter-bar"><div class="meter-fill fill-brick" id="ind-bar" style="width:100%"></div></div>
+                <p class="patina-note" id="ind-note">微喷砂阳极氧化铝表面冷冽均一，任何划痕都会打破工业完美感。</p>
+              </div>
+            </article>
+
+            <!-- Right: Handmade Ceramic Tea Bowl -->
+            <article class="patina-card patina-ceramic">
+              <div class="patina-card-head">
+                <span class="optics-badge badge-wabi">CULTIVATION OF PATINA · 养旧</span>
+                <span class="patina-status" id="cer-status">初窑素坯待养</span>
+              </div>
+              <div class="patina-svg-box" id="patina-svg-ceramic">
+                <!-- Dynamic SVG updated at 60fps -->
+              </div>
+              <div class="patina-metrics">
+                <div class="meter-row">
+                  <span>器物温润与叙事值</span>
+                  <strong id="cer-score">44%</strong>
+                </div>
+                <div class="meter-bar"><div class="meter-fill fill-wabi" id="cer-bar" style="width:44%"></div></div>
+                <p class="patina-note" id="cer-note">刚出窑的粗陶釉面尚带火气，等待茶汤与掌心温度慢慢唤醒。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spread 05: Cross-Civilization Artifact Atlas & Field Checklist (Xuan Paper #F2EFE9 + Bleed 物) -->
+    <section id="ch-atlas" class="chapter spread-paper">
+      <div class="bleed-backdrop bleed-right" aria-hidden="true">物</div>
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-kicker-row">
+            <span class="chapter-num">CH. 05</span>
+            <span class="chapter-sub-en" lang="en">Cross-Civilization Artifact Atlas &amp; Field Checklist</span>
+          </div>
+          <h2 class="chapter-title">跨文明器物图谱</h2>
+          <p class="chapter-dek">三件跨越千年的文明标本，把抽象哲学浓缩在可触摸的尺寸、釉色与结构里。</p>
+        </div>
+
+        <!-- Interactive Artifact Selector -->
+        <div class="artifact-atlas" id="artifact-atlas">
+          <div class="artifact-tabs" role="tablist" aria-label="文明标本切换">
+            <button type="button" class="artifact-tab is-active touch-manipulation" role="tab" aria-selected="true" data-artifact="song-porcelain">
+              <span class="art-num">01</span>
+              <span class="art-name">北宋汝窑天青釉碗</span>
+              <span class="art-origin">中国 · 11 世纪</span>
+            </button>
+            <button type="button" class="artifact-tab touch-manipulation" role="tab" aria-selected="false" data-artifact="karesansui">
+              <span class="art-num">02</span>
+              <span class="art-name">京都龙安寺枯山水</span>
+              <span class="art-origin">日本 · 15 世纪</span>
+            </button>
+            <button type="button" class="artifact-tab touch-manipulation" role="tab" aria-selected="false" data-artifact="braun-sk4">
+              <span class="art-num">03</span>
+              <span class="art-name">Braun SK 4 唱片机</span>
+              <span class="art-origin">德国 · 1956</span>
+            </button>
+          </div>
+
+          <div class="artifact-viewer" id="artifact-viewer" role="tabpanel" aria-live="polite">
+            <!-- Populated by js/east-west.js -->
+          </div>
+        </div>
+
+        <!-- localStorage Aesthetic Field Checklist -->
+        <div id="action-archive" class="action-archive" aria-labelledby="archive-heading">
+          <div class="archive-head">
+            <div>
+              <span class="stage-tick">FIELD OBSERVATION ARCHIVE · LOCALSTORAGE</span>
+              <h3 id="archive-heading" class="stage-title">审美田野清单：用三双眼睛逛日常</h3>
+              <p class="stage-desc">勾选进度自动保存在本地浏览器。下一次端起茶杯或走过街角，试着切换一套文明镜头。</p>
+            </div>
+            <div class="archive-status">
+              <span class="archive-counter" id="archive-counter">0 / 5 已归档</span>
+              <button type="button" class="btn-ghost-reset touch-manipulation" id="btn-reset-archive">重置清单</button>
+            </div>
+          </div>
+
+          <div class="archive-progress-track" aria-hidden="true">
+            <div class="archive-progress-fill" id="archive-progress-fill"></div>
+          </div>
+
+          <ul class="archive-list" id="archive-list"></ul>
+          <p class="archive-hand-note" id="archive-hand-note" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="container">
+      <div class="colophon-grid">
+        <div>
+          <h2 class="colophon-title">参考书目与一手文献溯源</h2>
+          <p class="colophon-intro">本卷理论坐标、器物尺寸与历史文献均源自可查证的一手资料。</p>
+          <ol class="source-list">
+            <li><a href="https://book.douban.com/subject/1007914/" target="_blank" rel="noopener noreferrer">宗白华《美学散步》</a>（上海人民出版社）：中国艺术的虚实相生、空灵空间意识与山水画气韵。</li>
+            <li><a href="https://ctext.org/wiki.pl?if=gb&amp;res=413191" target="_blank" rel="noopener noreferrer">郭熙《林泉高致》</a>（中国哲学书电子化计划）：北宋山水画高远、深远、平远三远法与散点游观。</li>
+            <li><a href="https://www.britannica.com/biography/Tanizaki-Junichiro" target="_blank" rel="noopener noreferrer">谷崎润一郎《阴翳礼赞》（In Praise of Shadows, 1933）</a>：东方建筑纸窗、暗影与器物包浆之思。</li>
+            <li><a href="https://www.ndc.co.jp/hara/en/" target="_blank" rel="noopener noreferrer">原研哉《白》（Kenya Hara: White）</a>：日本平面设计中的白、空与接收容器哲学。</li>
+            <li><a href="https://leonardkoren.com/wabi-sabi/" target="_blank" rel="noopener noreferrer">Leonard Koren: Wabi-Sabi for Artists, Designers, Poets &amp; Philosophers</a>：系统界定侘寂、无常与养旧美学。</li>
+            <li><a href="https://www.vitsoe.com/gb/about/good-design" target="_blank" rel="noopener noreferrer">Vitsoe: Dieter Rams' Ten Principles for Good Design</a>：德国乌尔姆与博朗几何理性传统。</li>
+            <li><a href="https://www.moma.org/collection/works/2522" target="_blank" rel="noopener noreferrer">MoMA Collection: Braun SK 4 Phonosuper (1956)</a>：Dieter Rams 与 Hans Gugelot 经典工业器物档案。</li>
+          </ol>
+        </div>
+        <div class="colophon-meta">
+          <h3>版权与开源协议</h3>
+          <p>Visual Atlas 第六卷《风土与器物志》（Issue 06）。</p>
+          <p>源代码采用 <strong>MIT</strong> 协议开源；文章与图版内容采用 <strong>CC BY-SA 4.0</strong> 协议共享。</p>
+          <p class="colophon-links">
+            <a href="../">返回全刊门户</a>
+            <span>·</span>
+            <a href="#main-content">返回卷首</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/east-west.js" defer></script>
+</body>
+</html>

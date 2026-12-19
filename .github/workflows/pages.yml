@@ -26,10 +26,13 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - name: Assemble Portal + Issue 00 Manifesto
+      - name: Assemble Portal + Static Editions (00, 05, 06, 07)
         run: |
-          mkdir -p apps/portal/dist/manifesto
+          mkdir -p apps/portal/dist/manifesto apps/portal/dist/order-rupture apps/portal/dist/east-west apps/portal/dist/signs-metaphors
           cp -r apps/manifesto/* apps/portal/dist/manifesto/
+          cp -r apps/order-rupture/* apps/portal/dist/order-rupture/
+          cp -r apps/east-west/* apps/portal/dist/east-west/
+          cp -r apps/signs-metaphors/* apps/portal/dist/signs-metaphors/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/portal/dist

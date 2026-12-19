@@ -1,0 +1,110 @@
+{
+  "id": "material-tactility",
+  "name": "材质与肌理志",
+  "englishName": "Material & Tactility",
+  "tagline": "从闭眼听声辨材质到单球万物材质仪与界面去塑料感手术台，用手与耳朵重新认识光泽、颗粒和重量。",
+  "codeLicense": "MIT",
+  "contentLicense": "CC-BY-SA-4.0",
+  "chapters": [
+    {
+      "id": "blind-tap-quiz",
+      "number": "01",
+      "title": "闭眼听声辨材质",
+      "subtitle": "Blind Tap Quiz & Auditory Touch",
+      "summary": "用六轮真实敲击采样盲测粗陶、胡桃木、宣纸与拉丝铝，检验耳朵与手如何先于眼睛认出材料。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Kenya Hara: HAPTIC (Five Senses Triggering Design)",
+          "href": "https://www.kenyahara.com/works/haptic-2004",
+          "note": "原研哉主持的感官设计展与同名书，讨论触觉与听觉如何重新定义日常物的设计"
+        },
+        {
+          "label": "Juhani Pallasmaa: The Eyes of the Skin",
+          "href": "https://www.wiley.com/en-us/The+Eyes+of+the+Skin%3A+Architecture+and+the+Senses%2C+3rd+Edition-p-9781119941286",
+          "note": "帕拉斯马关于建筑与多感官体验、触觉先于视觉的经典论述"
+        }
+      ]
+    },
+    {
+      "id": "one-sphere-material-lab",
+      "number": "02",
+      "title": "单球变万物材质仪",
+      "subtitle": "PBR-Inspired Roughness, Specular & Translucency",
+      "summary": "在实时渲染的单颗球上调节粗糙度、高光锐度、微颗粒与透光度，观察同一几何如何变成宣纸、粗陶、阳极氧化铝与磨砂玻璃。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Cook & Torrance (1982): A Reflectance Model for Computer Graphics",
+          "href": "https://dl.acm.org/doi/10.1145/357290.357293",
+          "note": "微表面反射模型的原始论文，解释粗糙度如何改变高光分布"
+        },
+        {
+          "label": "Brent Burley (Disney, 2012): Physically Based Shading at Disney",
+          "href": "https://disneyanimation.com/publications/physically-based-shading-at-disney/",
+          "note": "迪士尼原则性 BRDF，提出 roughness、specular 等艺术家友好参数"
+        }
+      ]
+    },
+    {
+      "id": "de-plastic-interface",
+      "number": "03",
+      "title": "界面去塑料感手术台",
+      "subtitle": "Rim Light, Grain & Ambient Shadow in UI",
+      "summary": "通过顶缘高光、有机噪点与多层柔和阴影三项开关，把一张塑料感界面卡片逐层改造成有重量的工艺品。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "MDN Web Docs: box-shadow",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow",
+          "note": "多层阴影与 inset 阴影的规范说明，是顶缘高光与漫射影的实现依据"
+        },
+        {
+          "label": "MDN Web Docs: feTurbulence",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feTurbulence",
+          "note": "SVG 柏林与分形噪声滤镜，用于生成纸面颗粒"
+        }
+      ]
+    },
+    {
+      "id": "swatch-book",
+      "number": "04",
+      "title": "材质样本册",
+      "subtitle": "Atelier Sample Book: Cotton, Iron, Clay, Aluminum, Glass",
+      "summary": "翻阅五色工坊样本册与一块胡桃木，滑过时光斑随手移动，点击听见各自的真实敲击声。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Kenya Hara: Designing Design",
+          "href": "https://www.lars-mueller-publishers.com/designing-design",
+          "note": "原研哉论白、素材与感知的设计随笔，是样本册选材思路的来源"
+        },
+        {
+          "label": "Juhani Pallasmaa: The Eyes of the Skin (Chapter: Materiality and Time)",
+          "href": "https://www.wiley.com/en-us/The+Eyes+of+the+Skin%3A+Architecture+and+the+Senses%2C+3rd+Edition-p-9781119941286",
+          "note": "关于材料的时间痕迹与触觉质感如何塑造空间记忆"
+        }
+      ]
+    },
+    {
+      "id": "tactility-action-archive",
+      "number": "05",
+      "title": "行动档案",
+      "subtitle": "Six Tactile Habits Saved Locally",
+      "summary": "把六条日常触感练习与小游戏成绩存入浏览器本地档案，不上传任何数据。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "MDN Web Docs: Window.localStorage",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "note": "本卷行动档案使用的浏览器本地存储接口"
+        },
+        {
+          "label": "Kenya Hara: HAPTIC",
+          "href": "https://www.kenyahara.com/works/haptic-2004",
+          "note": "六条练习均以触觉觉察为出发点"
+        }
+      ]
+    }
+  ]
+}

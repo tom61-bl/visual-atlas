@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11 镜头与画幅志 · Frame &amp; Cinema | Visual Atlas</title>
+  <meta name="description" content="Visual Atlas 第十一卷：导演剪辑台小游戏、焦段空间压缩器、五种画幅同场切换与构图解剖。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/frame-cinema.css">
+</head>
+<body>
+  <svg class="paper-grain" aria-hidden="true" focusable="false">
+    <filter id="zine-paper-noise"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#zine-paper-noise)"/>
+  </svg>
+
+  <!-- Shared scenes -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d4a5a"/><stop offset=".62" stop-color="#d49b35"/><stop offset="1" stop-color="#f2c98a"/></linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a6f82"/><stop offset="1" stop-color="#1c3a47"/></linearGradient>
+      <g id="street">
+        <rect width="960" height="540" fill="url(#dusk)"/>
+        <circle cx="610" cy="270" r="46" fill="#fbe3b0" opacity=".85"/>
+        <g fill="#7c8d94" opacity=".55"><rect x="40" y="250" width="60" height="150"/><rect x="104" y="220" width="44" height="180"/><rect x="152" y="270" width="80" height="130"/><rect x="236" y="240" width="52" height="160"/><rect x="420" y="260" width="70" height="140"/><rect x="494" y="230" width="48" height="170"/><rect x="800" y="250" width="70" height="150"/><rect x="874" y="215" width="60" height="185"/></g>
+        <g id="tower"><rect x="722" y="110" width="76" height="290" fill="#46606b"/><rect x="734" y="86" width="52" height="30" fill="#46606b"/><polygon points="734,86 760,48 786,86" fill="#2c3f48"/><circle cx="760" cy="150" r="17" fill="#f2f0eb"/><path d="M760 150V138M760 150l8 4" stroke="#101114" stroke-width="2"/><g fill="#d49b35"><rect x="738" y="200" width="10" height="16"/><rect x="772" y="200" width="10" height="16"/><rect x="738" y="250" width="10" height="16"/><rect x="772" y="250" width="10" height="16"/><rect x="738" y="300" width="10" height="16"/><rect x="772" y="300" width="10" height="16"/></g></g>
+        <g fill="#33444c"><rect x="0" y="300" width="120" height="110"/><rect x="560" y="320" width="130" height="90"/><rect x="830" y="310" width="130" height="100"/></g>
+        <polygon points="0,400 960,400 960,540 0,540" fill="#2b2d33"/>
+        <polygon points="0,400 960,400 960,412 0,412" fill="#4a4d55"/>
+        <g stroke="#f2f0eb" stroke-width="5" opacity=".6"><path d="M40 470h90M200 470h90M360 470h90M520 470h90M680 470h90M840 470h90"/></g>
+        <g stroke="#101114" stroke-width="5"><path d="M470 400V250M470 250h24"/><path d="M630 400V270M630 270h22"/></g>
+        <g fill="#f2c26a"><circle cx="496" cy="252" r="6"/><circle cx="654" cy="272" r="5"/></g>
+        <ellipse cx="368" cy="404" rx="60" ry="6" fill="#000" opacity=".4"/>
+        <g id="walker" transform="translate(330 400)"><path d="M-8 0v-34M6 0v-34" stroke="#101114" stroke-width="7" stroke-linecap="round"/><path d="M-14 -34 -10 -82h22l5 48z" fill="#D93829"/><circle cx="1" cy="-94" r="10" fill="#e8c9a8"/><path d="M-9 -97q10-10 20 0" fill="#101114"/><path d="M12 -76l10 18" stroke="#D93829" stroke-width="6" stroke-linecap="round"/></g>
+      </g>
+      <g id="dialogue">
+        <rect width="960" height="540" fill="url(#wall)"/>
+        <rect x="380" y="90" width="200" height="190" fill="#f2c98a" opacity=".85"/><path d="M480 90v190M380 185h200" stroke="#101114" stroke-width="6"/>
+        <rect y="430" width="960" height="110" fill="#15181c"/>
+        <g id="pA" transform="translate(300 430)"><path d="M-60 0 -50 -190h100l10 190z" fill="#D93829"/><circle cx="0" cy="-230" r="42" fill="#e8c9a8"/><path d="M-42 -240q42-50 84 0v-14q-42-44-84 0z" fill="#101114"/><circle cx="22" cy="-232" r="4" fill="#101114"/></g>
+        <g id="pB" transform="translate(660 430)"><path d="M-60 0 -50 -190h100l10 190z" fill="#101114"/><circle cx="0" cy="-230" r="42" fill="#d9b48f"/><path d="M-42 -236q42-52 84 0v-18q-42-40-84 0z" fill="#6b4a2a"/><circle cx="-22" cy="-232" r="4" fill="#101114"/></g>
+      </g>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main-content">跳至正文</a>
+  <header class="va-shell-header" aria-label="Visual Atlas 系列导航">
+    <div class="va-shell-inner">
+      <a class="va-shell-brand" href="../">Visual Atlas</a>
+      <nav class="va-shell-nav" aria-label="全刊十三卷切换">
+        <a class="va-shell-link" href="../manifesto/">00 宣言</a><span class="va-shell-sep">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/font-magazine-v1/">01 字</a><span class="va-shell-sep">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/color-atlas/">02 色</a><span class="va-shell-sep">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/light-shadow/">03 光</a><span class="va-shell-sep">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/brand-aesthetics-deconstruction/">04 品牌</a><span class="va-shell-sep">·</span>
+        <a class="va-shell-link" href="../order-rupture/">05 秩序</a><span class="va-shell-sep">·</span>
+        <a class="va-shell-link" href="../east-west/">06 风土</a><span class="va-shell-sep">·</span>
+        <a class="va-shell-link" href="../signs-metaphors/">07 符号</a><span class="va-shell-sep">·</span>
+        <a class="va-shell-link" href="../motion-physics/">08 动效</a><span class="va-shell-sep">·</span>
+        <a class="va-shell-link" href="../material-tactility/">09 材质</a><span class="va-shell-sep">·</span>
+        <a class="va-shell-link" href="../space-architecture/">10 空间</a><span class="va-shell-sep">·</span>
+        <a class="va-shell-link is-active" href="./" aria-current="page">11 镜头</a><span class="va-shell-sep">·</span>
+        <a class="va-shell-link" href="../charts-lies/">12 图表</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="spread spread-dark" aria-labelledby="hero-title">
+      <div class="bleed-backdrop" aria-hidden="true">11</div>
+      <div class="container">
+        <div class="hero-row"><span class="seal-stamp" aria-label="镜头画幅">镜头<br>画幅</span><p class="hero-meta" style="color:var(--draft-muted)">ISSUE 11 · Viewfinder 35mm · 构图与镜头卷</p></div>
+        <h1 id="hero-title">镜头与画幅志</h1>
+        <p class="hero-en" lang="en">Frame &amp; Cinema</p>
+        <div class="prose">
+          <p>取景器里先暗下来，然后你把画面往左推了一寸。<strong>同一条街，换一个切口，情绪就换了人。</strong></p>
+        </div>
+        <p class="margin-note">编者手记：先动手剪一刀，再回头看理由。</p>
+        <figure class="hero-plate" style="margin-top:22px">
+          <svg viewBox="0 0 960 540" role="img" aria-label="黄昏街头，红衣人独自行走，远处钟楼"><use href="#street"/><rect x="60" y="45" width="840" height="450" fill="none" stroke="#D49B35" stroke-width="2" stroke-dasharray="10 8"/></svg>
+        </figure>
+        <nav class="chapter-jump" aria-label="本卷目录">
+          <a href="#ch-cut">01 一刀改情绪</a><a href="#ch-focal">02 焦段压缩</a><a href="#ch-ratio">03 五种画幅</a><a href="#ch-anatomy">04 构图解剖</a><a href="#ch-archive">05 行动档案</a>
+        </nav>
+      </div>
+    </section>
+
+    <section id="ch-cut" class="spread spread-paper" aria-labelledby="t-cut">
+      <div class="bleed-backdrop" aria-hidden="true">01</div>
+      <div class="container">
+        <p class="kicker">Chapter 01 · Playable</p>
+        <h2 id="t-cut">导演剪辑台：一刀改情绪</h2>
+        <div class="prose"><p>导演递来一张情绪便条。你只有三个旋钮，画幅、变焦和左右位置，按下红色快门就算定稿。</p></div>
+        <div class="lab" id="game">
+          <div class="prompt-card" id="g-prompt" aria-live="polite"><small>DIRECTOR NOTE</small><span id="g-prompt-text"></span></div>
+          <div class="stage">
+            <div class="frame-wrap"><div class="frame" id="g-frame">
+              <svg id="g-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="取景预览"><use href="#street"/></svg>
+              <div class="thirds" aria-hidden="true"></div>
+              <div class="frame-hud rec" id="g-hud">REC 16:9</div>
+            </div></div>
+          </div>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">画幅</span>
+              <div class="chips" id="g-ratios" role="group" aria-label="画幅">
+                <button class="chip" data-r="1.3333" aria-pressed="false">4:3</button>
+                <button class="chip" data-r="1.7778" aria-pressed="true">16:9</button>
+                <button class="chip" data-r="2.39" aria-pressed="false">2.39:1</button>
+                <button class="chip" data-r="0.5625" aria-pressed="false">9:16</button>
+              </div></div>
+            <div class="ctl"><label for="g-zoom">变焦 <output id="g-zoom-o">1.0×</output></label><input type="range" id="g-zoom" min="100" max="400" value="100"></div>
+            <div class="ctl"><label for="g-off">水平取景 <output id="g-off-o">0</output></label><input type="range" id="g-off" min="-100" max="100" value="0"></div>
+            <div class="shutter-row">
+              <button class="shutter" id="g-shutter" aria-label="按下快门">SHUTTER</button>
+              <button class="btn" id="g-next">换一张便条</button>
+              <button class="btn" id="g-save">存入档案</button>
+            </div>
+            <div class="meters" id="g-meters" aria-live="polite">
+              <div class="meter"><span>视觉重量</span><i><b id="m-w"></b></i><em id="m-w-n">--</em></div>
+              <div class="meter"><span>引导空间</span><i><b id="m-l"></b></i><em id="m-l-n">--</em></div>
+              <div class="meter"><span>画面张力</span><i><b id="m-t"></b></i><em id="m-t-n">--</em></div>
+            </div>
+            <div class="verdict" id="g-verdict">按下快门，导演就会点评。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch-focal" class="spread spread-dark" aria-labelledby="t-focal">
+      <div class="bleed-backdrop" aria-hidden="true">02</div>
+      <div class="container">
+        <p class="kicker">Chapter 02 · Lab 1</p>
+        <h2 id="t-focal">焦段空间压缩器</h2>
+        <div class="prose"><p>红衣人始终那么大，身后的楼却在你拖动时一层层逼近。<strong>长焦把远处的世界压进了他的背后。</strong></p></div>
+        <div class="lab">
+          <div class="stage"><div class="stage-16x9"><svg id="f-svg" viewBox="0 0 960 540" role="img" aria-label="焦段变化时背景楼群的压缩效果" preserveAspectRatio="xMidYMid slice"></svg><div class="frame-hud" id="f-hud">18mm</div></div></div>
+          <div class="controls">
+            <div class="ctl"><label for="f-range">焦距 <output id="f-o">18mm</output></label><input type="range" id="f-range" min="0" max="100" value="0"></div>
+            <div class="chips" id="f-presets" role="group" aria-label="焦段预设"></div>
+            <div class="stats">
+              <div class="stat">视场角<b id="f-fov">--</b></div>
+              <div class="stat">机位距离<b id="f-dist">--</b></div>
+              <div class="stat">背景放大<b id="f-bg">--</b></div>
+            </div>
+            <p class="caption" id="f-cap"></p>
+            <button class="btn" id="f-save" style="justify-self:start">记下这个焦段</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch-ratio" class="spread spread-paper" aria-labelledby="t-ratio">
+      <div class="bleed-backdrop" aria-hidden="true">03</div>
+      <div class="container">
+        <p class="kicker">Chapter 03 · Lab 2</p>
+        <h2 id="t-ratio">五种画幅同场切换</h2>
+        <div class="prose"><p>两个人隔着一张桌子说话。黑边收紧时，他们像在耳语，黑边铺开时，中间那块空地开始发凉。<strong>画幅替你决定观众离角色有多近。</strong></p></div>
+        <div class="lab">
+          <div class="stage"><div class="stage-16x9" id="r-stage">
+            <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="两人对话场景"><use href="#dialogue"/></svg>
+            <div class="matte t" id="mt"></div><div class="matte b" id="mb"></div><div class="matte l" id="ml"></div><div class="matte r" id="mr"></div>
+            <div class="frame-hud" id="r-hud">16:9</div>
+          </div></div>
+          <div class="controls" style="background:var(--paper-card)">
+            <div class="chips" id="r-chips" role="group" aria-label="画幅切换">
+              <button class="chip" data-r="1" aria-pressed="false">1:1</button>
+              <button class="chip" data-r="1.3333" aria-pressed="false">4:3</button>
+              <button class="chip" data-r="1.7778" aria-pressed="true">16:9</button>
+              <button class="chip" data-r="2.39" aria-pressed="false">2.39:1</button>
+              <button class="chip" data-r="0.5625" aria-pressed="false">9:16</button>
+            </div>
+            <div class="stats">
+              <div class="stat">可见面积<b id="r-area">--</b></div>
+              <div class="stat">亲密指数<b id="r-int">--</b></div>
+              <div class="stat">孤立指数<b id="r-iso">--</b></div>
+            </div>
+            <p class="caption" id="r-cap"></p>
+            <button class="btn" id="r-save" style="justify-self:start">记下这个画幅</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch-anatomy" class="spread spread-dark" aria-labelledby="t-anatomy">
+      <div class="bleed-backdrop" aria-hidden="true">04</div>
+      <div class="container">
+        <p class="kicker">Chapter 04 · Anatomy</p>
+        <h2 id="t-anatomy">构图解剖</h2>
+        <div class="prose"><p>相机放低，人就长高了。<strong>机位高度其实是在分配权力。</strong></p></div>
+        <div class="angle-grid">
+          <figure class="angle-card"><svg viewBox="0 0 400 300" role="img" aria-label="仰拍：人物高大，占据天空">
+            <rect width="400" height="300" fill="#3A6F82"/><rect y="250" width="400" height="50" fill="#18191E"/>
+            <path d="M120 300 150 90h100l30 210z" fill="#D93829"/><circle cx="200" cy="62" r="40" fill="#e8c9a8"/><path d="M160 54q40-44 80 0v-16q-40-36-80 0z" fill="#101114"/>
+            <path d="M20 280 200 62 380 280" fill="none" stroke="#D49B35" stroke-dasharray="6 6"/></svg>
+            <figcaption><b>LOW ANGLE 仰拍</b><br>地平线落在脚下，人物顶到画框，天空成了他的背景板。</figcaption></figure>
+          <figure class="angle-card"><svg viewBox="0 0 400 300" role="img" aria-label="俯拍：人物渺小，被地面吞没">
+            <rect width="400" height="300" fill="#1c3a47"/><g stroke="#3A6F82" stroke-width="1.5" opacity=".6"><path d="M0 60h400M0 120h400M0 180h400M0 240h400M80 0v300M160 0v300M240 0v300M320 0v300"/></g>
+            <ellipse cx="200" cy="190" rx="26" ry="9" fill="#000" opacity=".4"/><path d="M188 190 192 168h16l4 22z" fill="#D93829"/><circle cx="200" cy="158" r="9" fill="#e8c9a8"/>
+            <path d="M200 100v36M190 126l10 12 10-12" stroke="#D49B35" fill="none" stroke-width="2"/></svg>
+            <figcaption><b>HIGH ANGLE 俯拍</b><br>地面铺满整个画面，人物缩成一枚棋子。</figcaption></figure>
+        </div>
+        <div class="lead-demo controls" style="margin-top:22px">
+          <h3>LEAD ROOM 引导空间</h3>
+          <div class="stage"><div class="stage-16x9" style="background:#18191E">
+            <svg viewBox="0 0 960 540" role="img" aria-label="朝右看的人物与画面右侧空间"><rect width="960" height="540" fill="#212329"/><line x1="0" y1="440" x2="960" y2="440" stroke="#3A6F82"/>
+              <g id="l-fig" transform="translate(480 440)"><path d="M-40 0 -30 -170h60l10 170z" fill="#D93829"/><circle cx="0" cy="-210" r="38" fill="#e8c9a8"/><path d="M-38 -220q38-46 76 0v-14q-38-40-76 0z" fill="#101114"/><circle cx="20" cy="-212" r="4" fill="#101114"/>
+                <path d="M46 -212h90" stroke="#D49B35" stroke-width="3" stroke-dasharray="8 6"/></g>
+              <rect id="l-room" x="520" y="30" width="0" height="480" fill="#D49B35" opacity=".16"/></svg>
+            <div class="frame-hud" id="l-hud">LEAD 50%</div>
+          </div></div>
+          <div class="ctl"><label for="l-range">人物位置 <output id="l-o">50%</output></label><input type="range" id="l-range" min="10" max="90" value="50"></div>
+          <p class="caption" id="l-cap"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch-archive" class="spread spread-warm" aria-labelledby="t-archive">
+      <div class="bleed-backdrop" aria-hidden="true">05</div>
+      <div class="container">
+        <p class="kicker">Chapter 05 · Action Archive</p>
+        <h2 id="t-archive">行动档案</h2>
+        <div class="prose"><p>下次举起手机之前，先过一遍这六条。</p></div>
+        <ul class="checklist" id="a-checks"></ul>
+        <h3 style="margin-top:28px">本次实验记录</h3>
+        <ul class="archive-list" id="a-log"></ul>
+        <p style="margin-top:16px"><button class="btn" id="a-clear">清空档案</button></p>
+      </div>
+    </section>
+  </main>
+  <footer>Visual Atlas · ISSUE 11 镜头与画幅志<br>参考 Bruce Block《The Visual Story》· Bordwell &amp; Thompson《Film Art》<br><a href="../">返回门户</a></footer>
+  <script src="../shared/acoustic-audio.js" defer></script>
+  <script src="js/frame-cinema.js" defer></script>
+</body>
+</html>

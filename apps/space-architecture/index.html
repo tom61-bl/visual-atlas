@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>空间与建筑志 · Space &amp; Architecture · Visual Atlas ISSUE 10</title>
+  <meta name="description" content="层高、宽深比与开窗如何改变身体的松紧。一个空间医生小游戏，两座参数实验室，五件空间标本。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;900&family=Plus+Jakarta+Sans:wght@400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/space-architecture.css">
+</head>
+<body>
+  <svg class="paper-grain" aria-hidden="true" focusable="false">
+    <filter id="zine-paper-noise"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#zine-paper-noise)"/>
+  </svg>
+  <a class="skip-link" href="#main-content">跳至正文</a>
+
+  <header class="va-shell-header" aria-label="Visual Atlas 系列导航">
+    <div class="va-shell-inner">
+      <a class="va-shell-brand" href="../">Visual Atlas</a>
+      <nav class="va-shell-nav" aria-label="全刊十三卷切换">
+        <a class="va-shell-link" href="../manifesto/">00 宣言</a>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/font-magazine-v1/">01 字</a>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/color-atlas/">02 色</a>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/light-shadow/">03 光</a>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/brand-aesthetics-deconstruction/">04 品牌</a>
+        <a class="va-shell-link" href="../order-rupture/">05 秩序</a>
+        <a class="va-shell-link" href="../east-west/">06 风土</a>
+        <a class="va-shell-link" href="../signs-metaphors/">07 符号</a>
+        <a class="va-shell-link" href="../motion-physics/">08 动效</a>
+        <a class="va-shell-link" href="../material-tactility/">09 材质</a>
+        <a class="va-shell-link is-active" href="./" aria-current="page">10 空间</a>
+        <a class="va-shell-link" href="../frame-cinema/">11 镜头</a>
+        <a class="va-shell-link" href="../charts-lies/">12 图表</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero spread-paper" aria-labelledby="hero-title">
+      <div class="bleed-backdrop bleed-hero" aria-hidden="true">10</div>
+      <div class="container">
+        <div class="hero-seal-row">
+          <span class="seal-stamp" aria-label="空间建筑">空间<br>建筑</span>
+          <p class="hero-meta">ISSUE 10 · Visual Atlas 剖面与光线卷 · 独立刊物</p>
+        </div>
+        <h1 id="hero-title" class="hero-title">空间与建筑志</h1>
+        <p class="hero-en" lang="en">Space &amp; Architecture</p>
+        <p class="hero-thesis">天花板低下来十厘米，你的肩膀会先知道。</p>
+        <p class="hero-lead">走进一间陌生的房间，三秒内身体已经给出判断。这一期把那三秒拆开，放在你手边的滑杆上。</p>
+        <p class="editor-margin-note"><svg class="hand-arrow" viewBox="0 0 56 26" aria-hidden="true"><path d="M3 19C16 4 34 4 49 13M41 6L50 13L40 19" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>编者手记：先戴上耳机，后面有房间会回答你。</span></p>
+        <nav class="chapter-jump" aria-label="本卷目录">
+          <a href="#ch1">01 空间医生</a><a href="#ch2">02 层高情绪舱</a><a href="#ch3">03 开窗光束</a><a href="#ch4">04 五件标本</a><a href="#ch5">05 行动档案</a>
+        </nav>
+      </div>
+    </section>
+
+    <section id="ch1" class="chapter spread-draft" aria-labelledby="ch1-title">
+      <div class="bleed-backdrop bleed-right bleed-on-dark" aria-hidden="true">01</div>
+      <div class="container">
+        <p class="chapter-kicker">CHAPTER 01 · 小游戏</p>
+        <h2 id="ch1-title" class="chapter-title">租房与咖啡馆空间医生</h2>
+        <p class="prose">窄廊里侧身错开别人的那一下，肋骨是缩着的。<strong>身体对空间的第一反应，来自它能不能看见出口、背后有没有靠。</strong></p>
+        <div class="game" id="game">
+          <div class="case-tabs" id="caseTabs" role="tablist" aria-label="四个病例"></div>
+          <div class="game-board">
+            <svg class="stage" id="gameStage" viewBox="0 0 320 190" role="img" aria-label="病例剖面示意"></svg>
+            <div class="game-side">
+              <h3 class="case-title" id="caseTitle"></h3>
+              <p class="case-desc" id="caseDesc"></p>
+              <div class="controls" id="caseControls"></div>
+              <div class="meter" aria-live="polite">
+                <div class="meter-head"><span>心理安全感指数</span><b id="meterVal">0</b></div>
+                <div class="meter-track"><i id="meterFill"></i></div>
+                <p class="meter-hint" id="meterHint"></p>
+              </div>
+            </div>
+          </div>
+          <div class="badge-box" id="badgeBox" hidden>
+            <span class="seal-stamp on-dark" id="badgeSeal">空间<br>医生</span>
+            <div><h3 id="badgeTitle"></h3><p id="badgeText"></p><button class="btn touch-manipulation" id="badgeSave" type="button">存入行动档案</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch2" class="chapter spread-paper" aria-labelledby="ch2-title">
+      <div class="bleed-backdrop bleed-left" aria-hidden="true">02</div>
+      <div class="container">
+        <p class="chapter-kicker">CHAPTER 02 · 实验室 A</p>
+        <h2 id="ch2-title" class="chapter-title">层高与宽深比情绪舱</h2>
+        <p class="prose">站在书店夹层下面，头顶像压着一块木板。走进火车站大厅，视线却自己往上飘。<strong>人形永远是 1.75 米，变的只有房间。</strong></p>
+        <div class="lab">
+          <svg class="stage lab-stage" id="secStage" viewBox="0 0 600 300" role="img" aria-label="可缩放的建筑剖面与 1.75 米人形"></svg>
+          <div class="lab-panel">
+            <label class="slider"><span>层高 <b id="hVal">2.6 m</b></span><input id="hRange" class="touch-manipulation" type="range" min="2.2" max="12" step="0.1" value="2.6"></label>
+            <label class="slider"><span>宽度 <b id="wVal">3.0 m</b></span><input id="wRange" class="touch-manipulation" type="range" min="0.9" max="6" step="0.1" value="3"></label>
+            <div class="readout">
+              <span class="read-tag" id="moodTag">亲密书房</span>
+              <p id="moodText"></p>
+              <dl class="stats"><div><dt>宽高比</dt><dd id="ratioVal"></dd></div><div><dt>头顶余量</dt><dd id="headVal"></dd></div><div><dt>估算混响</dt><dd id="rtVal"></dd></div></dl>
+            </div>
+            <div class="btn-row"><button class="btn touch-manipulation" id="playDry" type="button">听一声 · 低矮干声</button><button class="btn btn-alt touch-manipulation" id="playHall" type="button">听一声 · 高大厅</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch3" class="chapter spread-draft" aria-labelledby="ch3-title">
+      <div class="bleed-backdrop bleed-right bleed-on-dark" aria-hidden="true">03</div>
+      <div class="container">
+        <p class="chapter-kicker">CHAPTER 03 · 实验室 B</p>
+        <h2 id="ch3-title" class="chapter-title">开窗切割太阳光</h2>
+        <p class="prose">午后的光斑爬上脚背，暖得发烫。同一轮太阳，换一种开口，落在地上的形状就换了性格。<strong>建筑师真正设计的是光被切下来的那一块。</strong></p>
+        <div class="lab">
+          <svg class="stage lab-stage" id="sunStage" viewBox="0 0 600 300" role="img" aria-label="太阳光束穿过开口扫过混凝土地面"></svg>
+          <div class="lab-panel">
+            <div class="seg" id="openSeg" role="group" aria-label="开口类型"></div>
+            <label class="slider"><span>太阳时间 <b id="tVal">12:00</b></span><input id="tRange" class="touch-manipulation" type="range" min="6" max="18" step="0.1" value="12"></label>
+            <div class="readout"><span class="read-tag" id="openTag"></span><p id="openText"></p>
+              <dl class="stats"><div><dt>光斑位置</dt><dd id="patchVal"></dd></div><div><dt>入光比例</dt><dd id="areaVal"></dd></div></dl></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch4" class="chapter spread-paper" aria-labelledby="ch4-title">
+      <div class="bleed-backdrop bleed-right" aria-hidden="true">04</div>
+      <div class="container">
+        <p class="chapter-kicker">CHAPTER 04 · 标本</p>
+        <h2 id="ch4-title" class="chapter-title">五件空间标本</h2>
+        <p class="prose">五个空间，五种让人松下来或绷起来的办法。<strong>读数摆在一起，差别比形容词更直接。</strong></p>
+        <div class="specimens" id="specimens"></div>
+      </div>
+    </section>
+
+    <section id="ch5" class="chapter spread-draft" aria-labelledby="ch5-title">
+      <div class="bleed-backdrop bleed-left bleed-on-dark" aria-hidden="true">05</div>
+      <div class="container">
+        <p class="chapter-kicker">CHAPTER 05 · 档案</p>
+        <h2 id="ch5-title" class="chapter-title">空间行动档案</h2>
+        <p class="prose">合上页面之前，留一件今晚就能做的小事。<strong>量一量你睡觉那间屋的层高，再把椅子转向门。</strong></p>
+        <ul class="archive" id="archiveList" aria-live="polite"></ul>
+        <button class="btn btn-alt touch-manipulation" id="archiveClear" type="button">清空档案</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer spread-paper">
+    <div class="container"><p>Visual Atlas · ISSUE 10 空间与建筑志 · 代码 MIT · 内容 CC-BY-SA-4.0</p><p><a href="../">返回刊物总目</a></p></div>
+  </footer>
+
+  <script src="../shared/acoustic-audio.js" defer></script>
+  <script src="js/space-architecture.js" defer></script>
+</body>
+</html>

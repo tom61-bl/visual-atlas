@@ -1,0 +1,90 @@
+{
+  "id": "motion-physics",
+  "name": "动效与物理志",
+  "englishName": "Motion & Physics",
+  "tagline": "从手感盲测到胡克定律、预备跟随与经典微交互，用真实阻尼弹簧重新理解界面里的重量与惯性。",
+  "codeLicense": "MIT",
+  "contentLicense": "CC-BY-SA-4.0",
+  "chapters": [
+    {
+      "id": "blind-feel-test",
+      "number": "01",
+      "title": "手感盲测裁判",
+      "subtitle": "The Blind Feel Test",
+      "summary": "五轮随机盲测同一抽屉卡片的匀速、生硬贝塞尔与真实阻尼弹簧回弹，生成个人手感雷达图。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Apple WWDC 2018 Session 803: Designing Fluid Interfaces",
+          "href": "https://developer.apple.com/videos/play/wwdc2018/803/",
+          "note": "苹果人机界面团队关于手势连续性、手速继承与物理弹簧交互的核心演讲"
+        }
+      ]
+    },
+    {
+      "id": "spring-workbench",
+      "number": "02",
+      "title": "弹簧物理工作台",
+      "subtitle": "The Spring Workbench",
+      "summary": "实时调节刚度 k、阻尼 c 与质量 m，观察位移时间曲线与可拖拽圆盘在欠阻尼、临界阻尼和过阻尼之间的变化。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Robert Hooke (1678): De Potentia Restitutiva (Hooke's Law)",
+          "href": "https://www.britannica.com/science/Hookes-law",
+          "note": "胡克定律 F = -kx 与二阶线性阻尼谐振子方程的经典物理学基础"
+        },
+        {
+          "label": "Apple WWDC 2023 Session 10158: Animate with Springs",
+          "href": "https://developer.apple.com/videos/play/wwdc2023/10158/",
+          "note": "阻尼比、响应时间与中断后速度连续性在现代界面动画中的工程落地"
+        }
+      ]
+    },
+    {
+      "id": "anticipation-follow-through",
+      "number": "03",
+      "title": "预备与跟随",
+      "subtitle": "Anticipation & Follow-through",
+      "summary": "通过独立开关对比机械抛物线与带有预备挤压、过冲回弹和次级跟随的鲜活跳跃运动。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Frank Thomas & Ollie Johnston (1981): The Illusion of Life: Disney Animation",
+          "href": "https://www.britannica.com/topic/The-Illusion-of-Life",
+          "note": "迪士尼十二条动画原则原典，确立挤压拉伸、预备动作与跟随重叠的运动语言"
+        }
+      ]
+    },
+    {
+      "id": "classic-motion-gallery",
+      "number": "04",
+      "title": "经典动效陈列",
+      "subtitle": "Classic Motion Gallery",
+      "summary": "交互复现 iOS 橡皮筋越界阻尼、灵动岛过冲形变与 macOS 神奇效果三组经典系统动效。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Apple WWDC 2018 Session 803: Designing Fluid Interfaces",
+          "href": "https://developer.apple.com/videos/play/wwdc2018/803/",
+          "note": "橡皮筋衰减曲线、惯性减速与系统微交互的连续空间隐喻"
+        }
+      ]
+    },
+    {
+      "id": "action-archive",
+      "number": "05",
+      "title": "动作档案",
+      "subtitle": "Action Archive",
+      "summary": "使用浏览器本地存储沉淀你的盲测成绩、常用弹簧参数与预备跟随组合，随时回看。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "MDN Web Docs: Window.localStorage",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "note": "浏览器端持久化键值存储规范，用于本地保存个人交互参数与评测记录"
+        }
+      ]
+    }
+  ]
+}

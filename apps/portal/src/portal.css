@@ -729,6 +729,11 @@ body {
   color: #fffaf3;
 }
 
+.season-badge--s3 {
+  background: #2457d6;
+  color: #f8faff;
+}
+
 .season-title {
   margin: 0;
   font-family: var(--va-font-display);

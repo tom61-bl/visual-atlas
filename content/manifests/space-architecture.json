@@ -1,0 +1,110 @@
+{
+  "id": "space-architecture",
+  "name": "空间与建筑志",
+  "englishName": "Space & Architecture",
+  "tagline": "从层高、宽深比到一束穿过墙洞的阳光，用一个小游戏和两座参数实验室，读懂身体在房间里为什么会松或会紧。",
+  "codeLicense": "MIT",
+  "contentLicense": "CC-BY-SA-4.0",
+  "chapters": [
+    {
+      "id": "space-doctor-game",
+      "number": "01",
+      "title": "租房与咖啡馆空间医生",
+      "subtitle": "Prospect, Refuge & the Psychological Safety Index",
+      "summary": "四间让人别扭的房间：窄廊、背对门的书桌、直冲餐桌与刺眼卧室。调整层高、隔断、座位朝向与灯位，把心理安全感指数从红色拉回绿色。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Christopher Alexander et al. (1977): A Pattern Language, Oxford University Press",
+          "href": "https://global.oup.com/academic/product/a-pattern-language-9780195019193",
+          "note": "Entrance Transition、Light on Two Sides of Every Room 等模式语言条目，是本章四个病例的诊断依据"
+        },
+        {
+          "label": "Edward T. Hall (1966): The Hidden Dimension, Doubleday",
+          "href": "https://www.penguinrandomhouse.com/books/70584/the-hidden-dimension-by-edward-t-hall/",
+          "note": "近体学 proxemics：亲密、个人、社交与公共四级人际距离"
+        }
+      ]
+    },
+    {
+      "id": "ceiling-and-width-lab",
+      "number": "02",
+      "title": "层高与宽深比情绪舱",
+      "subtitle": "Ceiling Height, Proportion & Reverberation",
+      "summary": "固定 1.75 米人形剖面，拖动层高 2.2 到 12 米与宽度 0.9 到 6 米，实时读取压迫、亲密、公共与神圣四档空间感，并用真实房间声学对比干声与大厅混响。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Le Corbusier (1948): The Modulor, Faber & Faber / Harvard University Press",
+          "href": "https://www.harvard.com/book/the_modulor_and_modulor_2/",
+          "note": "以 1.83 米人体为基准的比例体系，1.75 米人形剖面的尺度参照"
+        },
+        {
+          "label": "Wallace C. Sabine (1922): Collected Papers on Acoustics, Harvard University Press",
+          "href": "https://archive.org/details/collectedpaperso00sabi",
+          "note": "赛宾公式 T = 0.161 V / A，混响时间估算所用公式的原始出处"
+        }
+      ]
+    },
+    {
+      "id": "window-sun-lab",
+      "number": "03",
+      "title": "开窗切割太阳光",
+      "subtitle": "Clerestory, Cross Slit, Glazing & Oculus",
+      "summary": "高侧窗、十字缝、落地窗与圆形天眼四种开口，配合 06:00 到 18:00 的太阳时间，在混凝土地面上实时扫出光束几何。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Tadao Ando Architect & Associates: Church of the Light (1989)",
+          "href": "https://www.britannica.com/topic/Church-of-the-Light",
+          "note": "茨木春日丘教会，混凝土墙体上的十字形光缝"
+        },
+        {
+          "label": "Britannica: Pantheon (Rome)",
+          "href": "https://www.britannica.com/topic/Pantheon-Rome",
+          "note": "直径约 8.7 米的圆形天眼与 43.3 米内径穹顶"
+        }
+      ]
+    },
+    {
+      "id": "five-spatial-specimens",
+      "number": "04",
+      "title": "五件空间标本",
+      "subtitle": "Pantheon, Garden, Light, Savoye & Capsule",
+      "summary": "万神殿、拙政园、光之教堂、萨伏伊别墅与胶囊旅馆，用层高、光线与尺度三组读数并排对照。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Le Corbusier (1927): Five Points Towards a New Architecture, Villa Savoye",
+          "href": "https://whc.unesco.org/en/list/1321/",
+          "note": "联合国教科文组织对萨伏伊别墅与勒·柯布西耶建筑作品的遗产记录"
+        },
+        {
+          "label": "UNESCO World Heritage: Classical Gardens of Suzhou",
+          "href": "https://whc.unesco.org/en/list/813/",
+          "note": "拙政园所在的苏州古典园林遗产条目，借景与曲径的空间序列"
+        }
+      ]
+    },
+    {
+      "id": "action-archive",
+      "number": "05",
+      "title": "空间行动档案",
+      "subtitle": "Local Archive of Your Spatial Decisions",
+      "summary": "把诊断徽章与收藏的标本存入浏览器 localStorage，回到自己的房间，量一量天花板，挪一挪椅子。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Christopher Alexander (1979): The Timeless Way of Building, Oxford University Press",
+          "href": "https://global.oup.com/academic/product/the-timeless-way-of-building-9780195024029",
+          "note": "把空间判断沉淀为可重复使用的模式，档案章节的方法来源"
+        },
+        {
+          "label": "MDN Web Docs: Window.localStorage",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "note": "本章档案使用的浏览器本地存储接口"
+        }
+      ]
+    }
+  ]
+}

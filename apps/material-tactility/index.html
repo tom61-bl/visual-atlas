@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09 材质与肌理志 · Material &amp; Tactility | Visual Atlas</title>
+  <meta name="description" content="Visual Atlas 第九卷：闭眼听声辨材质小游戏、单球万物材质仪、界面去塑料感手术台与材质样本册。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/material-tactility.css">
+  <script src="../shared/acoustic-audio.js" defer></script>
+  <script src="js/material-tactility.js" defer></script>
+</head>
+<body>
+  <svg class="paper-grain" aria-hidden="true" focusable="false">
+    <filter id="zine-paper-noise"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#zine-paper-noise)"/>
+  </svg>
+  <a class="skip-link" href="#main-content">跳至正文</a>
+
+  <header class="va-shell-header" aria-label="Visual Atlas 系列导航">
+    <div class="va-shell-inner">
+      <a class="va-shell-brand" href="../">Visual Atlas</a>
+      <nav class="va-shell-nav" aria-label="全刊十三卷切换">
+        <a class="va-shell-link" href="../manifesto/">00 宣言</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/font-magazine-v1/">01 字</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/color-atlas/">02 色</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/light-shadow/">03 光</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/brand-aesthetics-deconstruction/">04 品牌</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../order-rupture/">05 秩序</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../east-west/">06 风土</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../signs-metaphors/">07 符号</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../motion-physics/">08 动效</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link is-active" href="./" aria-current="page">09 材质</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../space-architecture/">10 空间</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../frame-cinema/">11 镜头</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../charts-lies/">12 图表</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero spread-paper" aria-labelledby="hero-title">
+      <div class="bleed-backdrop" aria-hidden="true">09</div>
+      <div class="container">
+        <div class="hero-seal-row">
+          <span class="seal-stamp" aria-label="材质肌理">材质<br>肌理</span>
+          <p class="meta" style="margin:0">ISSUE 09 · Visual Atlas · 触感卷</p>
+        </div>
+        <h1 id="hero-title" class="hero-title">材质与肌理志</h1>
+        <p class="hero-en" lang="en">Material &amp; Tactility</p>
+        <p class="lead">指尖划过粗陶的釉面，会停在一粒细小的凸起上。<b>眼睛记住的光泽，其实是手早就学会的东西。</b></p>
+        <p>这一卷没有多少字要读。闭上眼睛听几声敲击，拖几根滑杆，再把一张塑料感的界面卡片慢慢擦成纸。</p>
+        <p class="note"><svg viewBox="0 0 56 26" aria-hidden="true"><path d="M 3 19 C 16 4, 34 4, 49 13 M 41 6 L 50 13 L 40 19" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg><span>编者手记 先敲一下，再判断它是什么。</span></p>
+        <nav class="jump" aria-label="本卷目录">
+          <a href="#c1">01 听声辨材</a><a href="#c2">02 材质仪</a><a href="#c3">03 手术台</a><a href="#c4">04 样本册</a><a href="#c5">05 档案</a>
+        </nav>
+      </div>
+    </section>
+
+    <section id="c1" class="spread-dark" aria-labelledby="t1">
+      <div class="bleed-backdrop" aria-hidden="true">01</div>
+      <div class="container">
+        <div class="ch-head"><span class="ch-no">CHAPTER 01 · MINI-GAME</span><h2 id="t1">闭眼听声辨材质</h2><span class="sub">Blind Tap Quiz</span></div>
+        <p>敲一下陶碗是清脆的，敲一下木桌是闷的。<b>耳朵比眼睛更早认出材料。</b></p>
+        <div class="game">
+          <div>
+            <div class="mask" id="mask" aria-hidden="true"><span id="mask-q">?</span></div>
+            <p class="meta" style="margin-top:10px">蒙面样本只留一丝高光</p>
+          </div>
+          <div class="panel">
+            <div class="stat"><span>第 <b id="g-round">1</b> / 6 轮</span><span>得分 <b id="g-score">0</b></span><span>连对 <b id="g-streak">0</b></span></div>
+            <button class="btn solid" id="g-tap" type="button">轻敲测试</button>
+            <div class="opts" id="g-opts" role="group" aria-label="选择材质">
+              <button class="opt" type="button" data-m="pottery">粗陶</button>
+              <button class="opt" type="button" data-m="walnut">胡桃木</button>
+              <button class="opt" type="button" data-m="paper">宣纸</button>
+              <button class="opt" type="button" data-m="aluminum">拉丝铝</button>
+            </div>
+            <div class="msg" id="g-msg" role="status" aria-live="polite">先轻敲，再猜。</div>
+            <div class="badge" id="g-badge" hidden></div>
+            <button class="btn" id="g-restart" type="button" hidden>再来一局</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="c2" class="spread-paper" aria-labelledby="t2">
+      <div class="bleed-backdrop" aria-hidden="true">02</div>
+      <div class="container">
+        <div class="ch-head"><span class="ch-no">CHAPTER 02 · LAB</span><h2 id="t2">单球变万物材质仪</h2><span class="sub">One Sphere, Every Material</span></div>
+        <p>同一颗球，换四个参数就能从宣纸变成玻璃。<b>光在微小起伏上怎么散开，决定了你摸到的是什么。</b>在球面上移动指针，光会跟着走。</p>
+        <div class="lab">
+          <div class="sphere-wrap" id="sphere-wrap"><canvas id="sphere" width="170" height="170" aria-label="可交互材质球"></canvas></div>
+          <div>
+            <div class="presets" id="presets" role="group" aria-label="材质预设">
+              <button class="btn" type="button" data-p="paper" aria-pressed="false">宣纸</button>
+              <button class="btn" type="button" data-p="pottery" aria-pressed="true">粗陶</button>
+              <button class="btn" type="button" data-p="alu" aria-pressed="false">阳极氧化铝</button>
+              <button class="btn" type="button" data-p="glass" aria-pressed="false">磨砂玻璃</button>
+            </div>
+            <div class="ctl"><label for="r-rough">粗糙度 Roughness <output id="o-rough"></output></label><input id="r-rough" type="range" min="0" max="100"></div>
+            <div class="ctl"><label for="r-spec">高光锐度 Specular Sharpness <output id="o-spec"></output></label><input id="r-spec" type="range" min="0" max="100"></div>
+            <div class="ctl"><label for="r-grain">微颗粒 Micro-grain <output id="o-grain"></output></label><input id="r-grain" type="range" min="0" max="100"></div>
+            <div class="ctl"><label for="r-trans">透光度 Translucency <output id="o-trans"></output></label><input id="r-trans" type="range" min="0" max="100"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="c3" class="spread-dark" aria-labelledby="t3">
+      <div class="bleed-backdrop" aria-hidden="true">03</div>
+      <div class="container">
+        <div class="ch-head"><span class="ch-no">CHAPTER 03 · LAB</span><h2 id="t3">界面去塑料感手术台</h2><span class="sub">De-Plasticize the UI</span></div>
+        <p>屏幕上的按钮没有重量，所以要靠细节骗过手指。<b>一条一像素的顶缘亮线，就是边缘被光碰到的证据。</b>打开三层处理，再拖动分隔线对比。</p>
+        <div class="panel">
+          <div class="stage rim grain shadow" id="stage">
+            <div class="ui-card plastic" aria-hidden="true"><h3>晨间提醒</h3><div>七点半，窗边的陶杯。</div><div class="fake" style="background:#6c7bff">完成</div></div>
+            <div class="ui-card craft"><h3>晨间提醒</h3><div>七点半，窗边的陶杯。</div><div class="fake">完成</div></div>
+          </div>
+          <div class="ctl"><label for="cut">前后对比 <output id="o-cut">50%</output></label><input id="cut" type="range" min="0" max="100" value="50"></div>
+          <div class="tgl">
+            <label><input type="checkbox" id="t-rim" checked> 1px 顶缘高光</label>
+            <label><input type="checkbox" id="t-grain" checked> 有机噪点</label>
+            <label><input type="checkbox" id="t-shadow" checked> 环境漫射影</label>
+          </div>
+          <div class="msg" id="l2-msg" role="status">右侧为处理后，左侧为塑料原样。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="c4" class="spread-paper" aria-labelledby="t4">
+      <div class="bleed-backdrop" aria-hidden="true">04</div>
+      <div class="container">
+        <div class="ch-head"><span class="ch-no">CHAPTER 04 · SWATCH BOOK</span><h2 id="t4">材质样本册</h2><span class="sub">Atelier Sample Book</span></div>
+        <p>划过样本，光斑会跟着手走。<b>点一下，听它自己的声音。</b></p>
+        <div class="swatches" id="swatches">
+          <button class="sw light" type="button" style="--c:#F3EFE6;box-shadow:0 6px 16px rgba(0,0,0,.2),inset 0 0 0 1px rgba(0,0,0,.12)" data-s="paper-rustle" data-n="棉纸"><b>棉纸</b><small>#F3EFE6 · 纸声</small></button>
+          <button class="sw" type="button" style="--c:#191817" data-s="metal-ping" data-n="铸铁"><b>铸铁</b><small>#191817 · 金属</small></button>
+          <button class="sw" type="button" style="--c:#A86442" data-s="ceramic-clink" data-n="陶土"><b>陶土</b><small>#A86442 · 陶声</small></button>
+          <button class="sw" type="button" style="--c:#8D949B" data-s="metal-ping" data-n="拉丝铝"><b>拉丝铝</b><small>#8D949B · 金属</small></button>
+          <button class="sw" type="button" style="--c:#6A939B" data-s="ceramic-clink" data-n="磨砂玻璃"><b>磨砂玻璃</b><small>#6A939B · 清脆</small></button>
+          <button class="sw" type="button" style="--c:#5a3d2b" data-s="wood-tap" data-n="胡桃木"><b>胡桃木</b><small>#5A3D2B · 木声</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="c5" class="spread-dark" aria-labelledby="t5">
+      <div class="bleed-backdrop" aria-hidden="true">05</div>
+      <div class="container">
+        <div class="ch-head"><span class="ch-no">CHAPTER 05 · ACTION ARCHIVE</span><h2 id="t5">行动档案</h2><span class="sub">Saved in your browser</span></div>
+        <div class="panel">
+          <p>勾选今天做到的事，它们只存在你的浏览器里。</p>
+          <ul class="acts" id="acts">
+            <li><input type="checkbox" id="a1" data-k="touch"><label for="a1">摸一件日常物，说出它三个触感词。</label></li>
+            <li><input type="checkbox" id="a2" data-k="tap"><label for="a2">闭眼敲三种东西，只用耳朵分类。</label></li>
+            <li><input type="checkbox" id="a3" data-k="ui"><label for="a3">给一个按钮加上顶缘亮线。</label></li>
+            <li><input type="checkbox" id="a4" data-k="grain"><label for="a4">在大面积平涂上加一层极淡的噪点。</label></li>
+            <li><input type="checkbox" id="a5" data-k="shadow"><label for="a5">把一层硬阴影换成三层柔和阴影。</label></li>
+            <li><input type="checkbox" id="a6" data-k="swatch"><label for="a6">收集一块真实材料小样放在桌上。</label></li>
+          </ul>
+          <p class="meta" id="arch-stat"></p>
+          <button class="btn" id="arch-clear" type="button">清空档案</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>ISSUE 09 · 材质与肌理志 · <a href="../">回到 Portal</a><br>参考 原研哉《HAPTIC》· Pallasmaa《The Eyes of the Skin》· Disney PBR / Cook-Torrance</footer>
+</body>
+</html>

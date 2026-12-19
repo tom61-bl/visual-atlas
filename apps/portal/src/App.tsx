@@ -153,7 +153,90 @@ const SEASON_2_ISSUES: IssueVolume[] = [
   },
 ];
 
-const ALL_ISSUES: IssueVolume[] = [MANIFESTO_ISSUE, ...SEASON_1_ISSUES, ...SEASON_2_ISSUES];
+const SEASON_3_ISSUES: IssueVolume[] = [
+  {
+    num: "08",
+    shortTag: "08 动效",
+    title: "动效与物理志",
+    englishTitle: "Motion & Physics",
+    accent: "#2457D6",
+    hook: "手指滑开抽屉的一瞬间，动画有没有体重、阻尼与惯性，大脑在五十毫秒内就能识破真假。",
+    labs: [
+      "手感盲测裁判：五轮真实物理阻尼 vs 线性/贝塞尔盲测，测出你的动效手感雷达分",
+      "弹簧物理工作台：实时拖动刚度、阻尼与质量，驱动位移曲线与可抛掷弹簧冰球",
+      "预备与跟随实验：逐项开关挤压蓄力、过冲与二次跟随，看死板位移如何长出生命感",
+    ],
+    liveHref: "./motion-physics/",
+    repoHref: "https://github.com/tom61-bl/visual-atlas/tree/main/apps/motion-physics",
+  },
+  {
+    num: "09",
+    shortTag: "09 材质",
+    title: "材质与肌理志",
+    englishTitle: "Material & Tactility",
+    accent: "#A86442",
+    hook: "眼睛其实在替手指摸世界。粗糙度、微颗粒与 1px 顶部高光，决定了数字界面像廉价塑料还是温润器物。",
+    labs: [
+      "闭眼听声辨材质：六轮真原声敲击盲测，凭声波与微高光分辨粗陶、胡桃木、宣纸与拉丝铝",
+      "单球变万物材质仪：拖动粗糙度、镜面锐度、微噪点与透光率，四档预设秒切材质基因",
+      "界面去塑料感手术台：逐层叠加 1px 边缘高光、有机肌理与环境柔影，前后对比立见分明",
+    ],
+    liveHref: "./material-tactility/",
+    repoHref: "https://github.com/tom61-bl/visual-atlas/tree/main/apps/material-tactility",
+  },
+  {
+    num: "10",
+    shortTag: "10 空间",
+    title: "空间与建筑志",
+    englishTitle: "Space & Architecture",
+    accent: "#C24B32",
+    hook: "走进低矮走廊下意识缩肩，踏入挑高大厅自然放缓呼吸，建筑用层高、宽深比与天光直接改写情绪。",
+    labs: [
+      "租房与咖啡馆空间医生：四组压迫感平面剖面病例，亲手调隔断、层高与朝向挽救安全感",
+      "层高与宽深比情绪舱：对照 1.75m 人体标尺拉伸空间，并试听低矮密室 vs 挑高大厅原声混响",
+      "开窗切割太阳光：切换高侧窗、光之教堂十字缝与万神殿穹顶，拖动 06:00–18:00 观察光束扫地",
+    ],
+    liveHref: "./space-architecture/",
+    repoHref: "https://github.com/tom61-bl/visual-atlas/tree/main/apps/space-architecture",
+  },
+  {
+    num: "11",
+    shortTag: "11 镜头",
+    title: "镜头与画幅志",
+    englishTitle: "Frame & Cinema",
+    accent: "#D93829",
+    hook: "焦距把远山压到人物肩头，黑边把喧闹街头裁成孤独剧场，取景框里的每一刀都在改写叙事。",
+    labs: [
+      "导演剪辑台：面对四道情绪命题调整画幅、焦距与留白，按下机械快门测出构图张力分",
+      "焦段空间压缩器 (18mm→200mm)：保持人物大小不变，滑动焦段体验希区柯克式滑动变焦",
+      "五种画幅同场切换：在 1:1、4:3、16:9、2.39:1 与 9:16 之间切换，看遮幅如何重塑亲密与疏离",
+    ],
+    liveHref: "./frame-cinema/",
+    repoHref: "https://github.com/tom61-bl/visual-atlas/tree/main/apps/frame-cinema",
+  },
+  {
+    num: "12",
+    shortTag: "12 图表",
+    title: "图表与说谎志",
+    englishTitle: "Charts & Visual Lies",
+    accent: "#236B54",
+    hook: "数字本身很少造假，但截断的纵轴、倾斜的 3D 饼图和拉窄的画布，能把 2% 的波动画成暴涨十倍。",
+    labs: [
+      "新闻编辑部测谎仪：五张暗藏统计陷阱的图表，直接点击作弊区域触发诚实重绘动画",
+      "一键造假操纵台：拖动 Y 轴截断起点、画布比例与时间窗，实时计算失真倍数 (Lie Factor)",
+      "面积 vs 长度视觉误差实测：亲手拉出 2 倍圆面积与 2 倍柱长，用自己的误差数据证明柱状图胜出",
+    ],
+    liveHref: "./charts-lies/",
+    repoHref: "https://github.com/tom61-bl/visual-atlas/tree/main/apps/charts-lies",
+  },
+];
+
+const ALL_ISSUES: IssueVolume[] = [
+  MANIFESTO_ISSUE,
+  ...SEASON_1_ISSUES,
+  ...SEASON_2_ISSUES,
+  ...SEASON_3_ISSUES,
+];
 
 const HUE_SPECIMENS = [
   { name: "黄 60°", hslHue: 54, oklchHue: 95 },
@@ -354,6 +437,11 @@ export default function App() {
           "order-rupture": "./order-rupture/",
           "east-west": "./east-west/",
           "signs-metaphors": "./signs-metaphors/",
+          "motion-physics": "./motion-physics/",
+          "material-tactility": "./material-tactility/",
+          "space-architecture": "./space-architecture/",
+          "frame-cinema": "./frame-cinema/",
+          "charts-lies": "./charts-lies/",
         }}
       />
 
@@ -366,19 +454,19 @@ export default function App() {
           <div className="zine-inner hero-spread-grid">
             <div>
               <p className="portal-kicker">
-                INDEPENDENT VISUAL MONOGRAPH · 00 宣言 · S1 01–04 · S2 05–07
+                INDEPENDENT VISUAL MONOGRAPH · 00 宣言 · S1 01–04 · S2 05–07 · S3 08–12
               </p>
-              <h1 className="portal-headline">把审美直觉拆成亲手可测的光学、秩序与符号</h1>
+              <h1 className="portal-headline">把审美直觉拆成亲手可测的光学、秩序与感官</h1>
               <p className="portal-lead">
-                从卷首《美的宣言》出发，第一季（01–04）拆解字形、色彩、光影与品牌几何，第二季（05–07）深入网格秩序、东西方风土器物与日常符号隐喻。全八卷开源互动，打开浏览器亲手拖动滑块验证答案。
+                从卷首《美的宣言》出发，第一季（01–04）拆解字、色、光、品牌，第二季（05–07）贯通秩序、风土与符号，第三季（08–12）上线动效物理、材质肌理、空间建筑、镜头画幅与图表测谎，内置真实原声采样与可玩实验。
               </p>
 
               <div className="portal-cta-row">
                 <a href={MANIFESTO_ISSUE.liveHref} className="portal-btn-primary">
                   先读 00 《美的宣言》
                 </a>
-                <a href="#season-2" className="portal-btn-secondary">
-                  直达第二季 05–07 新刊
+                <a href="#season-3" className="portal-btn-secondary">
+                  直达第三季 08–12 新刊
                 </a>
                 <a href="#proof-bench" className="portal-btn-secondary">
                   3 秒实时实验台
@@ -393,7 +481,7 @@ export default function App() {
                 </a>
               </div>
 
-              <div className="portal-quick-strip" aria-label="直达全八卷在线特辑">
+              <div className="portal-quick-strip" aria-label="直达全十三卷在线特辑">
                 {ALL_ISSUES.map((issue) => {
                   const isExternal = issue.liveHref.startsWith("http");
                   return (
@@ -414,14 +502,14 @@ export default function App() {
 
             <figure className="specimen-polaroid" style={{ margin: 0 }}>
               <div className="specimen-plate">
-                <span className="specimen-plate-stamp">SEASON 1 + SEASON 2 / 00—07</span>
+                <span className="specimen-plate-stamp">SEASON 1 + 2 + 3 / 00—12</span>
                 <p className="specimen-plate-quote">无用而用，为之大用。</p>
                 <span className="specimen-plate-sub">
-                  OKLCH · G2 SQUIRCLE · GRID X-RAY · WABI-SABI · SEMIOTICS
+                  OKLCH · SQUIRCLE · SPRING · PBR · SPACE · CINEMA · LIE FACTOR
                 </span>
               </div>
               <figcaption className="specimen-caption">
-                <span>全八卷互动特辑 · 零依赖数学引擎</span>
+                <span>全十三卷互动特辑 · 真原声采样 + 零依赖引擎</span>
                 <span className="specimen-caption-hand">编辑批注：别背口诀，动手拉滑块</span>
               </figcaption>
             </figure>
@@ -767,26 +855,26 @@ export default function App() {
           </div>
         </section>
 
-        {/* Spread 3: Warm Paper Eight-Volume Curatorial Monograph Index (00 + Season 1 + Season 2) */}
+        {/* Spread 3: Warm Paper Thirteen-Volume Curatorial Monograph Index (00 + S1 + S2 + S3) */}
         <section
           id="issues"
           className="zine-spread zine-spread--paper"
-          aria-label="Visual Atlas 全八卷特辑总录"
+          aria-label="Visual Atlas 全十三卷特辑总录"
         >
           <span className="zine-bleed-word" aria-hidden="true">
-            00—07
+            00—12
           </span>
           <div className="zine-inner">
             <div className="spread-head">
               <div>
-                <p className="section-eyebrow">CURATORIAL INDEX · EIGHT INTERACTIVE VOLUMES</p>
-                <h2 className="section-title">全八卷特辑总录</h2>
+                <p className="section-eyebrow">CURATORIAL INDEX · THIRTEEN INTERACTIVE VOLUMES</p>
+                <h2 className="section-title">全十三卷特辑总录</h2>
                 <p className="section-sub">
-                  卷首 00 宣言定调审美原点，第一季（01–04）拆解视觉工程，第二季（05–07）贯通秩序、风土与日常符号。
+                  卷首 00 定调审美原点，第一季（01–04）拆解视觉工程，第二季（05–07）贯通秩序、风土与符号，第三季（08–12）直击动效、材质、空间、镜头与图表。
                 </p>
               </div>
               <div className="zine-marginalia">
-                <span>推荐阅读路径：00 → S1 (01–04) → S2 (05–07)</span>
+                <span>推荐阅读路径：00 → S1 → S2 → S3</span>
               </div>
             </div>
 
@@ -883,7 +971,7 @@ export default function App() {
             <div id="season-2" className="season-block">
               <div className="season-header">
                 <div className="season-header-left">
-                  <span className="season-badge season-badge--s2">SEASON 2 · 05–07 · NEW</span>
+                  <span className="season-badge season-badge--s2">SEASON 2 · 05–07</span>
                   <h3 className="season-title">第二季 · 秩序、风土与符号三卷</h3>
                 </div>
                 <p className="season-dek">从现代主义网格与跨文明审美系统，直击日常器物与隐喻解码</p>
@@ -891,6 +979,56 @@ export default function App() {
 
               <div className="editorial-issue-list editorial-issue-list--s2">
                 {SEASON_2_ISSUES.map((issue) => (
+                  <article
+                    key={issue.num}
+                    className="editorial-issue-entry"
+                    style={{ borderTopColor: issue.accent }}
+                  >
+                    <div>
+                      <div className="issue-top">
+                        <span className="issue-num-badge" style={{ color: issue.accent }}>
+                          ISSUE {issue.num} · {issue.shortTag}
+                        </span>
+                        <span className="issue-en">{issue.englishTitle}</span>
+                      </div>
+                      <h3 className="issue-title">{issue.title}</h3>
+                      <p className="issue-hook">{issue.hook}</p>
+                      <ul className="issue-labs">
+                        {issue.labs.map((lab) => (
+                          <li key={lab}>{lab}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="issue-actions">
+                      <a href={issue.liveHref} className="issue-link-live">
+                        阅读本卷特辑
+                      </a>
+                      <a
+                        href={issue.repoHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="issue-link-repo"
+                      >
+                        查看源码目录
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div id="season-3" className="season-block">
+              <div className="season-header">
+                <div className="season-header-left">
+                  <span className="season-badge season-badge--s3">SEASON 3 · 08–12 · NEW</span>
+                  <h3 className="season-title">第三季 · 动效、材质、空间、镜头与图表五卷</h3>
+                </div>
+                <p className="season-dek">引入真实原声采样与高可玩性盲测游戏，把体感、空间与数据拆到像素级</p>
+              </div>
+
+              <div className="editorial-issue-list">
+                {SEASON_3_ISSUES.map((issue) => (
                   <article
                     key={issue.num}
                     className="editorial-issue-entry"
@@ -964,20 +1102,20 @@ export default function App() {
               <div className="arch-column">
                 <div className="arch-pkg">@visual-atlas/design-system</div>
                 <p className="arch-desc">
-                  跨卷共享编辑部组件与设计令牌：包含全八卷统一导航栏（00–07）、实时无障碍对比度徽章、双栏对照实验台与可追溯文献面板。
+                  跨卷共享编辑部组件与设计令牌：包含全十三卷统一导航栏（00–12）、实时无障碍对比度徽章、双栏对照实验台与可追溯文献面板。
                 </p>
               </div>
             </div>
 
-            <div className="vote-banner" aria-label="第三季特辑投票">
+            <div className="vote-banner" aria-label="第四季特辑投票">
               <div>
                 <h3 style={{ margin: 0, fontFamily: "var(--va-font-display)", fontSize: "1.45rem" }}>
-                  第三季你想拆解什么？参与 Season 3 选题投票
+                  第四季你想拆解什么？参与 Season 4 选题投票
                 </h3>
                 <div className="vote-candidates">
-                  <span className="vote-pill">08 动效志 · Motion &amp; Spring</span>
-                  <span className="vote-pill">09 空间与建筑 · Space &amp; Architecture</span>
-                  <span className="vote-pill">10 声音与触感 · Sound &amp; Haptics</span>
+                  <span className="vote-pill">13 声音与节奏 · Sound &amp; Rhythm</span>
+                  <span className="vote-pill">14 界面隐喻史 · UI Metaphor History</span>
+                  <span className="vote-pill">15 包装与器物 · Packaging &amp; Objects</span>
                 </div>
               </div>
               <a
@@ -1064,7 +1202,7 @@ export default function App() {
       </main>
 
       <SourcePanel
-        chapter="Visual Atlas 全八卷美学、光学、秩序与符号基准"
+        chapter="Visual Atlas 全十三卷美学、光学、秩序与感官基准"
         updated="2026-12-19"
         sources={[
           {

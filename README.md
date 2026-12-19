@@ -10,7 +10,7 @@
 [![Content License: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC%20BY--SA%204.0-C83E2B.svg)](./LICENSE-CONTENT)
 [![TypeScript](https://img.shields.io/badge/Engine-Zero--Dep%20TypeScript-1D4ED8.svg)](./packages/visual-engine)
 
-[阅读卷首 00 《美的宣言》](https://tom61-bl.github.io/visual-atlas/manifesto/) · [打开总门户 Portal](https://tom61-bl.github.io/visual-atlas/) · [阅读第二季 05–07 新刊](#-第二季--season-20507秩序风土与符号) · [参与第三季选题投票](https://github.com/tom61-bl/visual-atlas/issues/new?template=vote-next-issue.yml)
+[阅读卷首 00 《美的宣言》](https://tom61-bl.github.io/visual-atlas/manifesto/) · [打开总门户 Portal](https://tom61-bl.github.io/visual-atlas/) · [阅读第三季 08–12 新刊](#-第三季--season-30812动效材质空间镜头与图表) · [参与第四季选题投票](https://github.com/tom61-bl/visual-atlas/issues/new?template=vote-next-issue.yml)
 
 </div>
 
@@ -25,9 +25,9 @@
 为什么山寨 App 的圆角在屏幕反光边缘总像「断了腰」？  
 为什么正面闪光灯会把鼻梁拍平，换一盏 45° 侧光立刻救回立体骨相？
 
-**Visual Atlas** 是一套开源互动视觉美学八卷本（**00 美的宣言** + **第一季 01 字 · 02 色 · 03 光 · 04 品牌** + **第二季 05 秩序与破格 · 06 风土与器物 · 07 符号与隐喻**）。我们把原本藏在设计学院和论文里的视觉定律、文明美学与符号学原理，全部做成浏览器里可拖动、可测量、有数学引擎支撑的实时实验。
+**Visual Atlas** 是一套开源互动视觉美学十三卷本（**00 美的宣言** + **第一季 01 字 · 02 色 · 03 光 · 04 品牌** + **第二季 05 秩序 · 06 风土 · 07 符号** + **第三季 08 动效 · 09 材质 · 10 空间 · 11 镜头 · 12 图表**）。我们把原本藏在设计学院和论文里的视觉定律、文明美学、空间心理与符号学原理，全部做成浏览器里可拖动、可盲测、带真实原声采样的实时实验。
 
-**Visual Atlas** is an open-source, eight-volume interactive visual aesthetics series (**Issue 00 Manifesto** + **Season 1 (01–04): Type, Color, Light & Brand Anatomy** + **Season 2 (05–07): Order & Rupture, East & West, Signs & Metaphors**). Every visual intuition is backed by a zero-dependency TypeScript math engine (OKLCH, WCAG 2.2 / APCA, inverse-square lighting, and G2 Lamé superellipse curvature) and interactive SVG/Canvas labs you can test directly in the browser.
+**Visual Atlas** is an open-source, thirteen-volume interactive visual aesthetics series (**Issue 00 Manifesto** + **Season 1 (01–04): Type, Color, Light & Brand** + **Season 2 (05–07): Order, East & West, Signs** + **Season 3 (08–12): Motion, Material, Space, Cinema & Charts**). Every visual intuition is backed by a zero-dependency TypeScript math engine, real recorded acoustic audio cues, and interactive SVG/Canvas labs you can test directly in the browser.
 
 <!-- 10s 60fps Hero Showcase Slot (see docs/GITHUB_REPO_SEO.md for the recording & ffmpeg recipe) -->
 <div align="center">
@@ -41,7 +41,7 @@
 
 ---
 
-## 全八卷在线特辑 / Eight-Volume Live Editions
+## 全十三卷在线特辑 / Thirteen-Volume Live Editions
 
 ### 卷首特辑 · Prologue (00)
 
@@ -66,6 +66,16 @@
 | **06** | **风土与器物志**<br>East & West | 同物三文明切换器（宋代风雅 / 日本侘寂 / 德国包豪斯）· 焦点 vs 散点透视光学画布 · 50 年时间包浆与金缮滑块 | [![Live](https://img.shields.io/badge/Live-06%20%E9%A3%8E%E5%9C%9F-5B8A8A)](https://tom61-bl.github.io/visual-atlas/east-west/) | [`apps/east-west`](./apps/east-west) |
 | **07** | **符号与隐喻志**<br>Signs & Metaphors | 诺曼门排雷盲测 + 一键修复 Affordance · 图标演化考古滑块 (1984–2026) · 2 元 vs 288 元矿泉水符号调音台 | [![Live](https://img.shields.io/badge/Live-07%20%E7%AC%A6%E5%8F%B7-E04F26)](https://tom61-bl.github.io/visual-atlas/signs-metaphors/) | [`apps/signs-metaphors`](./apps/signs-metaphors) |
 
+### 第三季 · Season 3（08–12：动效、材质、空间、镜头与图表）
+
+| 卷号 Issue | 主题 Title | 核心实验与小游戏 Core Games & Labs | 在线体验 Live Demo | 源码 Repo |
+| :---: | :--- | :--- | :---: | :---: |
+| **08** | **动效与物理志**<br>Motion & Physics | 手感盲测裁判（5 轮真阻尼盲测）· 弹簧物理工作台（刚度/阻尼/质量）· 预备与跟随实验 | [![Live](https://img.shields.io/badge/Live-08%20%E5%8A%A8%E6%95%88-2457D6)](https://tom61-bl.github.io/visual-atlas/motion-physics/) | [`apps/motion-physics`](./apps/motion-physics) |
+| **09** | **材质与肌理志**<br>Material & Tactility | 闭眼听声辨材质（6 轮真原声敲击盲测）· 单球变万物 PBR 材质仪 · 界面去塑料感手术台 | [![Live](https://img.shields.io/badge/Live-09%20%E6%9D%90%E8%B4%A8-A86442)](https://tom61-bl.github.io/visual-atlas/material-tactility/) | [`apps/material-tactility`](./apps/material-tactility) |
+| **10** | **空间与建筑志**<br>Space & Architecture | 租房与咖啡馆空间医生（4 组心理安全感改造）· 层高与宽深比情绪舱 + 干/大厅混响对比 · 开窗切割太阳光 | [![Live](https://img.shields.io/badge/Live-10%20%E7%A9%BA%E9%97%B4-C24B32)](https://tom61-bl.github.io/visual-atlas/space-architecture/) | [`apps/space-architecture`](./apps/space-architecture) |
+| **11** | **镜头与画幅志**<br>Frame & Cinema | 导演剪辑台（4 命题取景快门打分）· 18mm→200mm 焦段空间压缩器 · 五种画幅同场切换 | [![Live](https://img.shields.io/badge/Live-11%20%E9%95%9C%E5%A4%B4-D93829)](https://tom61-bl.github.io/visual-atlas/frame-cinema/) | [`apps/frame-cinema`](./apps/frame-cinema) |
+| **12** | **图表与说谎志**<br>Charts & Visual Lies | 新闻编辑部测谎仪（5 张陷阱图点击抓假）· 一键造假操纵台 + Lie Factor · 面积 vs 长度视觉误差实测 | [![Live](https://img.shields.io/badge/Live-12%20%E5%9B%BE%E8%A1%A8-236B54)](https://tom61-bl.github.io/visual-atlas/charts-lies/) | [`apps/charts-lies`](./apps/charts-lies) |
+
 ---
 
 ## Monorepo 架构与零依赖计算引擎 / Architecture
@@ -73,14 +83,20 @@
 ```text
 visual-atlas/
 ├── apps/
-│   ├── portal/             # 全八卷统一总门户 + 3秒实时引擎实验台 (OKLCH / G2 Squircle / 1/d² 光照)
+│   ├── portal/             # 全十三卷统一总门户 + 3秒实时引擎实验台 (OKLCH / G2 Squircle / 1/d² 光照)
+│   ├── shared/             # 跨卷共享真原声采样套件 (acoustic-audio.js + 7 组真实录制 MP3)
 │   ├── manifesto/          # Issue 00 《美的宣言》零构建高工艺互动特辑
 │   ├── type-atlas/         # Issue 01 《字体志》工作区集成版
 │   ├── chromatic-atlas/    # Issue 02 《色彩志》工作区集成版
 │   ├── light-shadow/       # Issue 03 《光影志》React + Canvas 实时明暗法工作区集成版
 │   ├── order-rupture/      # Issue 05 《秩序与破格志》零构建互动特辑 (Season 2)
 │   ├── east-west/          # Issue 06 《风土与器物志》零构建互动特辑 (Season 2)
-│   └── signs-metaphors/    # Issue 07 《符号与隐喻志》零构建互动特辑 (Season 2)
+│   ├── signs-metaphors/    # Issue 07 《符号与隐喻志》零构建互动特辑 (Season 2)
+│   ├── motion-physics/     # Issue 08 《动效与物理志》零构建互动特辑 (Season 3)
+│   ├── material-tactility/ # Issue 09 《材质与肌理志》零构建互动特辑 (Season 3)
+│   ├── space-architecture/ # Issue 10 《空间与建筑志》零构建互动特辑 (Season 3)
+│   ├── frame-cinema/       # Issue 11 《镜头与画幅志》零构建互动特辑 (Season 3)
+│   └── charts-lies/        # Issue 12 《图表与说谎志》零构建互动特辑 (Season 3)
 ├── packages/
 │   ├── visual-engine/      # 零依赖纯 TS 视觉数学引擎 (sRGB/Lab/OKLCH, WCAG/APCA, 光照物理, G2 超椭圆)
 │   ├── content-schema/     # Zod 章节与学术出处强校验器 (CI 拦截无出处内容)
@@ -93,7 +109,7 @@ visual-atlas/
 
 - **`@visual-atlas/visual-engine`**: Pure TypeScript visual math library with zero runtime dependencies. Covers sRGB / HSL / CIELAB / OKLCH conversion, WCAG 2.2 & APCA contrast, variable font axis clamping, Kelvin color temperature, inverse-square light falloff, and analytical G2 Lamé superellipse curvature (`buildSquirclePath`, `measureCornerDeviation`).
 - **`@visual-atlas/content-schema`**: Strict Zod schema enforcing traceable primary sources (W3C, CIE, Ottosson, Kant, Albers Foundation) for every chapter via `pnpm validate:content`.
-- **`@visual-atlas/design-system`**: Shared editorial shell (`AtlasShellHeader` for `00 宣言 · 01 字 · 02 色 · 03 光 · 04 品牌 · 05 秩序 · 06 风土 · 07 符号`), accessibility badges, and reference panels.
+- **`@visual-atlas/design-system`**: Shared editorial shell (`AtlasShellHeader` for `00`–`12`), accessibility badges, and reference panels.
 
 ---
 
@@ -118,15 +134,15 @@ pnpm dev:light         # http://localhost:4319
 
 ---
 
-## 第三季投票 / Vote for Season 3 (Issue 08+)
+## 第四季投票 / Vote for Season 4 (Issue 13+)
 
-第二季（05 秩序与破格 / 06 风土与器物 / 07 符号与隐喻）已全部上线！你想看第三季拆解哪一块视觉与体验底层能力？点击下方按钮提交一票：
+第三季（08 动效 / 09 材质 / 10 空间 / 11 镜头 / 12 图表）已全部上线！你想看第四季拆解哪一块视觉与体验底层能力？点击下方按钮提交一票：
 
-- **08 动效志 · Motion & Spring**: 弹簧阻尼物理曲线、微交互响应延迟与视觉连续性
-- **09 空间与建筑 · Space & Architecture**: 尺度、动线、光井与环境心理实验
-- **10 声音与触感 · Sound & Haptics**: 听觉反馈、震动波形与多感官一致性
+- **13 声音与节奏 · Sound & Rhythm**: 听觉心理、音色织体与界面声学反馈实验
+- **14 界面隐喻史 · UI Metaphor History**: 从桌面文件夹到空间计算的交互隐喻演进
+- **15 包装与器物 · Packaging & Objects**: 工业造型、开启阻尼与消费触点设计
 
-👉 **[前往 GitHub 投票 / Vote for Season 3](https://github.com/tom61-bl/visual-atlas/issues/new?template=vote-next-issue.yml)**
+👉 **[前往 GitHub 投票 / Vote for Season 4](https://github.com/tom61-bl/visual-atlas/issues/new?template=vote-next-issue.yml)**
 
 ---
 

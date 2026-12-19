@@ -7,7 +7,12 @@ export type AtlasId =
   | "brand-anatomy"
   | "order-rupture"
   | "east-west"
-  | "signs-metaphors";
+  | "signs-metaphors"
+  | "motion-physics"
+  | "material-tactility"
+  | "space-architecture"
+  | "frame-cinema"
+  | "charts-lies";
 
 export interface AtlasShellHeaderProps {
   current: AtlasId;
@@ -61,6 +66,31 @@ const DEFAULT_LINKS: Record<AtlasId, { label: string; shortLabel: string; href: 
     shortLabel: "07 符号",
     href: "https://tom61-bl.github.io/visual-atlas/signs-metaphors/",
   },
+  "motion-physics": {
+    label: "08 动效",
+    shortLabel: "08 动效",
+    href: "https://tom61-bl.github.io/visual-atlas/motion-physics/",
+  },
+  "material-tactility": {
+    label: "09 材质",
+    shortLabel: "09 材质",
+    href: "https://tom61-bl.github.io/visual-atlas/material-tactility/",
+  },
+  "space-architecture": {
+    label: "10 空间",
+    shortLabel: "10 空间",
+    href: "https://tom61-bl.github.io/visual-atlas/space-architecture/",
+  },
+  "frame-cinema": {
+    label: "11 镜头",
+    shortLabel: "11 镜头",
+    href: "https://tom61-bl.github.io/visual-atlas/frame-cinema/",
+  },
+  "charts-lies": {
+    label: "12 图表",
+    shortLabel: "12 图表",
+    href: "https://tom61-bl.github.io/visual-atlas/charts-lies/",
+  },
 };
 
 const ISSUE_ORDER: AtlasId[] = [
@@ -72,6 +102,11 @@ const ISSUE_ORDER: AtlasId[] = [
   "order-rupture",
   "east-west",
   "signs-metaphors",
+  "motion-physics",
+  "material-tactility",
+  "space-architecture",
+  "frame-cinema",
+  "charts-lies",
 ];
 
 export function AtlasShellHeader({

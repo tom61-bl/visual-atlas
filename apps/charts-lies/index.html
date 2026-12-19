@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图表与说谎志 · Charts &amp; Visual Lies · Visual Atlas ISSUE 12</title>
+  <meta name="description" content="五张藏了机关的图、一台造假操纵台和一场面积对长度的感知实验，学会在三秒内抓住图表的谎言。">
+  <meta name="theme-color" content="#151618">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Long+Cang&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/charts-lies.css">
+</head>
+<body>
+  <svg class="paper-grain" aria-hidden="true" focusable="false">
+    <filter id="zine-paper-noise"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#zine-paper-noise)"/>
+  </svg>
+  <a class="skip-link" href="#main-content">跳至正文</a>
+
+  <header class="va-shell-header" aria-label="Visual Atlas 系列导航">
+    <div class="va-shell-inner">
+      <a class="va-shell-brand" href="../">Visual Atlas</a>
+      <nav class="va-shell-nav" aria-label="全刊十三卷切换">
+        <a class="va-shell-link" href="../manifesto/">00 宣言</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/font-magazine-v1/">01 字</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/color-atlas/">02 色</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/light-shadow/">03 光</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/brand-aesthetics-deconstruction/">04 品牌</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../order-rupture/">05 秩序</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../east-west/">06 风土</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../signs-metaphors/">07 符号</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../motion-physics/">08 动效</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../material-tactility/">09 材质</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../space-architecture/">10 空间</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../frame-cinema/">11 镜头</a><span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link is-active" href="./" aria-current="page">12 图表</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="spread spread-paper" aria-labelledby="hero-title">
+      <div class="bleed-backdrop" aria-hidden="true">12</div>
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-seal-row">
+            <span class="seal-stamp" aria-label="图表测谎">测谎<br>印</span>
+            <p class="hero-meta">ISSUE 12 · Visual Atlas 数据与真相卷 · 独立刊物</p>
+          </div>
+          <h1 id="hero-title" class="hero-title">图表与说谎志</h1>
+          <p class="hero-en" lang="en">Charts &amp; Visual Lies</p>
+          <p class="hero-thesis">一张图最会撒谎的地方，是你还没来得及看坐标轴的那三秒。</p>
+          <p class="prose">上个季度的复盘会上，幕布亮出一张柱状图，我们的准确率比竞品高出整整三倍。全场点头，没人举手。<strong>那两根柱子背后的数字，只差 2.1 个百分点。</strong></p>
+          <p class="prose">这本小册子递给你五张藏了机关的图，两台能亲手把它们弄坏的机器，还有一份离开编辑部之前要签的存档。</p>
+          <span class="margin-note">编辑手记 · 看图先看坐标轴，再看标题。</span>
+          <nav class="chapter-jump" aria-label="本卷目录">
+            <a href="#ch-game">01 测谎仪</a><a href="#ch-lab1">02 造假台</a><a href="#ch-lab2">03 面积实测</a><a href="#ch-clinic">04 图表门诊</a><a href="#ch-archive">05 存档</a>
+          </nav>
+        </div>
+        <figure class="hero-plate">
+          <svg viewBox="0 0 300 220" role="img" aria-label="一张纵轴从 96 开始的柱状图，两根柱子看似相差三倍">
+            <rect width="300" height="220" fill="#fff"/>
+            <text x="14" y="22" font-family="Noto Serif SC,serif" font-weight="900" font-size="15" fill="#151618">我们的准确率碾压竞品</text>
+            <line x1="46" y1="40" x2="46" y2="190" stroke="#151618"/><line x1="46" y1="190" x2="284" y2="190" stroke="#151618"/>
+            <rect x="80" y="154" width="64" height="36" fill="#6b6a64"/><rect x="180" y="62" width="64" height="128" fill="#D13A2A"/>
+            <text x="86" y="148" font-family="JetBrains Mono" font-size="11">97.1%</text><text x="186" y="56" font-family="JetBrains Mono" font-size="11">99.2%</text>
+            <text x="12" y="194" font-family="JetBrains Mono" font-size="9">96</text><text x="12" y="48" font-family="JetBrains Mono" font-size="9">100</text>
+            <path d="M44 175 l6 -6 l-6 -2 l6 -6" stroke="#D13A2A" stroke-width="2" fill="none"/>
+            <text x="80" y="210" font-family="JetBrains Mono" font-size="9" fill="#D13A2A">轴从 96 起跳，高度差被放大约 15 倍</text>
+          </svg>
+          <figcaption>FIG.0 · 本期通缉对象</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="ch-game" class="spread spread-dark" aria-labelledby="h-game">
+      <div class="bleed-backdrop" aria-hidden="true">01</div>
+      <div class="container">
+        <p class="eyebrow">Chapter 01 · 互动游戏</p>
+        <h2 id="h-game">新闻编辑部测谎仪</h2>
+        <p class="prose">编辑部每周会收到几十张来路不明的图。校对的老规矩是先别读标题，<strong>拿红笔去找最可疑的那个地方</strong>。</p>
+        <p class="prose">下面五张都动过手脚。直接点在你怀疑的位置，点错扣分，求助扣得更多。</p>
+        <div class="game-grid" id="game-grid"></div>
+        <div class="scorebar" role="status" aria-live="polite">
+          <div><div class="eyebrow" style="margin:0">DATA-FRAUD SCORE</div><div class="big"><span id="score">0</span> / 100</div></div>
+          <div class="pts" id="progress">已揭穿 0 / 5</div>
+          <span class="verdict-stamp" id="verdict" aria-live="assertive"></span>
+          <button class="btn ghost" id="game-reset" type="button">重新开局</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch-lab1" class="spread spread-paper" aria-labelledby="h-lab1">
+      <div class="bleed-backdrop" aria-hidden="true">02</div>
+      <div class="container">
+        <p class="eyebrow">Chapter 02 · 参数实验室 I</p>
+        <h2 id="h-lab1">一键造假操纵台</h2>
+        <p class="prose">做一张撒谎的图用不着改任何数据。<strong>换个坐标轴起点，一条几乎走平的线就能冲上天花板</strong>。数据自始至终是 96.0% 到 98.5%。</p>
+        <div class="lab">
+          <div class="plot-box"><svg id="l1-svg" viewBox="0 0 360 260" role="img" aria-label="可被操纵的折线图"></svg></div>
+          <div class="controls">
+            <div class="lie-meter honest" id="l1-meter"><div class="eyebrow" style="margin-bottom:2px">失真倍数 Lie Factor</div><div class="num" id="l1-lie">1.0×</div><p id="l1-note">数据涨幅 2.6%，画面涨幅 2.6%。</p></div>
+            <div class="ctl"><label for="l1-min">截断 Y 轴起点 <output id="l1-min-o">0%</output></label><input id="l1-min" type="range" min="0" max="95" step="1" value="0"></div>
+            <div class="ctl"><label for="l1-asp">画布纵横比（高 / 宽） <output id="l1-asp-o">1.00</output></label><input id="l1-asp" type="range" min="0.4" max="1.6" step="0.05" value="1"></div>
+            <div class="ctl"><label for="l1-crop">裁剪时间窗口 <output id="l1-crop-o">从第 1 期</output></label><input id="l1-crop" type="range" min="0" max="5" step="1" value="0"></div>
+            <label class="toggle"><input id="l1-labels" type="checkbox"> 偷偷抹掉纵轴刻度</label>
+            <div class="btn-row"><button class="btn" id="l1-fake" type="button">一键造假</button><button class="btn ghost" id="l1-honest" type="button">恢复诚实</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch-lab2" class="spread spread-dark" aria-labelledby="h-lab2">
+      <div class="bleed-backdrop" aria-hidden="true">03</div>
+      <div class="container">
+        <p class="eyebrow">Chapter 03 · 参数实验室 II</p>
+        <h2 id="h-lab2">面积与长度的视觉误差实测</h2>
+        <p class="prose">柱状图被默认当成最老实的图，理由很朴素。眼睛估长度还算准，估面积就一塌糊涂。<strong>先别猜答案，凭感觉拖到你认为刚好两倍的位置</strong>。</p>
+        <div class="lab">
+          <div class="plot-box"><svg id="l2-svg" viewBox="0 0 320 240" role="img" aria-label="面积与长度感知实验画布"></svg></div>
+          <div class="controls">
+            <p class="stage-tag" id="l2-stage">STAGE 1 / 圆的面积</p>
+            <p class="prose" id="l2-task" style="margin:0">拖动右侧圆的半径，让它的面积看起来是左侧参考圆的 2.0 倍。</p>
+            <div class="ctl"><label for="l2-slider">你的调节 <output id="l2-o">?</output></label><input id="l2-slider" type="range" min="16" max="90" step="1" value="40"></div>
+            <div class="btn-row"><button class="btn" id="l2-lock" type="button">锁定答案</button><button class="btn ghost" id="l2-again" type="button">再测一轮</button></div>
+            <div class="result-grid" id="l2-res"></div>
+            <p class="prose" id="l2-verdict" style="margin:0"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch-clinic" class="spread spread-paper" aria-labelledby="h-clinic">
+      <div class="bleed-backdrop" aria-hidden="true">04</div>
+      <div class="container">
+        <p class="eyebrow">Chapter 04 · 图表门诊</p>
+        <h2 id="h-clinic">Before / After</h2>
+        <p class="prose">门诊今天接了一张常见的病图。拖动中间的把手，左边是它出门时的样子，右边是开完药方之后的样子。<strong>同一组数字换一种画法，读者得到的结论就会完全相反</strong>。</p>
+        <div class="compare" id="compare">
+          <svg viewBox="0 0 360 240" role="img" aria-label="诊疗前 Q1 与 Q2 销量柱状图，纵轴从 1000 起，看似暴涨">
+            <rect width="360" height="240" fill="#fff6f0"/>
+            <text x="14" y="34" font-family="Noto Serif SC,serif" font-weight="900" font-size="18" fill="#D13A2A">销量暴增！势不可挡！</text>
+            <rect x="70" y="170" width="70" height="46" fill="#7a2b20"/><rect x="82" y="156" width="70" height="46" fill="#D13A2A" opacity=".55"/>
+            <rect x="200" y="70" width="70" height="146" fill="#7a2b20"/><rect x="212" y="56" width="70" height="146" fill="#D13A2A" opacity=".55"/>
+            <text x="14" y="224" fill="#151618">1000</text><text x="14" y="84" fill="#151618">1070</text>
+            <text x="76" y="232" fill="#151618">Q1</text><text x="206" y="232" fill="#151618">Q2</text>
+          </svg>
+          <div class="after"><svg viewBox="0 0 360 240" role="img" aria-label="诊疗后纵轴从 0 起，两个季度销量几乎持平">
+            <rect width="360" height="240" fill="#F6F3EB"/>
+            <text x="14" y="30" font-family="Noto Serif SC,serif" font-weight="900" font-size="15" fill="#151618">Q2 销量 1,062 件，比 Q1 增长 4.1%</text>
+            <line x1="40" y1="206" x2="340" y2="206" stroke="#151618"/>
+            <rect x="80" y="56" width="90" height="150" fill="#6b6a64"/><rect x="200" y="50" width="90" height="156" fill="#236B54"/>
+            <text x="100" y="50" fill="#151618">1,020</text><text x="220" y="44" fill="#151618">1,062</text>
+            <text x="14" y="210" fill="#151618">0</text><text x="106" y="222" fill="#151618">Q1</text><text x="226" y="222" fill="#151618">Q2</text>
+          </svg></div>
+          <span class="cmp-label l">BEFORE</span><span class="cmp-label r">AFTER</span>
+        </div>
+        <div class="ctl" style="max-width:640px;margin-top:6px"><label for="cmp-range">拖动对比把手</label><input id="cmp-range" type="range" min="0" max="100" value="50"></div>
+        <p class="margin-note">门诊手记 · 药方只有三味，归零、直标、让标题只说事实。</p>
+        <fieldset class="pledges" id="pledges" style="border:0"><legend class="eyebrow">五条工位誓词（勾选会写入存档）</legend>
+          <label><input type="checkbox" value="axis"> 看到柱子先问纵轴从几开始</label>
+          <label><input type="checkbox" value="area"> 能用长度表达的数据，不用面积和 3D</label>
+          <label><input type="checkbox" value="dual"> 双纵轴的图，先拆开再相信</label>
+          <label><input type="checkbox" value="time"> 时间轴间距不均时，重新按比例画一遍</label>
+          <label><input type="checkbox" value="title"> 标题只写事实，不替读者下结论</label>
+        </fieldset>
+      </div>
+    </section>
+
+    <section id="ch-archive" class="spread spread-dark" aria-labelledby="h-arch">
+      <div class="bleed-backdrop" aria-hidden="true">05</div>
+      <div class="container">
+        <p class="eyebrow">Chapter 05 · 行动存档</p>
+        <h2 id="h-arch">Action Archive</h2>
+        <p class="prose">离开之前，看看你这一趟留下了什么。<strong>这些记录只存在你这台浏览器里</strong>，不会上传到任何地方。</p>
+        <div class="archive" id="archive" aria-live="polite"></div>
+        <div class="btn-row" style="margin-top:14px"><button class="btn ghost" id="arch-clear" type="button">清空存档</button></div>
+        <span class="margin-note" style="margin-top:20px">编辑手记 · 下次开会，先问一句「这根轴从几开始」。</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>参考文献 · Darrell Huff《How to Lie with Statistics》(1954) · Edward Tufte《The Visual Display of Quantitative Information》(1983) · Alberto Cairo《How Charts Lie》(2019)</p>
+      <p>双纵轴示例趋势取自 Tyler Vigen 《Spurious Correlations》公开示例，数值取整示意。</p>
+      <p>代码 MIT · 内容 CC-BY-SA-4.0 · <a href="../">返回 Visual Atlas 门户</a></p>
+    </div>
+  </footer>
+  <script src="../shared/acoustic-audio.js" defer></script>
+  <script src="js/charts-lies.js" defer></script>
+</body>
+</html>

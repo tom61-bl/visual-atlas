@@ -1,0 +1,100 @@
+{
+  "id": "frame-cinema",
+  "name": "镜头与画幅志",
+  "englishName": "Frame & Cinema",
+  "tagline": "用导演剪辑台、焦段空间压缩器与五种画幅同场切换，拆解银幕切口如何改写情绪、距离与权力。",
+  "codeLicense": "MIT",
+  "contentLicense": "CC-BY-SA-4.0",
+  "chapters": [
+    {
+      "id": "directors-cut-game",
+      "number": "01",
+      "title": "导演剪辑台：一刀改情绪",
+      "subtitle": "Cropping, Scale & Framing Tension",
+      "summary": "在同一条黄昏街头中调整画幅、变焦与水平取景，按下机械快门即时评分视觉重量、引导空间与画面张力。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Bruce Block: The Visual Story (3rd Edition, Focal Press)",
+          "href": "https://www.routledge.com/The-Visual-Story-Creating-the-Visual-Structure-of-Film-TV-and-Digital/Block/p/book/9781138014152",
+          "note": "布鲁斯·布洛克关于画面空间、比例张力与视觉结构情绪映射的核心教材"
+        },
+        {
+          "label": "David Bordwell & Kristin Thompson: Film Art: An Introduction",
+          "href": "https://www.davidbordwell.net/books/film-art.php",
+          "note": "大卫·波德维尔与克里斯汀·汤普森关于构图取景、景别与镜头心理效应的系统论述"
+        }
+      ]
+    },
+    {
+      "id": "focal-length-compression",
+      "number": "02",
+      "title": "焦段空间压缩器",
+      "subtitle": "18mm to 200mm Dolly Zoom Optics",
+      "summary": "保持前景人物大小恒定，拖动 18mm 到 200mm 焦段观察背景建筑与纵深透视如何实时膨胀或压缩。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Alfred Hitchcock & Irmin Roberts: Vertigo (1958) Dolly Zoom Optics",
+          "href": "https://www.britannica.com/topic/Vertigo-film-by-Hitchcock",
+          "note": "希区柯克《迷魂记》中首次系统运用的推轨变焦光学原理，同步改变机位距离与焦距以扭曲背景纵深"
+        },
+        {
+          "label": "David Bordwell & Kristin Thompson: Film Art — Cinematography & Lens Focal Length",
+          "href": "https://www.davidbordwell.net/books/film-art.php",
+          "note": "广角、标准与长焦镜头对视场角、机位距离及前后景空间压缩关系的光学解析"
+        }
+      ]
+    },
+    {
+      "id": "five-aspect-ratios",
+      "number": "03",
+      "title": "五种画幅同场切换",
+      "subtitle": "Aspect Ratio Mattes & Emotional Distance",
+      "summary": "在双人对话场景上实时切换 1:1、4:3、16:9、2.39:1 与 9:16 遮幅黑边，直观看见亲密感与孤立感的反转。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Bruce Block: The Visual Story — Aspect Ratio & Surface Divisions",
+          "href": "https://www.routledge.com/The-Visual-Story-Creating-the-Visual-Structure-of-Film-TV-and-Digital/Block/p/book/9781138014152",
+          "note": "画幅宽高比、表面分割与画框边界对角色孤立度及视觉密度的影响分析"
+        },
+        {
+          "label": "Academy of Motion Picture Arts and Sciences: Aspect Ratio Standards",
+          "href": "https://www.oscars.org/",
+          "note": "学院派 1.37:1 到变形宽银幕 2.39:1 的银幕画幅演进标准"
+        }
+      ]
+    },
+    {
+      "id": "cinema-framing-anatomy",
+      "number": "04",
+      "title": "构图解剖",
+      "subtitle": "Camera Angle Power Shift & Lead Room",
+      "summary": "对照仰拍与俯拍的权力转移，并在可拖动引导空间实验中体验视线留白如何左右画面呼吸感。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "David Bordwell & Kristin Thompson: Film Art — Framing, Angle & Level",
+          "href": "https://www.davidbordwell.net/books/film-art.php",
+          "note": "机位俯仰角度、地平线位置与引导空间（Lead Room）在叙事调度中的经典法则"
+        }
+      ]
+    },
+    {
+      "id": "framing-action-archive",
+      "number": "05",
+      "title": "行动档案",
+      "subtitle": "Field Framing Checklist & Shot Archive",
+      "summary": "沉淀六条随手可执行的取景习惯，并将剪辑台与实验室记录持久保存至本地行动档案。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Bruce Block: The Visual Story — Visual Structure in Practice",
+          "href": "https://www.routledge.com/The-Visual-Story-Creating-the-Visual-Structure-of-Film-TV-and-Digital/Block/p/book/9781138014152",
+          "note": "从日常构图训练到成片视觉结构规划的实践清单方法"
+        }
+      ]
+    }
+  ]
+}

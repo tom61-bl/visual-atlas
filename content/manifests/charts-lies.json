@@ -1,0 +1,95 @@
+{
+  "id": "charts-lies",
+  "name": "图表与说谎志",
+  "englishName": "Charts & Visual Lies",
+  "tagline": "五张藏了机关的新闻图表、一台一键造假操纵台与一场面积对长度的感知实测，教你三秒揪出可视化里的视觉谎言。",
+  "codeLicense": "MIT",
+  "contentLicense": "CC-BY-SA-4.0",
+  "chapters": [
+    {
+      "id": "newsroom-lie-detector",
+      "number": "01",
+      "title": "新闻编辑部测谎仪",
+      "subtitle": "Five Classic Deceptions in One Interactive Audit",
+      "summary": "用红笔在截断 Y 轴、3D 饼图透视、倒置纵轴、双纵轴伪相关与不均匀时间轴五张 SVG 图表中揪出可疑机关，并触发诚实重画动画。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Alberto Cairo (2019): How Charts Lie — Getting Smarter about Visual Information",
+          "href": "https://wwnorton.com/books/9781324001560",
+          "note": "系统拆解新闻与商业图表中常见的坐标截断、透视畸变与误导标题"
+        },
+        {
+          "label": "Darrell Huff (1954): How to Lie with Statistics",
+          "href": "https://wwnorton.com/books/9780393310726",
+          "note": "统计传播与「截断纵轴」「 Gee-Whiz 图表」失真手法的经典入门读本"
+        }
+      ]
+    },
+    {
+      "id": "one-click-fraud-console",
+      "number": "02",
+      "title": "一键造假操纵台",
+      "subtitle": "Lie Factor, Truncated Baselines & Aspect Ratio Distortion",
+      "summary": "在固定 96.0% 至 98.5% 缓步增长数据集上，实时调节 Y 轴起点、纵横比与时间窗口，观测 Edward Tufte 失真倍数如何将平缓曲线掰成暴涨火箭。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Edward R. Tufte (1983 / 2001): The Visual Display of Quantitative Information",
+          "href": "https://www.edwardtufte.com/book/the-visual-display-of-quantitative-information/",
+          "note": "提出图形完整性原则与 Lie Factor（失真倍数）计算框架的奠基之作"
+        }
+      ]
+    },
+    {
+      "id": "area-vs-length-perception",
+      "number": "03",
+      "title": "面积与长度的视觉误差实测",
+      "subtitle": "Empirical Perception Test: Circles vs. Bars",
+      "summary": "先后用圆的面积与柱形的长度目测 2.0 倍比例，对比半径-面积二次方偏差与线性长度判断精度，用本人实测数据说明柱状图的不可替代性。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "William S. Cleveland & Robert McGill (1984): Graphical Perception (JASA)",
+          "href": "https://www.jstor.org/stable/2288400",
+          "note": "通过心理物理学实验证实共同基准线上的位置与长度编码精度远高于面积与角度"
+        },
+        {
+          "label": "Edward R. Tufte (2001): The Visual Display of Quantitative Information — Graphical Integrity",
+          "href": "https://www.edwardtufte.com/book/the-visual-display-of-quantitative-information/",
+          "note": "分析二维面积与三维体积图形在表达一维数值时的系统性夸大效应"
+        }
+      ]
+    },
+    {
+      "id": "chart-clinic-before-after",
+      "number": "04",
+      "title": "图表门诊 Before / After",
+      "subtitle": "Zero Baselines, Direct Labels & Factual Headlines",
+      "summary": "通过左右对比滑块审视同一组季度销量数据在归零、直标与事实标题前后的判读反转，并勾选五条工位防骗誓词。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Alberto Cairo (2019): How Charts Lie — Chapter 2 & 3",
+          "href": "https://wwnorton.com/books/9781324001560",
+          "note": "阐述标题框架、坐标轴完整性与视觉诚实度的编辑室核查标准"
+        }
+      ]
+    },
+    {
+      "id": "action-archive",
+      "number": "05",
+      "title": "行动存档 Action Archive",
+      "subtitle": "Local Verification Log & Newsroom Checklist",
+      "summary": "在本地浏览器持久化记录测谎仪得分、造假台最高失真倍数、面积与长度个人实测误差及已签署的工位誓词。",
+      "updatedAt": "2026-12-19",
+      "sources": [
+        {
+          "label": "Darrell Huff (1954): How to Lie with Statistics — How to Talk Back to a Statistic",
+          "href": "https://wwnorton.com/books/9780393310726",
+          "note": "面对统计图表时应当即时追问的五项核心核查问题"
+        }
+      ]
+    }
+  ]
+}

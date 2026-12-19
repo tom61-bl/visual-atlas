@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08 动效与物理志 · Motion &amp; Physics | Visual Atlas</title>
+  <meta name="description" content="Visual Atlas 第八卷：手感盲测裁判、弹簧物理工作台、预备与跟随实验室，以及经典动效陈列馆与本地动作档案。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500;600&family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/motion-physics.css">
+</head>
+<body>
+  <svg class="paper-grain" aria-hidden="true" focusable="false">
+    <filter id="zine-paper-noise"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#zine-paper-noise)"/>
+  </svg>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <header class="va-shell-header">
+    <div class="va-shell-inner">
+      <a class="va-shell-brand" href="../">Visual Atlas</a>
+      <nav class="va-shell-nav" aria-label="全刊分卷切换">
+        <a class="va-shell-link" href="../manifesto/">00 宣言</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/font-magazine-v1/">01 字</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/color-atlas/">02 色</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/light-shadow/">03 光</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/brand-aesthetics-deconstruction/">04 品牌</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../order-rupture/">05 秩序</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../east-west/">06 风土</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../signs-metaphors/">07 符号</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link is-active" href="./" aria-current="page">08 动效</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../material-tactility/">09 材质</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../space-architecture/">10 空间</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../frame-cinema/">11 镜头</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../charts-lies/">12 图表</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="spread spread-paper" aria-labelledby="hero-title">
+      <div class="bleed" aria-hidden="true">08</div>
+      <div class="container hero-grid">
+        <div>
+          <div class="seal-row"><span class="seal" aria-label="动效物理">动效<br>物理</span><p class="mono-meta">ISSUE 08 · Visual Atlas 动效与物理卷</p></div>
+          <h1 id="hero-title" class="hero-title">动效与物理志</h1>
+          <p class="hero-en" lang="en">Motion &amp; Physics</p>
+          <p class="hero-thesis">手感藏在松手之后的零点六秒里。</p>
+          <div class="prose">
+            <p>指尖推开一只抽屉，它在最后半寸轻轻晃了一下。你说不出为什么舒服，手却已经记住了。</p>
+          </div>
+          <p class="note"><svg viewBox="0 0 56 26" aria-hidden="true"><path d="M 3 19 C 16 4, 34 4, 49 13 M 41 6 L 50 13 L 40 19" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>编者手记 先动手，再读字。</span></p>
+          <nav class="chapter-jump" aria-label="本卷目录">
+            <a href="#ch-blind">01 手感盲测裁判</a>
+            <a href="#ch-spring">02 弹簧物理工作台</a>
+            <a href="#ch-follow">03 预备与跟随</a>
+            <a href="#ch-gallery">04 经典动效陈列</a>
+            <a href="#ch-archive">05 动作档案</a>
+          </nav>
+        </div>
+        <figure class="hero-plate">
+          <svg viewBox="0 0 400 300" role="img" aria-label="一根弹簧与它的位移时间曲线">
+            <rect width="400" height="300" fill="#F4F2EC"/>
+            <path d="M20 60 h40 l10 -22 l20 44 l20 -44 l20 44 l20 -44 l20 44 l10 -22 h30" fill="none" stroke="#6C707A" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="250" cy="60" r="20" fill="#2457D6"/>
+            <line x1="20" y1="170" x2="385" y2="170" stroke="#131417" stroke-width="1"/>
+            <line x1="20" y1="120" x2="20" y2="285" stroke="#131417" stroke-width="1"/>
+            <path d="M20 125 C50 125 62 225 90 225 C116 225 124 150 150 150 C174 150 180 190 204 190 C224 190 230 163 250 163 C268 163 272 174 290 174 C310 174 330 170 385 170" fill="none" stroke="#E35226" stroke-width="3"/>
+            <text x="28" y="280" font-family="JetBrains Mono,monospace" font-size="10" fill="#6C707A">x(t) ζ = 0.4</text>
+          </svg>
+          <figcaption>图 0 欠阻尼弹簧的位移曲线</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 01 Blind test -->
+    <section id="ch-blind" class="spread spread-dark" aria-labelledby="t-blind">
+      <div class="bleed left" aria-hidden="true">01</div>
+      <div class="container">
+        <div class="ch-head"><span class="ch-num">01</span><div><h2 id="t-blind" class="ch-title">手感盲测裁判</h2><p class="ch-sub" lang="en">The Blind Feel Test</p></div></div>
+        <div class="prose">
+          <p>先把手放上去。三张一模一样的卡片，被同一根手指拉开，再松手弹回原位。<strong>差别只藏在松手后的那一小段时间。</strong></p>
+          <p>每一轮都把三种运动随机分给 A B C。拖一拖，松一松，选出你觉得最像真东西的那一个。</p>
+        </div>
+        <div class="panel" id="game">
+          <div class="game-meta"><span>第 <b id="g-round">1</b> / 5 轮</span><span class="pips" id="g-pips" aria-hidden="true"></span><span id="g-hint">每张卡至少试一次再裁决</span></div>
+          <div id="g-lanes">
+            <div class="drawer-lane" data-i="0"><span class="lane-tag">A</span><div class="track"><div class="card" tabindex="0" role="button" aria-label="拖拽卡片 A，松手观察回弹">拖我</div></div><div><button class="btn pick-btn" disabled>选 A</button></div></div>
+            <div class="drawer-lane" data-i="1"><span class="lane-tag">B</span><div class="track"><div class="card" tabindex="0" role="button" aria-label="拖拽卡片 B，松手观察回弹">拖我</div></div><div><button class="btn pick-btn" disabled>选 B</button></div></div>
+            <div class="drawer-lane" data-i="2"><span class="lane-tag">C</span><div class="track"><div class="card" tabindex="0" role="button" aria-label="拖拽卡片 C，松手观察回弹">拖我</div></div><div><button class="btn pick-btn" disabled>选 C</button></div></div>
+          </div>
+          <p class="status" id="g-status" role="status" aria-live="polite">拖动卡片向右，松手。点击或按回车会自动拉开。</p>
+          <div class="btn-row"><button class="btn primary hidden" id="g-next">下一轮</button></div>
+          <div id="g-result" class="hidden">
+            <div class="radar-wrap">
+              <svg id="g-radar" viewBox="0 0 260 260" role="img" aria-label="手感雷达图"></svg>
+              <div>
+                <p class="score-big" id="g-score">0</p>
+                <p class="verdict" id="g-verdict"></p>
+                <p class="readout" id="g-detail"></p>
+                <div class="btn-row"><button class="btn primary" id="g-replay">再测一次</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Spring lab -->
+    <section id="ch-spring" class="spread spread-paper" aria-labelledby="t-spring">
+      <div class="bleed" aria-hidden="true">02</div>
+      <div class="container">
+        <div class="ch-head"><span class="ch-num">02</span><div><h2 id="t-spring" class="ch-title">弹簧物理工作台</h2><p class="ch-sub" lang="en">The Spring Workbench</p></div></div>
+        <div class="prose">
+          <p>拿一根弹簧压在桌面上，松手，它会冲过头再折回来。胡克定律说回复力与位移成正比，<strong>刚度、阻尼和质量三个旋钮就是所有界面动效的原材料。</strong></p>
+          <p>阻尼比小于一，弹簧会来回振荡。等于一，它最快安静。大于一，它慢吞吞地爬回去。</p>
+        </div>
+        <div class="panel">
+          <div class="panel-title">位移时间曲线 <small>x(0)=1, v(0)=0</small></div>
+          <div class="lab-grid">
+            <div>
+              <svg id="curve" class="curve" viewBox="0 0 600 240" role="img" aria-label="弹簧位移时间曲线"></svg>
+              <div class="puck-track" id="puck-track"><div class="puck-spring" id="puck-spring"></div><div class="puck" id="puck" tabindex="0" role="button" aria-label="可拖拽或点击的弹簧圆盘">拖我</div></div>
+              <p class="readout">横向拖圆盘再松手，甩出去会带上你的手速。点击圆盘给一次冲量。</p>
+            </div>
+            <div>
+              <div class="sliders">
+                <div class="slider"><label for="s-k">刚度 k <output id="o-k">180</output></label><input id="s-k" type="range" min="80" max="600" step="5" value="180"></div>
+                <div class="slider"><label for="s-c">阻尼 c <output id="o-c">12</output></label><input id="s-c" type="range" min="6" max="50" step="0.5" value="12"></div>
+                <div class="slider"><label for="s-m">质量 m <output id="o-m">1.0</output></label><input id="s-m" type="range" min="0.5" max="5" step="0.1" value="1"></div>
+              </div>
+              <p class="readout" id="spring-read"></p>
+              <div class="btn-row"><button class="btn" id="spring-preset-snappy">干脆</button><button class="btn" id="spring-preset-wobbly">果冻</button><button class="btn" id="spring-preset-heavy">沉稳</button><button class="btn primary" id="spring-save">收录参数</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Anticipation -->
+    <section id="ch-follow" class="spread spread-dark" aria-labelledby="t-follow">
+      <div class="bleed left" aria-hidden="true">03</div>
+      <div class="container">
+        <div class="ch-head"><span class="ch-num">03</span><div><h2 id="t-follow" class="ch-title">预备与跟随</h2><p class="ch-sub" lang="en">Anticipation &amp; Follow-through</p></div></div>
+        <div class="prose">
+          <p>想象一个球要跳起来。它先蹲下，像人起跳前屈膝，落地时被压扁，再弹一下才安静。<strong>迪士尼的动画师把这叫作预备、挤压与跟随。</strong></p>
+          <p>左边的小球什么都不做，右边由你来开关。全部关掉，两边一样僵硬。一个个打开，生命感会一层层长出来。</p>
+        </div>
+        <div class="panel">
+          <div class="stage-pair">
+            <div class="stage"><div class="stage-label"><b>机械</b> 匀速抛物线</div>
+              <svg viewBox="0 0 300 220" role="img" aria-label="机械运动的小球"><line x1="20" y1="184" x2="280" y2="184" stroke="#6C707A"/><ellipse id="sh-r" cx="150" cy="186" rx="22" ry="4" fill="#000" opacity=".4"/><circle id="ball-r" cx="150" cy="160" r="24" fill="#6C707A"/></svg></div>
+            <div class="stage"><div class="stage-label"><b>鲜活</b> 由开关决定</div>
+              <svg viewBox="0 0 300 220" role="img" aria-label="带有预备与跟随的小球"><line x1="20" y1="184" x2="280" y2="184" stroke="#6C707A"/><ellipse id="sh-a" cx="150" cy="186" rx="22" ry="4" fill="#000" opacity=".4"/><line id="tail-l" x1="150" y1="136" x2="150" y2="110" stroke="#E35226" stroke-width="2"/><circle id="tail-d" cx="150" cy="110" r="6" fill="#E35226"/><ellipse id="ball-a" cx="150" cy="160" rx="24" ry="24" fill="#2457D6"/></svg></div>
+          </div>
+          <div class="toggles">
+            <button class="tog" data-f="squash" aria-pressed="true"><i></i>预备 + 挤压</button>
+            <button class="tog" data-f="over" aria-pressed="true"><i></i>过冲回弹</button>
+            <button class="tog" data-f="follow" aria-pressed="true"><i></i>次级跟随</button>
+          </div>
+          <p class="readout" id="follow-read"></p>
+          <div class="btn-row"><button class="btn primary" id="follow-save">收录这组组合</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Gallery -->
+    <section id="ch-gallery" class="spread spread-paper" aria-labelledby="t-gallery">
+      <div class="bleed" aria-hidden="true">04</div>
+      <div class="container">
+        <div class="ch-head"><span class="ch-num">04</span><div><h2 id="t-gallery" class="ch-title">经典动效陈列</h2><p class="ch-sub" lang="en">Classic Motion Gallery</p></div></div>
+        <div class="prose">
+          <p>手指拖着列表往下拉，到头之后越拉越沉。<strong>橡皮筋的阻力来自一个很简单的反比函数。</strong></p>
+          <p>灵动岛和神奇效果也一样，每一帧都在回答同一个问题，这东西到底有多重。</p>
+        </div>
+        <div class="gal-grid">
+          <article class="gal-card"><h3>iOS 橡皮筋滚动</h3><div class="demo"><div class="rb-view" id="rb-view"><div class="rb-list" id="rb-list"></div></div></div><p class="readout" id="rb-read">纵向拖动列表。</p><p>位移 = (1 − 1/(x·c/d + 1))·d，c 取 0.55，越往外越难拉。</p></article>
+          <article class="gal-card"><h3>灵动岛形变</h3><div class="demo"><div class="island" id="island" data-s="0"><span class="isl-dot"></span></div></div><div class="btn-row"><button class="btn" id="island-btn">切换状态</button></div><p>宽、高与圆角同时用过冲曲线变化，像一滴水被捏扁又回圆。</p></article>
+          <article class="gal-card"><h3>macOS 神奇效果</h3><div class="demo"><div class="genie-win" id="genie"><span>窗口 Window</span></div><div class="dock"><i></i><i class="tgt"></i><i></i></div></div><div class="btn-row"><button class="btn" id="genie-btn">收进 Dock</button></div><p>窗口底边先收窄成漏斗，再整体滑入图标。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Archive -->
+    <section id="ch-archive" class="spread spread-dark" aria-labelledby="t-archive">
+      <div class="bleed left" aria-hidden="true">05</div>
+      <div class="container">
+        <div class="ch-head"><span class="ch-num">05</span><div><h2 id="t-archive" class="ch-title">动作档案</h2><p class="ch-sub" lang="en">Action Archive</p></div></div>
+        <div class="prose">
+          <p>盲测的成绩，调好的弹簧参数，满意的动效组合，都可以收进这一页。<strong>数据只留在你这台设备的浏览器里。</strong></p>
+        </div>
+        <div class="panel">
+          <ul class="arch-list" id="arch-list" aria-live="polite"></ul>
+          <div class="btn-row"><button class="btn" id="arch-clear">清空档案</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">Visual Atlas · ISSUE 08 · Code MIT · Content CC-BY-SA-4.0 · <a href="../">返回门户</a></div></footer>
+
+  <script src="../shared/acoustic-audio.js" defer></script>
+  <script src="js/motion-physics.js" defer></script>
+</body>
+</html>

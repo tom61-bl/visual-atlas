@@ -1,0 +1,100 @@
+{
+  "id": "objects-ergonomics",
+  "name": "器物与人体志",
+  "englishName": "Objects & Ergonomics",
+  "tagline": "从水壶防滴漏流体、单手拇指热区到省力握把杠杆与五件人体工学经典，量度器物如何顺应人的手掌与骨架。",
+  "codeLicense": "MIT",
+  "contentLicense": "CC-BY-SA-4.0",
+  "chapters": [
+    {
+      "id": "teapot-dribble-game",
+      "number": "01",
+      "title": "别让水壶滴漏",
+      "subtitle": "The Teapot Dribble Test",
+      "summary": "调节壶嘴倾角、嘴唇锐度与把手重心偏移，在二维截面物理模拟中对抗康达效应与表面张力，完成零滴漏满杯冲泡。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "Don Norman (2013): The Design of Everyday Things (Revised & Expanded Edition)",
+          "href": "https://mitpress.mit.edu/9780465050659/the-design-of-everyday-things/",
+          "note": "围绕日常器物的示能、反馈与防错设计，以茶壶等经典反例剖析器物与人手动作的失配"
+        },
+        {
+          "label": "Cyril Duez et al. (2010): Wetting Controls Separation of Inertial Flows from Solid Surfaces (Physical Review Letters)",
+          "href": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.104.084503",
+          "note": "茶壶效应的流体力学实证研究，揭示壶嘴曲率半径与润湿角如何决定液流分离或沿壁滴漏"
+        }
+      ]
+    },
+    {
+      "id": "thumb-reach-heatmap",
+      "number": "02",
+      "title": "手机单手拇指热区图",
+      "subtitle": "One-Handed Thumb Reach Map",
+      "summary": "滑动屏幕对角尺寸并切换左右握持习惯，实时观察自然舒适区、伸展区与双手死区在机身轮廓上的占比变化。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "Henry Dreyfuss (1960): The Measure of Man: Human Factors in Design",
+          "href": "https://www.cooperhewitt.org/2017/10/09/the-measure-of-man-and-woman/",
+          "note": "人体工程学奠基图谱，系统建立了以百分位人体尺寸为基准的工业设计量度方法"
+        },
+        {
+          "label": "Steven Hoober (2013): How Do Users Really Hold Mobile Devices? (UXmatters)",
+          "href": "https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php",
+          "note": "实地观测千余名移动设备使用者的单手握持姿势，奠定拇指自然弧线与热区分析框架"
+        }
+      ]
+    },
+    {
+      "id": "grip-diameter-torque",
+      "number": "03",
+      "title": "握把直径与省力杠杆",
+      "subtitle": "Grip Diameter & Lever Torque",
+      "summary": "联动调节握把直径与施力臂长度，直观对比手指捏力、手腕扭矩与虎口受压分布，重现通用设计的省力原理。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "OXO Good Grips & Smart Design (1990): Universal Design Case Study",
+          "href": "https://www.cooperhewitt.org/object/18649279/",
+          "note": "库珀休伊特国家设计博物馆藏品档案，记录 Sam Farber 与 Smart Design 借粗椭圆弹性握柄改善手部施力的通用设计实践"
+        },
+        {
+          "label": "Henry Dreyfuss Associates (2002): The Measure of Man and Woman",
+          "href": "https://www.wiley.com/en-us/The+Measure+of+Man+and+Woman%3A+Human+Factors+in+Design%2C+Revised+Edition-p-9780471099550",
+          "note": "手掌抓握直径、指节施力效率与手腕扭矩耐受区间的经典人体工效学数据"
+        }
+      ]
+    },
+    {
+      "id": "ergonomic-classics-gallery",
+      "number": "04",
+      "title": "五件人体工学经典",
+      "subtitle": "Five Ergonomic Classics",
+      "summary": "近距离拆解蝴蝶凳、OXO 削皮器、Aeron 座椅、无印良品直角袜与龟甲万酱油瓶五件顺应人体结构的日常杰作。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "MoMA Collection: Sori Yanagi Butterfly Stool, Herman Miller Aeron Chair, Kikkoman Soy Sauce Dispenser",
+          "href": "https://www.moma.org/collection/",
+          "note": "纽约现代艺术博物馆永久工业设计馆藏记录，收录五件经典器物中的多项里程碑作品"
+        }
+      ]
+    },
+    {
+      "id": "objects-action-archive",
+      "number": "05",
+      "title": "器物档案",
+      "subtitle": "Workshop Action Archive",
+      "summary": "将你的零滴漏壶嘴配方、顺手屏幕尺寸、省力握柄参数与收藏器物留存在本地浏览器中，随时对照复查。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "MDN Web Docs: Window.localStorage",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "note": "浏览器端持久化键值存储规范，用于本地保存个人器物实验参数与收藏清单"
+        }
+      ]
+    }
+  ]
+}

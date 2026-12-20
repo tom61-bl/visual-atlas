@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14 装帧与纸书志 · Print &amp; Book Craft | Visual Atlas</title>
+  <meta name="description" content="Visual Atlas 第十四卷：装帧工坊挑战、平摊角度模拟器、版心与天头地脚比例仪、纸张克重与透字实验，以及本地装帧档案。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500;600&family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/print-book-craft.css">
+</head>
+<body>
+  <svg class="paper-grain" aria-hidden="true" focusable="false">
+    <filter id="zine-paper-noise"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#zine-paper-noise)"/>
+  </svg>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <header class="va-shell-header">
+    <div class="va-shell-inner">
+      <a class="va-shell-brand" href="../">Visual Atlas</a>
+      <nav class="va-shell-nav" aria-label="全刊分卷切换">
+        <a class="va-shell-link" href="../manifesto/">00 宣言</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/font-magazine-v1/">01 字</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/color-atlas/">02 色</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/light-shadow/">03 光</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/brand-aesthetics-deconstruction/">04 品牌</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../order-rupture/">05 秩序</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../east-west/">06 风土</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../signs-metaphors/">07 符号</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../motion-physics/">08 动效</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../material-tactility/">09 材质</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../space-architecture/">10 空间</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../frame-cinema/">11 镜头</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../charts-lies/">12 图表</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../objects-ergonomics/">13 造物</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link is-active" href="./" aria-current="page">14 装帧</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../patterns-nature/">15 纹样</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../ugly-anti-design/">16 反设计</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../synesthesia-rhythm/">17 通感</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Spread -->
+    <section class="spread spread-paper" aria-labelledby="hero-title">
+      <div class="bleed" aria-hidden="true">14</div>
+      <div class="container hero-grid">
+        <div>
+          <div class="seal-row">
+            <span class="seal" aria-label="装帧纸书">装帧<br>纸书</span>
+            <p class="mono-meta">ISSUE 14 · Visual Atlas 装帧与纸书卷</p>
+          </div>
+          <h1 id="hero-title" class="hero-title">装帧与纸书志</h1>
+          <p class="hero-en" lang="en">Print &amp; Book Craft</p>
+          <p class="hero-thesis">一本好书在翻开之前，已经先交给双手读了一遍。</p>
+          <div class="prose">
+            <p>屏幕把所有文字压成同一块玻璃，纸书却要和重力、折痕、拇指打交道。<strong>装帧把抽象的文字做成一件称手的器物。</strong></p>
+          </div>
+          <p class="note">
+            <svg viewBox="0 0 56 26" aria-hidden="true"><path d="M 3 19 C 16 4, 34 4, 49 13 M 41 6 L 50 13 L 40 19" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>编者手记 先上装帧台，再细看留白与纸纹。</span>
+          </p>
+          <nav class="chapter-jump" aria-label="本卷目录">
+            <a href="#ch-workshop">01 装帧工坊</a>
+            <a href="#ch-layflat">02 平摊角度</a>
+            <a href="#ch-margins">03 版心比例仪</a>
+            <a href="#ch-paper">04 纸张克重</a>
+            <a href="#ch-archive">05 装帧档案</a>
+          </nav>
+        </div>
+
+        <figure class="hero-plate">
+          <svg viewBox="0 0 420 300" role="img" aria-label="锁线精装书脊剖面示意图，标注书帖、麻线、腔背与环衬">
+            <rect width="420" height="300" fill="#FCF9F2"/>
+            <!-- Background bench grid -->
+            <g stroke="#191715" stroke-opacity=".07" stroke-width="1">
+              <line x1="0" y1="60" x2="420" y2="60"/>
+              <line x1="0" y1="120" x2="420" y2="120"/>
+              <line x1="0" y1="180" x2="420" y2="180"/>
+              <line x1="0" y1="240" x2="420" y2="240"/>
+            </g>
+            <!-- Hardcover case -->
+            <path d="M 60 225 L 170 225 Q 210 252 250 225 L 360 225" fill="none" stroke="#191715" stroke-width="8" stroke-linecap="round"/>
+            <!-- Hollow spine arch -->
+            <path d="M 176 218 Q 210 202 244 218" fill="none" stroke="#B59452" stroke-width="3" stroke-dasharray="5 3"/>
+            <!-- Signatures fanned open -->
+            <g fill="none" stroke="#234766" stroke-width="1.6">
+              <path d="M 210 206 C 175 180, 120 170, 68 182"/>
+              <path d="M 210 202 C 175 170, 122 152, 74 156"/>
+              <path d="M 210 198 C 178 158, 128 134, 84 128"/>
+              <path d="M 210 194 C 184 146, 142 114, 102 100"/>
+              <path d="M 210 206 C 245 180, 300 170, 352 182"/>
+              <path d="M 210 202 C 245 170, 298 152, 346 156"/>
+              <path d="M 210 198 C 242 158, 292 134, 336 128"/>
+              <path d="M 210 194 C 236 146, 278 114, 318 100"/>
+            </g>
+            <!-- Linen thread knots -->
+            <g fill="#B8352A">
+              <circle cx="194" cy="212" r="3.5"/>
+              <circle cx="204" cy="210" r="3.5"/>
+              <circle cx="216" cy="210" r="3.5"/>
+              <circle cx="226" cy="212" r="3.5"/>
+            </g>
+            <!-- Center crease & callouts -->
+            <line x1="210" y1="62" x2="210" y2="255" stroke="#B8352A" stroke-width="1" stroke-dasharray="3 4"/>
+            <text x="218" y="74" font-family="JetBrains Mono,monospace" font-size="10" fill="#B8352A">180° LAY-FLAT AXIS</text>
+            <text x="64" y="96" font-family="Noto Sans SC,sans-serif" font-size="11" fill="#234766">书帖书页</text>
+            <text x="290" y="96" font-family="Noto Sans SC,sans-serif" font-size="11" fill="#234766">环衬折痕</text>
+            <text x="150" y="274" font-family="JetBrains Mono,monospace" font-size="10" fill="#5E584F">LINEN THREAD + HOLLOW SPINE</text>
+          </svg>
+          <figcaption>图 0 锁线精装的书脊剖面与起拱腔背</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 01 Playable Mini-Game: Binding Workshop -->
+    <section id="ch-workshop" class="spread spread-dark" aria-labelledby="t-workshop">
+      <div class="bleed left" aria-hidden="true">01</div>
+      <div class="container">
+        <div class="ch-head">
+          <span class="ch-num">01</span>
+          <div>
+            <h2 id="t-workshop" class="ch-title">装帧工坊</h2>
+            <p class="ch-sub" lang="en">The Bookbinder's Bench</p>
+          </div>
+        </div>
+        <div class="prose">
+          <p>工作台上躺着四份待印手稿，每一份都要去往完全不同的生活现场。<strong>没有哪种装帧天生高级，只有合不合这双手与这张桌。</strong></p>
+          <p>选定开本、纸张克重与装帧方式，看右边剖面图里的平摊角度与手感重量。四份委托全部过关，就能盖下首席装帧师印章。</p>
+        </div>
+
+        <div class="panel" id="workshop">
+          <div class="brief-tabs" id="ws-tabs" role="tablist" aria-label="四份装帧委托"></div>
+
+          <div class="workshop-grid">
+            <div>
+              <div class="brief-card" id="ws-brief-card">
+                <h3 id="ws-title">厨房家常菜谱</h3>
+                <p id="ws-desc"></p>
+                <div class="brief-tags" id="ws-tags"></div>
+              </div>
+
+              <div class="choice-group">
+                <p class="choice-label">01 选择开本 (Trim Size)</p>
+                <div class="choice-row" id="ws-trim">
+                  <button type="button" class="choice-btn" data-val="pocket">口袋 A6<small>105×148 mm</small></button>
+                  <button type="button" class="choice-btn" data-val="standard">常规 16开<small>170×240 mm</small></button>
+                  <button type="button" class="choice-btn" data-val="large">大图册<small>210×285 mm</small></button>
+                </div>
+              </div>
+
+              <div class="choice-group">
+                <p class="choice-label">02 选择内文纸张 (Paper GSM)</p>
+                <div class="choice-row" id="ws-gsm">
+                  <button type="button" class="choice-btn" data-val="70">70g 轻型纸<small>轻盈微透</small></button>
+                  <button type="button" class="choice-btn" data-val="100">100g 道林纸<small>挺括耐翻</small></button>
+                  <button type="button" class="choice-btn" data-val="120">120g 哑粉纸<small>密实不透</small></button>
+                </div>
+              </div>
+
+              <div class="choice-group">
+                <p class="choice-label">03 选择装帧工艺 (Binding)</p>
+                <div class="choice-row" id="ws-bind">
+                  <button type="button" class="choice-btn" data-val="perfect">无线胶装<small>成本低 · 易弹回</small></button>
+                  <button type="button" class="choice-btn" data-val="smyth">裸脊锁线<small>180° 平摊</small></button>
+                  <button type="button" class="choice-btn" data-val="hardcover">精装圆脊<small>百年典藏</small></button>
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="btn primary" id="ws-submit">提交打样验收</button>
+                <button type="button" class="btn" id="ws-next">下一份手稿</button>
+              </div>
+              <p class="status" id="ws-status" role="status" aria-live="polite">调整三项工艺参数，观察右侧实时剖面。</p>
+            </div>
+
+            <div>
+              <div class="bench-preview">
+                <svg id="ws-svg" viewBox="0 0 400 245" role="img" aria-label="手稿装帧实时剖面图"></svg>
+                <div class="metric-strip">
+                  <div class="metric-box"><span>平摊角度</span><strong id="ws-m-angle">180°</strong></div>
+                  <div class="metric-box"><span>书脊厚度</span><strong id="ws-m-spine">16.4 mm</strong></div>
+                  <div class="metric-box"><span>单册手感</span><strong id="ws-m-weight">420 g</strong></div>
+                </div>
+              </div>
+
+              <div class="master-stamp hidden" id="ws-master">
+                <div class="master-seal" aria-label="首席装帧师印章">首席<br>装帧师</div>
+                <div>
+                  <p style="margin:0;font-weight:700;color:#EDE7D9">四份委托全部验收通过</p>
+                  <p class="readout" style="margin:.25rem 0 0">你已掌握开本、纸重与书脊工艺的取舍分寸，印章已自动记入第五章装帧档案。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Lab 1: Lay-Flat Simulator -->
+    <section id="ch-layflat" class="spread spread-paper" aria-labelledby="t-layflat">
+      <div class="bleed" aria-hidden="true">02</div>
+      <div class="container">
+        <div class="ch-head">
+          <span class="ch-num">02</span>
+          <div>
+            <h2 id="t-layflat" class="ch-title">平摊角度模拟器</h2>
+            <p class="ch-sub" lang="en">Perfect Bound vs. Exposed Smyth-Sewn</p>
+          </div>
+        </div>
+        <div class="prose">
+          <p>无线胶装把散页直接铣背上胶，书脊像一块硬橡胶。<strong>每次翻开都在和热熔胶较劲，订口越深，靠里的字就被弯折吞得越多。</strong></p>
+          <p>裸脊锁线把纸折成书帖，再用麻线一帖帖连缀。拖动下面的翻开力度，再按一下松手测试，看看两本书离开手指后的反应。</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">书脊受力与吃字对比 <small>Force &amp; Springback Lab</small></div>
+          <div class="sliders">
+            <div class="slider">
+              <label for="lf-force">翻开力度 (Opening Force) <output id="lf-force-out">65%</output></label>
+              <input id="lf-force" type="range" min="10" max="100" step="1" value="65">
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:.5rem;margin-bottom:1rem">
+            <button type="button" class="btn" id="lf-p1">轻放桌面 25%</button>
+            <button type="button" class="btn" id="lf-p2">单手压开 65%</button>
+            <button type="button" class="btn" id="lf-p3">双手压平 100%</button>
+            <button type="button" class="btn primary" id="lf-release">松手测试</button>
+            <button type="button" class="btn" id="lf-save">收录平摊记录</button>
+          </div>
+
+          <div class="compare-grid">
+            <article class="compare-card">
+              <div class="compare-head">
+                <b>无线胶装 · 热熔胶脊</b>
+                <span class="badge-angle warn" id="lf-ang-p">118°</span>
+              </div>
+              <svg id="lf-svg-p" viewBox="0 0 340 165" role="img" aria-label="无线胶装剖面与订口弯折示意图"></svg>
+              <div class="gutter-sample" aria-label="无线胶装订口吃字模拟">
+                <div class="gutter-shadow" id="lf-shad-p" style="width:42px"></div>
+                <div class="gutter-col left" id="lf-txt-pl">热熔胶把书脊锁死<br>视线追到订口尽头<br>内侧字行被阴影吞没</div>
+                <div class="gutter-col right" id="lf-txt-pr">一松手书页就弹合<br>想摊平只能压断背胶<br>读久了虎口发酸发紧</div>
+              </div>
+              <p class="readout" id="lf-read-p">订口吞字深度中等，松手后会明显回弹。</p>
+            </article>
+
+            <article class="compare-card">
+              <div class="compare-head">
+                <b>裸脊锁线 · 麻线书帖</b>
+                <span class="badge-angle" id="lf-ang-s">180°</span>
+              </div>
+              <svg id="lf-svg-s" viewBox="0 0 340 165" role="img" aria-label="裸脊锁线剖面与平摊示意图"></svg>
+              <div class="gutter-sample" aria-label="裸脊锁线平摊阅读模拟">
+                <div class="gutter-shadow" id="lf-shad-s" style="width:8px"></div>
+                <div class="gutter-col left" id="lf-txt-sl">每一帖由麻线串联<br>书脊自然向内起拱<br>订口字行平直清晰</div>
+                <div class="gutter-col right" id="lf-txt-sr">松开双手依然稳稳摊平<br>案头临摹与做笔记自如<br>多年翻阅不易散页脱落</div>
+              </div>
+              <p class="readout" id="lf-read-s">书页几乎完全平贴桌面，松手零回弹。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Lab 2: Margin & Villard Canon Lab -->
+    <section id="ch-margins" class="spread spread-dark" aria-labelledby="t-margins">
+      <div class="bleed left" aria-hidden="true">03</div>
+      <div class="container">
+        <div class="ch-head">
+          <span class="ch-num">03</span>
+          <div>
+            <h2 id="t-margins" class="ch-title">版心与天头地脚比例仪</h2>
+            <p class="ch-sub" lang="en">Page Proportions &amp; Villard Canon</p>
+          </div>
+        </div>
+        <div class="prose">
+          <p>初学者总想把字排满整页纸，生怕浪费半寸纸钱。十三世纪的抄本匠人早就明白，<strong>外切口和地脚留白宽大，是为了给握书的两根拇指让出落脚处。</strong></p>
+          <p>打开维拉尔对角线网格，再点亮拇指握持层。把四个边白拖窄试试，看看文字什么时候撞上指腹。</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">双页摊开版心仪 <small>Inner : Head : Outer : Foot</small></div>
+          <div class="lab-grid">
+            <div>
+              <div class="canon-stage">
+                <svg id="mg-svg" viewBox="0 0 480 320" role="img" aria-label="双页版心与天头地脚留白比例图"></svg>
+              </div>
+              <div class="thumb-alert clear" id="mg-thumb-alert">拇指安全：外切口与地脚留白充足，手指没有遮挡正文。</div>
+              <p class="readout" id="mg-read"></p>
+            </div>
+
+            <div>
+              <div class="sliders">
+                <div class="slider"><label for="mg-in">订口内白 (Inner) <output id="mg-in-o">16 mm</output></label><input id="mg-in" type="range" min="8" max="36" step="1" value="16"></div>
+                <div class="slider"><label for="mg-top">天头上白 (Head) <output id="mg-top-o">24 mm</output></label><input id="mg-top" type="range" min="10" max="42" step="1" value="24"></div>
+                <div class="slider"><label for="mg-out">切口外白 (Outer) <output id="mg-out-o">32 mm</output></label><input id="mg-out" type="range" min="10" max="48" step="1" value="32"></div>
+                <div class="slider"><label for="mg-bot">地脚下白 (Foot) <output id="mg-bot-o">48 mm</output></label><input id="mg-bot" type="range" min="12" max="58" step="1" value="48"></div>
+              </div>
+
+              <div class="toggles">
+                <button type="button" class="tog" id="mg-tog-canon" aria-pressed="true"><i></i>维拉尔对角线</button>
+                <button type="button" class="tog" id="mg-tog-thumb" aria-pressed="true"><i></i>拇指握持层</button>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="btn gold" id="mg-preset-canon">经典 2:3:4:6</button>
+                <button type="button" class="btn" id="mg-preset-tight">拥挤廉价排法</button>
+                <button type="button" class="btn primary" id="mg-save">收录版心配方</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Paper GSM & Show-Through Lab -->
+    <section id="ch-paper" class="spread spread-paper" aria-labelledby="t-paper">
+      <div class="bleed" aria-hidden="true">04</div>
+      <div class="container">
+        <div class="ch-head">
+          <span class="ch-num">04</span>
+          <div>
+            <h2 id="t-paper" class="ch-title">纸张克重与透字实验</h2>
+            <p class="ch-sub" lang="en">Paper GSM, Opacity &amp; Grain</p>
+          </div>
+        </div>
+        <div class="prose">
+          <p>一平方米纸的重量叫作克重。字典纸薄到五十五克，背面字影若隐若现，却能让两千页塞进手掌。<strong>选纸永远在透字、手感与整本重量之间找平衡。</strong></p>
+          <p>滑动克重并切换逆光与丝缕方向。纸纤维顺着书脊排列时，书页轻轻一拨就顺畅翻过，逆着书脊就会死板回弹。</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">纸页透光与丝缕检测台 <small>GSM &amp; Show-Through</small></div>
+          <div class="paper-grid">
+            <div>
+              <div class="sheet-stage" id="pp-sheet" style="background:#F7F1E2">
+                <div class="sheet-back" id="pp-back" aria-hidden="true">
+                  <h3>背面印墨层 · REVERSE INK</h3>
+                  <p>当纸张克重降低或迎着台灯举起，背面的字块与插画墨迹便会穿过木浆纤维浮现出来，干扰正面阅读时的视线聚焦。</p>
+                  <p>120g 以上的涂布哑粉纸加入高比例矿物质填料，不透明度可接近九成八，适合满版摄影与植物图谱印刷。</p>
+                </div>
+                <div class="sheet-front">
+                  <h3>正面内文 · 纸张手感样本</h3>
+                  <p>在柔和的暖白纸面上，墨色与纸底的反差恰到好处，连续读完三十页眼睛也不容易刺痛发涩。</p>
+                  <p>轻轻捻起一角，你能立刻分辨出轻型纸蓬松的空气感，与铜版哑粉纸冰凉细密的涂层触感。</p>
+                </div>
+              </div>
+
+              <div class="sheet-meta-bar">
+                <div class="sheet-stat"><span>不透明度</span><strong id="pp-opacity">93%</strong></div>
+                <div class="sheet-stat"><span>百页厚度</span><strong id="pp-caliper">11.2 mm</strong></div>
+                <div class="sheet-stat"><span>常见用途</span><strong id="pp-use">文学精装</strong></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="sliders">
+                <div class="slider">
+                  <label for="pp-gsm">纸张克重 (GSM) <output id="pp-gsm-o">90 g/m²</output></label>
+                  <input id="pp-gsm" type="range" min="55" max="160" step="5" value="90">
+                </div>
+              </div>
+
+              <div class="btn-row" style="margin-top:.55rem">
+                <button type="button" class="btn" data-pp="55">55g 字典</button>
+                <button type="button" class="btn" data-pp="70">70g 轻型</button>
+                <button type="button" class="btn" data-pp="90">90g 胶版</button>
+                <button type="button" class="btn" data-pp="120">120g 哑粉</button>
+                <button type="button" class="btn" data-pp="160">160g 特种</button>
+              </div>
+
+              <div class="toggles">
+                <button type="button" class="tog" id="pp-tog-light" aria-pressed="false"><i></i>逆光举起</button>
+                <button type="button" class="tog" id="pp-tog-grain" aria-pressed="true"><i></i>顺丝缕排版</button>
+              </div>
+
+              <div class="grain-strip">
+                <div class="readout" id="pp-grain-read" style="margin:0">顺丝缕：纤维平行于书脊，翻页自然垂落不翘边。</div>
+                <svg id="pp-grain-svg" viewBox="0 0 320 68" role="img" aria-label="纸张丝缕方向与翻页弧度示意图"></svg>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="btn primary" id="pp-save">收录用纸方案</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Action Archive -->
+    <section id="ch-archive" class="spread spread-dark" aria-labelledby="t-archive">
+      <div class="bleed left" aria-hidden="true">05</div>
+      <div class="container">
+        <div class="ch-head">
+          <span class="ch-num">05</span>
+          <div>
+            <h2 id="t-archive" class="ch-title">装帧档案</h2>
+            <p class="ch-sub" lang="en">Bookbinder's Archive</p>
+          </div>
+        </div>
+        <div class="prose">
+          <p>工坊里盖下的印章、挑好的版心配方与用纸参数，都会留在这本电子台账里。<strong>所有记录只保存在你当前浏览器的本地存储中。</strong></p>
+        </div>
+
+        <div class="panel">
+          <ul class="arch-list" id="arch-list" aria-live="polite"></ul>
+          <div class="btn-row">
+            <button type="button" class="btn" id="arch-clear">清空档案</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Visual Atlas · ISSUE 14 · Code MIT · Content CC-BY-SA-4.0 · <a href="../">返回全刊门户</a></div>
+  </footer>
+
+  <script src="../shared/acoustic-audio.js" defer></script>
+  <script src="js/print-book-craft.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+{
+  "id": "patterns-nature",
+  "name": "算法与自然志",
+  "englishName": "Patterns & Generative Nature",
+  "tagline": "从向日葵黄金角、风力分形树、图灵反应扩散斑图到参数化仿生建筑，亲手运行自然界的极简生长算法。",
+  "codeLicense": "MIT",
+  "contentLicense": "CC-BY-SA-4.0",
+  "chapters": [
+    {
+      "id": "golden-angle-packing",
+      "number": "01",
+      "title": "替向日葵安排 300 颗种子",
+      "subtitle": "The Golden Angle Packing Game",
+      "summary": "微调发散角并实时计算三百颗种子的空间密铺效率，在 137.4° 至 137.6° 区间锁定 21×34 斐波那契双螺旋。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "D'Arcy Wentworth Thompson (1917): On Growth and Form",
+          "href": "https://www.cambridge.org/core/books/on-growth-and-form/847B5B8220A765653B2769B02E979B32",
+          "note": "生物形态数学研究的奠基原典，系统阐述叶序螺旋、力学平衡与自然几何"
+        },
+        {
+          "label": "Helmut Vogel (1979): A better way to construct the sunflower head",
+          "href": "https://doi.org/10.1016/0025-5564(79)90080-4",
+          "note": "提出极坐标向日葵种子排布模型 r = c√n, θ = n·137.508°"
+        }
+      ]
+    },
+    {
+      "id": "fractal-wind-lab",
+      "number": "02",
+      "title": "分形树风力生长台",
+      "subtitle": "Recursive Canopy & Wind Lab",
+      "summary": "通过分叉角、长度衰减比、递归深度与风力摆动四个参数，在冬日枯树、银杏与珊瑚之间实时演化分形结构。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "Benoit B. Mandelbrot (1982): The Fractal Geometry of Nature",
+          "href": "https://www.britannica.com/biography/Benoit-Mandelbrot",
+          "note": "确立自相似分形几何与豪斯多夫分形维数在树木、海岸线与血管形态中的核心地位"
+        }
+      ]
+    },
+    {
+      "id": "turing-reaction-diffusion",
+      "number": "03",
+      "title": "图灵斑图活体画布",
+      "subtitle": "Gray-Scott Reaction-Diffusion",
+      "summary": "运行实时 Gray-Scott 反应扩散方程，切换斑马条纹、猎豹斑点、脑纹珊瑚与迷宫纹，并支持触控手绘播撒试剂。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "Alan M. Turing (1952): The Chemical Basis of Morphogenesis",
+          "href": "https://royalsocietypublishing.org/doi/10.1098/rstb.1952.0012",
+          "note": "英国皇家学会哲学汇刊经典论文，首次用反应扩散方程解释生物体表斑图的自发涌现"
+        }
+      ]
+    },
+    {
+      "id": "bio-design-gallery",
+      "number": "04",
+      "title": "仿生与参数建筑馆",
+      "subtitle": "Bio-Design & Parametric Architecture",
+      "summary": "交互演示高迪悬链压缩拱、劳埃德松弛沃罗诺伊晶格与向日葵黄金螺旋定日镜场三组仿生结构。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "D'Arcy Wentworth Thompson (1917): On Growth and Form",
+          "href": "https://www.cambridge.org/core/books/on-growth-and-form/847B5B8220A765653B2769B02E979B32",
+          "note": "从肥皂泡最小曲面到骨骼小梁受力路径的结构力学洞见，启发现代参数化建筑"
+        }
+      ]
+    },
+    {
+      "id": "field-specimen-archive",
+      "number": "05",
+      "title": "自然档案",
+      "subtitle": "Field Specimen Archive",
+      "summary": "在浏览器本地保存你锁定的黄金角花盘、风力分形树配方与图灵斑图参数，随时回看。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "MDN Web Docs: Window.localStorage",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "note": "浏览器端键值持久化存储接口规范，用于本地记录标本参数"
+        }
+      ]
+    }
+  ]
+}

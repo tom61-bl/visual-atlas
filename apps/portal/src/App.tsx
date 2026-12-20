@@ -199,6 +199,9 @@ const SEASON_3_ISSUES: IssueVolume[] = [
     liveHref: "./space-architecture/",
     repoHref: "https://github.com/tom61-bl/visual-atlas/tree/main/apps/space-architecture",
   },
+];
+
+const SEASON_4_ISSUES: IssueVolume[] = [
   {
     num: "11",
     shortTag: "11 镜头",
@@ -229,6 +232,84 @@ const SEASON_3_ISSUES: IssueVolume[] = [
     liveHref: "./charts-lies/",
     repoHref: "https://github.com/tom61-bl/visual-atlas/tree/main/apps/charts-lies",
   },
+  {
+    num: "13",
+    shortTag: "13 器物",
+    title: "器物与人体志",
+    englishTitle: "Objects & Ergonomics",
+    accent: "#E05324",
+    hook: "总爱滴水的茶壶、单手够不到的顶部按钮，好设计顺着骨头和重力生长，把力气省在看不见的地方。",
+    labs: [
+      "别让水壶滴漏！：调节壶嘴倾角、嘴唇锋利度与握把重心，避开康达效应流挂完成干净倾倒",
+      "手机单手拇指热区图：从 4.0\" 拖到 6.9\" 并切换左右手，直看单手舒适区如何收缩",
+      "握把直径与省力杠杆：实时计算手腕扭矩，理解 OXO 宽握把通用设计背后的力学秘密",
+    ],
+    liveHref: "./objects-ergonomics/",
+    repoHref: "https://github.com/tom61-bl/visual-atlas/tree/main/apps/objects-ergonomics",
+  },
+  {
+    num: "14",
+    shortTag: "14 装帧",
+    title: "装帧与纸书志",
+    englishTitle: "Print & Book Craft",
+    accent: "#B8352A",
+    hook: "胶装书一松手就合上，裸脊锁线一摊就是 180 度；纸张克重与天头地脚里藏着五百年阅读人体工学。",
+    labs: [
+      "装帧工坊：为食谱、口袋诗集、植物图谱与地铁平装书挑选开本、纸重与装订工艺",
+      "平摊角度模拟器：拖动翻开力度，直观对照胶装书脊吃字与裸脊锁线的 180° 平摊",
+      "版心与天头地脚比例仪：叠印中世纪维拉尔网格，开启拇指握持层测试是否遮挡正文",
+    ],
+    liveHref: "./print-book-craft/",
+    repoHref: "https://github.com/tom61-bl/visual-atlas/tree/main/apps/print-book-craft",
+  },
+];
+
+const SEASON_5_ISSUES: IssueVolume[] = [
+  {
+    num: "15",
+    shortTag: "15 自然",
+    title: "算法与自然志",
+    englishTitle: "Patterns & Generative Nature",
+    accent: "#2E7A56",
+    hook: "向日葵盘的 137.5° 黄金角、斑马条纹的化学扩散，大自然从不用尺子画图，只用极简规则长出万物。",
+    labs: [
+      "替向日葵安排 300 颗种子：微调发散角到 137.5°，见证径向空隙瞬间锁入斐波那契双螺旋",
+      "分形树风力生长台：调节分叉角、衰减率与风力，实时长出冬日枯树、银杏与珊瑚结构",
+      "图灵斑图活体画布：Gray-Scott 反应扩散实时演算，手指涂抹即可播撒斑马纹与猎豹斑",
+    ],
+    liveHref: "./patterns-nature/",
+    repoHref: "https://github.com/tom61-bl/visual-atlas/tree/main/apps/patterns-nature",
+  },
+  {
+    num: "16",
+    shortTag: "16 丑学",
+    title: "丑学与反设计志",
+    englishTitle: "Ugly & Anti-Design",
+    accent: "#F02E24",
+    hook: "当整面地铁墙都是克制的莫兰迪极简风，高饱和硬描边的街头海报反而在 0.5 秒内接管了你的视线。",
+    labs: [
+      "注意力抢夺战：在八张莫兰迪极简海报中调节撞色、描边与倾角，跑出你的 0.5 秒突围分",
+      "优雅 → 椰树风反叛滑块：同一瓶饮料海报从极简留白一路变形到高密度街头硬描边",
+      "真粗野 vs 瞎胡闹对比台：开启信息动线透视，看清顶级粗野主义背后的铁律阅读层级",
+    ],
+    liveHref: "./ugly-anti-design/",
+    repoHref: "https://github.com/tom61-bl/visual-atlas/tree/main/apps/ugly-anti-design",
+  },
+  {
+    num: "17",
+    shortTag: "17 通感",
+    title: "通感与声音志",
+    englishTitle: "Synesthesia & Visual Rhythm",
+    accent: "#D44530",
+    hook: "锐角像小提琴拨弦一样扎手，圆弧像大提琴低音一样绵长；视觉走到尽头，声音和节奏接过了指挥棒。",
+    labs: [
+      "Bouba / Kiki 跨感官盲测：六轮真实乐器原声配对抽象几何，测出你的全球心理语言学重合率",
+      "康定斯基视听画布：在画纸上落点三角、方框与圆环，点击「聆听这张画」让扫描线演奏原声乐器",
+      "排版节拍器：拖动字距与段距并试听节拍，用耳朵直接听见排版拥挤与呼吸感的区别",
+    ],
+    liveHref: "./synesthesia-rhythm/",
+    repoHref: "https://github.com/tom61-bl/visual-atlas/tree/main/apps/synesthesia-rhythm",
+  },
 ];
 
 const ALL_ISSUES: IssueVolume[] = [
@@ -236,6 +317,8 @@ const ALL_ISSUES: IssueVolume[] = [
   ...SEASON_1_ISSUES,
   ...SEASON_2_ISSUES,
   ...SEASON_3_ISSUES,
+  ...SEASON_4_ISSUES,
+  ...SEASON_5_ISSUES,
 ];
 
 const HUE_SPECIMENS = [
@@ -442,6 +525,11 @@ export default function App() {
           "space-architecture": "./space-architecture/",
           "frame-cinema": "./frame-cinema/",
           "charts-lies": "./charts-lies/",
+          "objects-ergonomics": "./objects-ergonomics/",
+          "print-book-craft": "./print-book-craft/",
+          "patterns-nature": "./patterns-nature/",
+          "ugly-anti-design": "./ugly-anti-design/",
+          "synesthesia-rhythm": "./synesthesia-rhythm/",
         }}
       />
 
@@ -454,19 +542,19 @@ export default function App() {
           <div className="zine-inner hero-spread-grid">
             <div>
               <p className="portal-kicker">
-                INDEPENDENT VISUAL MONOGRAPH · 00 宣言 · S1 01–04 · S2 05–07 · S3 08–12
+                COMPLETE 18-VOLUME ARCHIVE · 00 宣言 · S1–S5 (01–17)
               </p>
-              <h1 className="portal-headline">把审美直觉拆成亲手可测的光学、秩序与感官</h1>
+              <h1 className="portal-headline">把审美直觉拆成亲手可测的光学、器物与通感</h1>
               <p className="portal-lead">
-                从卷首《美的宣言》出发，第一季（01–04）拆解字、色、光、品牌，第二季（05–07）贯通秩序、风土与符号，第三季（08–12）上线动效物理、材质肌理、空间建筑、镜头画幅与图表测谎，内置真实原声采样与可玩实验。
+                从 00 《美的宣言》出发，历时五季完整收官十八卷：涵盖字、色、光、品牌、秩序、风土、符号、动效、材质、空间、镜头、图表、器物、装帧、自然算法、丑学反设计与通感声音，内置 14 组真实原声采样与零依赖数学引擎。
               </p>
 
               <div className="portal-cta-row">
                 <a href={MANIFESTO_ISSUE.liveHref} className="portal-btn-primary">
                   先读 00 《美的宣言》
                 </a>
-                <a href="#season-3" className="portal-btn-secondary">
-                  直达第三季 08–12 新刊
+                <a href="#season-5" className="portal-btn-secondary">
+                  直达终章 15–17 卷
                 </a>
                 <a href="#proof-bench" className="portal-btn-secondary">
                   3 秒实时实验台
@@ -481,7 +569,7 @@ export default function App() {
                 </a>
               </div>
 
-              <div className="portal-quick-strip" aria-label="直达全十三卷在线特辑">
+              <div className="portal-quick-strip" aria-label="直达全十八卷在线特辑">
                 {ALL_ISSUES.map((issue) => {
                   const isExternal = issue.liveHref.startsWith("http");
                   return (
@@ -502,14 +590,14 @@ export default function App() {
 
             <figure className="specimen-polaroid" style={{ margin: 0 }}>
               <div className="specimen-plate">
-                <span className="specimen-plate-stamp">SEASON 1 + 2 + 3 / 00—12</span>
+                <span className="specimen-plate-stamp">COMPLETE EDITION / 00—17 (18 VOLUMES)</span>
                 <p className="specimen-plate-quote">无用而用，为之大用。</p>
                 <span className="specimen-plate-sub">
-                  OKLCH · SQUIRCLE · SPRING · PBR · SPACE · CINEMA · LIE FACTOR
+                  OPTICS · GRID · SPRING · PBR · ERGONOMICS · TURING · SYNESTHESIA
                 </span>
               </div>
               <figcaption className="specimen-caption">
-                <span>全十三卷互动特辑 · 真原声采样 + 零依赖引擎</span>
+                <span>全十八卷完整典藏 · 14 组真原声 + 零依赖引擎</span>
                 <span className="specimen-caption-hand">编辑批注：别背口诀，动手拉滑块</span>
               </figcaption>
             </figure>
@@ -855,26 +943,26 @@ export default function App() {
           </div>
         </section>
 
-        {/* Spread 3: Warm Paper Thirteen-Volume Curatorial Monograph Index (00 + S1 + S2 + S3) */}
+        {/* Spread 3: Warm Paper Eighteen-Volume Curatorial Monograph Library (00 + S1–S5) */}
         <section
           id="issues"
           className="zine-spread zine-spread--paper"
-          aria-label="Visual Atlas 全十三卷特辑总录"
+          aria-label="Visual Atlas 全十八卷特辑总录"
         >
           <span className="zine-bleed-word" aria-hidden="true">
-            00—12
+            00—17
           </span>
           <div className="zine-inner">
             <div className="spread-head">
               <div>
-                <p className="section-eyebrow">CURATORIAL INDEX · THIRTEEN INTERACTIVE VOLUMES</p>
-                <h2 className="section-title">全十三卷特辑总录</h2>
+                <p className="section-eyebrow">CURATORIAL LIBRARY · EIGHTEEN INTERACTIVE VOLUMES</p>
+                <h2 className="section-title">全十八卷特辑总录</h2>
                 <p className="section-sub">
-                  卷首 00 定调审美原点，第一季（01–04）拆解视觉工程，第二季（05–07）贯通秩序、风土与符号，第三季（08–12）直击动效、材质、空间、镜头与图表。
+                  从卷首宣言到五季完整收官：视觉工程、跨文明秩序、物理感官、媒介器物与自然通感一脉贯通。
                 </p>
               </div>
               <div className="zine-marginalia">
-                <span>推荐阅读路径：00 → S1 → S2 → S3</span>
+                <span>全集路径：00 → S1 → S2 → S3 → S4 → S5</span>
               </div>
             </div>
 
@@ -1021,14 +1109,114 @@ export default function App() {
             <div id="season-3" className="season-block">
               <div className="season-header">
                 <div className="season-header-left">
-                  <span className="season-badge season-badge--s3">SEASON 3 · 08–12 · NEW</span>
-                  <h3 className="season-title">第三季 · 动效、材质、空间、镜头与图表五卷</h3>
+                  <span className="season-badge season-badge--s3">SEASON 3 · 08–10</span>
+                  <h3 className="season-title">第三季 · 物理感官三卷（动效、材质、空间）</h3>
                 </div>
-                <p className="season-dek">引入真实原声采样与高可玩性盲测游戏，把体感、空间与数据拆到像素级</p>
+                <p className="season-dek">引入真实原声采样与物理盲测，拆解弹簧阻尼、微表面触感与建筑空间情绪</p>
+              </div>
+
+              <div className="editorial-issue-list editorial-issue-list--s2">
+                {SEASON_3_ISSUES.map((issue) => (
+                  <article
+                    key={issue.num}
+                    className="editorial-issue-entry"
+                    style={{ borderTopColor: issue.accent }}
+                  >
+                    <div>
+                      <div className="issue-top">
+                        <span className="issue-num-badge" style={{ color: issue.accent }}>
+                          ISSUE {issue.num} · {issue.shortTag}
+                        </span>
+                        <span className="issue-en">{issue.englishTitle}</span>
+                      </div>
+                      <h3 className="issue-title">{issue.title}</h3>
+                      <p className="issue-hook">{issue.hook}</p>
+                      <ul className="issue-labs">
+                        {issue.labs.map((lab) => (
+                          <li key={lab}>{lab}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="issue-actions">
+                      <a href={issue.liveHref} className="issue-link-live">
+                        阅读本卷特辑
+                      </a>
+                      <a
+                        href={issue.repoHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="issue-link-repo"
+                      >
+                        查看源码目录
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div id="season-4" className="season-block">
+              <div className="season-header">
+                <div className="season-header-left">
+                  <span className="season-badge season-badge--s4">SEASON 4 · 11–14</span>
+                  <h3 className="season-title">第四季 · 媒介与器物四卷（镜头、图表、器物、装帧）</h3>
+                </div>
+                <p className="season-dek">从取景框焦段与图表防骗，到手持器物人体工学与五百年纸书装帧工艺</p>
               </div>
 
               <div className="editorial-issue-list">
-                {SEASON_3_ISSUES.map((issue) => (
+                {SEASON_4_ISSUES.map((issue) => (
+                  <article
+                    key={issue.num}
+                    className="editorial-issue-entry"
+                    style={{ borderTopColor: issue.accent }}
+                  >
+                    <div>
+                      <div className="issue-top">
+                        <span className="issue-num-badge" style={{ color: issue.accent }}>
+                          ISSUE {issue.num} · {issue.shortTag}
+                        </span>
+                        <span className="issue-en">{issue.englishTitle}</span>
+                      </div>
+                      <h3 className="issue-title">{issue.title}</h3>
+                      <p className="issue-hook">{issue.hook}</p>
+                      <ul className="issue-labs">
+                        {issue.labs.map((lab) => (
+                          <li key={lab}>{lab}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="issue-actions">
+                      <a href={issue.liveHref} className="issue-link-live">
+                        阅读本卷特辑
+                      </a>
+                      <a
+                        href={issue.repoHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="issue-link-repo"
+                      >
+                        查看源码目录
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div id="season-5" className="season-block">
+              <div className="season-header">
+                <div className="season-header-left">
+                  <span className="season-badge season-badge--s5">SEASON 5 · 15–17 · FINALE</span>
+                  <h3 className="season-title">第五季 · 自然、反叛与通感终章（自然、丑学、通感）</h3>
+                </div>
+                <p className="season-dek">斐波那契与图灵斑图、粗野反叛美学，以及串联视觉与声音宇宙的通感终章</p>
+              </div>
+
+              <div className="editorial-issue-list editorial-issue-list--s2">
+                {SEASON_5_ISSUES.map((issue) => (
                   <article
                     key={issue.num}
                     className="editorial-issue-entry"
@@ -1102,29 +1290,26 @@ export default function App() {
               <div className="arch-column">
                 <div className="arch-pkg">@visual-atlas/design-system</div>
                 <p className="arch-desc">
-                  跨卷共享编辑部组件与设计令牌：包含全十三卷统一导航栏（00–12）、实时无障碍对比度徽章、双栏对照实验台与可追溯文献面板。
+                  跨卷共享编辑部组件与设计令牌：包含全十八卷统一导航栏（00–17）、14 组真原声采样套件、实时无障碍对比度徽章与可追溯文献面板。
                 </p>
               </div>
             </div>
 
-            <div className="vote-banner" aria-label="第四季特辑投票">
+            <div className="sonora-bridge" aria-label="姊妹宇宙 SONORA ZINE">
               <div>
-                <h3 style={{ margin: 0, fontFamily: "var(--va-font-display)", fontSize: "1.45rem" }}>
-                  第四季你想拆解什么？参与 Season 4 选题投票
-                </h3>
-                <div className="vote-candidates">
-                  <span className="vote-pill">13 声音与节奏 · Sound &amp; Rhythm</span>
-                  <span className="vote-pill">14 界面隐喻史 · UI Metaphor History</span>
-                  <span className="vote-pill">15 包装与器物 · Packaging &amp; Objects</span>
-                </div>
+                <p className="sonora-bridge-kicker">SISTER UNIVERSE · CROSS-SENSORY ARCHIVE</p>
+                <h3 className="sonora-bridge-title">逛完 18 卷视觉图谱？继续步入姊妹刊《SONORA ZINE · 声色志》</h3>
+                <p className="sonora-bridge-desc">
+                  从 Issue 17 《通感与声音志》延伸出发，在 SONORA ZINE 里用同样的互动实验方式拆解和声、音色、律动与声景建筑。
+                </p>
               </div>
               <a
-                href="https://github.com/tom61-bl/visual-atlas/issues/new?template=vote-next-issue.yml"
+                href="https://tom61-bl.github.io/sonora-zine/"
                 target="_blank"
                 rel="noreferrer"
                 className="portal-btn-primary"
               >
-                前往 GitHub 投票提名
+                前往 SONORA ZINE 声色志 →
               </a>
             </div>
           </div>
@@ -1202,7 +1387,7 @@ export default function App() {
       </main>
 
       <SourcePanel
-        chapter="Visual Atlas 全十三卷美学、光学、秩序与感官基准"
+        chapter="Visual Atlas 全十八卷美学、光学、器物、自然与通感基准"
         updated="2026-12-19"
         sources={[
           {

@@ -12,7 +12,12 @@ export type AtlasId =
   | "material-tactility"
   | "space-architecture"
   | "frame-cinema"
-  | "charts-lies";
+  | "charts-lies"
+  | "objects-ergonomics"
+  | "print-book-craft"
+  | "patterns-nature"
+  | "ugly-anti-design"
+  | "synesthesia-rhythm";
 
 export interface AtlasShellHeaderProps {
   current: AtlasId;
@@ -91,6 +96,31 @@ const DEFAULT_LINKS: Record<AtlasId, { label: string; shortLabel: string; href: 
     shortLabel: "12 图表",
     href: "https://tom61-bl.github.io/visual-atlas/charts-lies/",
   },
+  "objects-ergonomics": {
+    label: "13 器物",
+    shortLabel: "13 器物",
+    href: "https://tom61-bl.github.io/visual-atlas/objects-ergonomics/",
+  },
+  "print-book-craft": {
+    label: "14 装帧",
+    shortLabel: "14 装帧",
+    href: "https://tom61-bl.github.io/visual-atlas/print-book-craft/",
+  },
+  "patterns-nature": {
+    label: "15 自然",
+    shortLabel: "15 自然",
+    href: "https://tom61-bl.github.io/visual-atlas/patterns-nature/",
+  },
+  "ugly-anti-design": {
+    label: "16 丑学",
+    shortLabel: "16 丑学",
+    href: "https://tom61-bl.github.io/visual-atlas/ugly-anti-design/",
+  },
+  "synesthesia-rhythm": {
+    label: "17 通感",
+    shortLabel: "17 通感",
+    href: "https://tom61-bl.github.io/visual-atlas/synesthesia-rhythm/",
+  },
 };
 
 const ISSUE_ORDER: AtlasId[] = [
@@ -107,6 +137,11 @@ const ISSUE_ORDER: AtlasId[] = [
   "space-architecture",
   "frame-cinema",
   "charts-lies",
+  "objects-ergonomics",
+  "print-book-craft",
+  "patterns-nature",
+  "ugly-anti-design",
+  "synesthesia-rhythm",
 ];
 
 export function AtlasShellHeader({

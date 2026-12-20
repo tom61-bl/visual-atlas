@@ -1,0 +1,90 @@
+{
+  "id": "synesthesia-rhythm",
+  "name": "通感与声音志",
+  "englishName": "Synesthesia & Visual Rhythm",
+  "tagline": "Visual Atlas 十八卷终章：从 Bouba/Kiki 跨感官盲测、康定斯基视听画布到排版节拍器，推开姐妹刊《声色志》的大门。",
+  "codeLicense": "MIT",
+  "contentLicense": "CC-BY-SA-4.0",
+  "chapters": [
+    {
+      "id": "bouba-kiki-lab",
+      "number": "01",
+      "title": "Bouba / Kiki 跨感官盲测实验室",
+      "subtitle": "Cross-Modal Blind Test",
+      "summary": "六轮真实原声乐器盲测，检验听觉包络与视觉曲率之间的跨文化通感重合率。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "Wolfgang Köhler (1929): Gestalt Psychology",
+          "href": "https://www.britannica.com/biography/Wolfgang-Kohler",
+          "note": "格式塔心理学创始人苛勒在特内里费岛首次提出语音与圆锐图形联结实验"
+        },
+        {
+          "label": "V. S. Ramachandran & E. M. Hubbard (2001): Synaesthesia: A Window Into Perception, Thought and Language",
+          "href": "https://www.ingentaconnect.com/content/imp/jcs/2001/00000008/00000012/1244",
+          "note": "确立 Bouba/Kiki 命名并论证跨感官皮层映射与语言演化的神经基础"
+        }
+      ]
+    },
+    {
+      "id": "kandinsky-canvas",
+      "number": "02",
+      "title": "康定斯基视听画布",
+      "subtitle": "Kandinsky Audio-Visual Canvas",
+      "summary": "在十六拍画布上自由摆放三角、方块、圆环与圆点，让扫描线实时演奏真实乐器总谱。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "Wassily Kandinsky (1926): Point and Line to Plane (Punkt und Linie zu Fläche)",
+          "href": "https://www.guggenheim.org/artwork/artist/wassily-kandinsky",
+          "note": "包豪斯第 9 号丛书，系统论述几何基本形、色彩张力与音乐音色的通感对应"
+        }
+      ]
+    },
+    {
+      "id": "typography-metronome",
+      "number": "03",
+      "title": "排版节拍器",
+      "subtitle": "Typography Metronome",
+      "summary": "实时调节字距与段落呼吸空间，用真实木击与钢琴原声听见拥挤与留白的节奏差异。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "Robert Bringhurst (1992): The Elements of Typographic Style",
+          "href": "https://www.britannica.com/topic/typography",
+          "note": "现代排印美学经典，强调字距、行距与留白构成类似音乐节拍的阅读韵律"
+        }
+      ]
+    },
+    {
+      "id": "sonora-zine-bridge",
+      "number": "04",
+      "title": "从看见到听见",
+      "subtitle": "Finale Bridge · Visual Atlas × SONORA ZINE",
+      "summary": "Visual Atlas 全十八卷收官桥梁，引导读者步入姐妹交互刊《声色志》SONORA ZINE。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "SONORA ZINE 《声色志》",
+          "href": "https://tom61-bl.github.io/sonora-zine/",
+          "note": "Visual Atlas 姐妹项目，聚焦声学泛音、律制结构与交互式听觉叙事"
+        }
+      ]
+    },
+    {
+      "id": "rhythm-archive",
+      "number": "05",
+      "title": "声律档案",
+      "subtitle": "Synesthesia Archive",
+      "summary": "在浏览器本地记录盲测重合率、画布总谱与排版节拍参数，随时回看与清空。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "MDN Web Docs: Window.localStorage",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "note": "浏览器端本地键值持久化接口，用于留存本卷交互实验记录"
+        }
+      ]
+    }
+  ]
+}

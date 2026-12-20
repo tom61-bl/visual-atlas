@@ -1,7 +1,7 @@
 /* Visual Atlas — Shared Real Acoustic Audio Kit (Zero Oscillator) */
 (function () {
   "use strict";
-  var KEYS = ["wood-tap","ceramic-clink","metal-ping","paper-rustle","shutter-click","room-dry","room-hall"];
+  var KEYS = ["wood-tap","ceramic-clink","metal-ping","paper-rustle","shutter-click","room-dry","room-hall","piano-c4","piano-e4","piano-g4","cello-c3","marimba-c5","violin-pizz","water-pour"];
   var STORE = "va_acoustic_muted_v1", base = "../shared/audio/";
   if (document.currentScript && document.currentScript.src) {
     try { base = new URL("./audio/", document.currentScript.src).href; } catch (_) {}

@@ -734,6 +734,50 @@ body {
   color: #f8faff;
 }
 
+.season-badge--s4 {
+  background: #236b54;
+  color: #f4fbf8;
+}
+
+.season-badge--s5 {
+  background: #8c3024;
+  color: #fff8f3;
+}
+
+.sonora-bridge {
+  margin-top: 2.25rem;
+  padding: 1.5rem 1.65rem;
+  border: 1px solid rgba(240, 236, 226, 0.24);
+  background: linear-gradient(135deg, rgba(212, 69, 48, 0.14), rgba(38, 76, 120, 0.16));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.sonora-bridge-kicker {
+  font-family: var(--va-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #e9c987;
+  margin: 0 0 0.35rem;
+}
+
+.sonora-bridge-title {
+  margin: 0;
+  font-family: var(--va-font-display);
+  font-size: 1.45rem;
+  color: #f5f1e8;
+}
+
+.sonora-bridge-desc {
+  margin: 0.4rem 0 0;
+  font-size: 0.88rem;
+  color: #cfd4dc;
+  max-width: 56ch;
+}
+
 .season-title {
   margin: 0;
   font-family: var(--va-font-display);

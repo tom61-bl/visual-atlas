@@ -1,0 +1,90 @@
+{
+  "id": "print-book-craft",
+  "name": "装帧与纸书志",
+  "englishName": "Print & Book Craft",
+  "tagline": "从装帧工坊、平摊角度、中世纪版心网格到纸张克重与透字，用双手重新量度一本纸书的物理分寸。",
+  "codeLicense": "MIT",
+  "contentLicense": "CC-BY-SA-4.0",
+  "chapters": [
+    {
+      "id": "binding-workshop",
+      "number": "01",
+      "title": "装帧工坊",
+      "subtitle": "The Bookbinder's Bench",
+      "summary": "为四份真实手稿挑选开本、纸张克重与装帧工艺，在实时剖面图里权衡平摊角度、书脊厚度与手感重量，通关赢取首席装帧师印章。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "Jan Tschichold (1991): The Form of the Book: Essays on the Morality of Good Design",
+          "href": "https://www.worldcat.org/title/form-of-the-book-essays-on-the-morality-of-good-design/oclc/23254109",
+          "note": "扬·奇肖尔德关于书籍开本、书脊结构、装帧耐久性与良好阅读手感的经典论述"
+        }
+      ]
+    },
+    {
+      "id": "lay-flat-simulator",
+      "number": "02",
+      "title": "平摊角度模拟器",
+      "subtitle": "Perfect Bound vs. Exposed Smyth-Sewn",
+      "summary": "拖动翻开力度并测试松手回弹，实时对比无线胶装吃字起拱与裸脊锁线一百八十度平摊的书脊力学差异。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "Robert Bringhurst (2004): The Elements of Typographic Style",
+          "href": "https://www.worldcat.org/title/elements-of-typographic-style/oclc/55511092",
+          "note": "关于书籍装订形态、订口弯曲对行文可读性及视线连续性影响的经典排印学原典"
+        }
+      ]
+    },
+    {
+      "id": "margin-canon-lab",
+      "number": "03",
+      "title": "版心与天头地脚比例仪",
+      "subtitle": "Page Proportions & Villard Canon",
+      "summary": "自由调节订口、切口、天头与地脚留白，叠加维拉尔中世纪对角线网格与拇指握持遮挡层，检验留白如何为双手让路。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "Villard de Honnecourt (c. 1230): Portfolio Canon of Page Construction",
+          "href": "https://www.britannica.com/biography/Villard-de-Honnecourt",
+          "note": "十三世纪建筑师维拉尔·德·奥内库尔的手稿几何分割法，奠定西方古典 2:3:4:6 版心留白比例"
+        },
+        {
+          "label": "Jan Tschichold (1991): The Form of the Book — Non-Arbitrary Proportions of Page and Type Area",
+          "href": "https://www.worldcat.org/title/form-of-the-book-essays-on-the-morality-of-good-design/oclc/23254109",
+          "note": "奇肖尔德对中世纪抄本对角线构图与拇指留白人体工学的复原研究"
+        }
+      ]
+    },
+    {
+      "id": "paper-gsm-lab",
+      "number": "04",
+      "title": "纸张克重与透字实验",
+      "subtitle": "Paper GSM, Opacity & Grain",
+      "summary": "切换克重、纸色、逆光角度与纸张丝缕方向，直观看见纸张厚度、背面透字程度与翻页挺度之间的取舍。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "Robert Bringhurst (2004): The Elements of Typographic Style — Choosing & Combining Paper and Ink",
+          "href": "https://www.worldcat.org/title/elements-of-typographic-style/oclc/55511092",
+          "note": "关于纸张克重、松厚度、丝缕顺逆与印墨渗透对长篇阅读舒适度影响的实务原则"
+        }
+      ]
+    },
+    {
+      "id": "craft-archive",
+      "number": "05",
+      "title": "装帧档案",
+      "subtitle": "Bookbinder's Archive",
+      "summary": "通过浏览器本地存储保存你在工坊赢取的印章、平摊测试记录、版心留白配方与用纸参数，随时复盘。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "MDN Web Docs: Window.localStorage",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "note": "浏览器端本地键值持久化规范，用于离线留存个人装帧参数与工坊成绩"
+        }
+      ]
+    }
+  ]
+}

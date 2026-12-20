@@ -26,9 +26,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - name: Assemble Portal + Shared Audio + Static Editions (00, 05-12)
+      - name: Assemble Portal + Shared Audio + All Static Editions (00, 05-17)
         run: |
-          for dir in shared manifesto order-rupture east-west signs-metaphors motion-physics material-tactility space-architecture frame-cinema charts-lies; do
+          for dir in shared manifesto order-rupture east-west signs-metaphors motion-physics material-tactility space-architecture frame-cinema charts-lies objects-ergonomics print-book-craft patterns-nature ugly-anti-design synesthesia-rhythm; do
             mkdir -p "apps/portal/dist/$dir"
             cp -r "apps/$dir/"* "apps/portal/dist/$dir/"
           done

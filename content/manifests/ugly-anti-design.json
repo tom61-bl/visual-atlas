@@ -1,0 +1,90 @@
+{
+  "id": "ugly-anti-design",
+  "name": "丑学与反设计志",
+  "englishName": "Ugly & Anti-Design",
+  "tagline": "当礼貌的极简沦为背景噪音，用注意力突围战、椰树风滑块与真粗野透视台，重新拆解丑的视觉效率。",
+  "codeLicense": "MIT",
+  "contentLicense": "CC-BY-SA-4.0",
+  "chapters": [
+    {
+      "id": "salience-battle",
+      "number": "01",
+      "title": "注意力抢夺战",
+      "subtitle": "The 0.5-Second Salience Battle",
+      "summary": "在贴满八张莫兰迪极简海报的地铁墙上调校你的第九张海报，实测零点五秒内谁能先抓住人眼。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "Robert Venturi, Denise Scott Brown & Steven Izenour (1972): Learning from Las Vegas",
+          "href": "https://mitpress.mit.edu/9780262720069/learning-from-las-vegas/",
+          "note": "分析拉斯维加斯公路商业招牌如何在高速移动与视觉拥挤中靠尺度与符号赢得瞬间识别"
+        }
+      ]
+    },
+    {
+      "id": "coconut-rebellion-lab",
+      "number": "02",
+      "title": "优雅到椰树风反叛滑块",
+      "subtitle": "From Minimalism to Street Billboard",
+      "summary": "拖动滑块将同一张饮品海报从极简画廊渐变到孔版印刷与街头高密度招牌，实时拆解被打破的设计法则。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "Robert Venturi, Denise Scott Brown & Steven Izenour (1972): Learning from Las Vegas",
+          "href": "https://mitpress.mit.edu/9780262720069/learning-from-las-vegas/",
+          "note": "提出鸭子与装饰棚屋之辨，重新评估通俗商业视觉直给信息的功能价值"
+        }
+      ]
+    },
+    {
+      "id": "brutalism-vs-chaos",
+      "number": "03",
+      "title": "真粗野与瞎胡闹对比台",
+      "subtitle": "True Brutalism vs. Chaotic Ugly",
+      "summary": "并排对比剥离装饰却层级铁硬的粗野网页与毫无秩序的混乱排版，一键开启信息动线透视。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "Reyner Banham (1966): The New Brutalism: Ethic or Aesthetic?",
+          "href": "https://archive.org/details/newbrutalismethi0000banh",
+          "note": "确立新粗野主义的三大判准，即清晰可辨的形象、坦率呈现的结构与本色裸露的材料"
+        }
+      ]
+    },
+    {
+      "id": "anti-design-cases",
+      "number": "04",
+      "title": "反设计经典档案",
+      "subtitle": "Anti-Design Case Archive",
+      "summary": "近距离检视 Craigslist、彭博终端、Ray Gun 杂志与拉斯维加斯招牌四份刻意违背好品味的样本。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "David Carson & Lewis Blackwell (1995): The End of Print: The Grafik Design of David Carson",
+          "href": "https://archive.org/details/endofprintgrafik00blac",
+          "note": "收录 Ray Gun 杂志时期的反网格实验，提出永远不要把易读性与沟通混为一谈"
+        },
+        {
+          "label": "Reyner Banham (1966): The New Brutalism: Ethic or Aesthetic?",
+          "href": "https://archive.org/details/newbrutalismethi0000banh",
+          "note": "讨论粗野主义伦理与诚实材料观在战后现代视觉文化中的延续"
+        }
+      ]
+    },
+    {
+      "id": "rebellion-archive",
+      "number": "05",
+      "title": "反叛档案",
+      "subtitle": "Action Archive",
+      "summary": "在浏览器本地记录你的视觉突围战绩、反叛滑块配方与粗野透视笔记，随时回看对照。",
+      "updatedAt": "2026-12-20",
+      "sources": [
+        {
+          "label": "MDN Web Docs: Window.localStorage",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "note": "浏览器端本地键值存储规范，用于保存个人实验参数与视觉测试记录"
+        }
+      ]
+    }
+  ]
+}

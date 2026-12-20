@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>17 通感与声音志 · Synesthesia &amp; Visual Rhythm | Visual Atlas</title>
+  <meta name="description" content="Visual Atlas 第十七卷终章：Bouba/Kiki 跨感官盲测、康定斯基视听画布、排版节拍器、通往《声色志》的声画桥梁与本地声律档案。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500;600&family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/synesthesia-rhythm.css">
+</head>
+<body>
+  <svg class="paper-grain" aria-hidden="true" focusable="false">
+    <filter id="zine-paper-noise"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#zine-paper-noise)"/>
+  </svg>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <header class="va-shell-header">
+    <div class="va-shell-inner">
+      <a class="va-shell-brand" href="../">Visual Atlas</a>
+      <nav class="va-shell-nav" aria-label="全刊分卷切换">
+        <a class="va-shell-link" href="../manifesto/">00 宣言</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/font-magazine-v1/">01 字</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/color-atlas/">02 色</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/light-shadow/">03 光</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="https://tom61-bl.github.io/brand-aesthetics-deconstruction/">04 品牌</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../order-rupture/">05 秩序</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../east-west/">06 风土</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../signs-metaphors/">07 符号</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../motion-physics/">08 动效</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../material-tactility/">09 材质</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../space-architecture/">10 空间</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../frame-cinema/">11 镜头</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../charts-lies/">12 图表</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../objects-ergonomics/">13 器物</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../print-book-craft/">14 印艺</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../patterns-nature/">15 自然</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link" href="../ugly-anti-design/">16 丑学</a>
+        <span class="va-shell-sep" aria-hidden="true">·</span>
+        <a class="va-shell-link is-active" href="./" aria-current="page">17 通感</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="spread spread-paper" aria-labelledby="hero-title">
+      <div class="bleed" aria-hidden="true">17</div>
+      <div class="container hero-grid">
+        <div>
+          <div class="seal-row">
+            <span class="seal" aria-label="通感声律">通感<br>声律</span>
+            <p class="mono-meta">ISSUE 17 · Visual Atlas 十八卷终章</p>
+          </div>
+          <h1 id="hero-title" class="hero-title">通感与声音志</h1>
+          <p class="hero-en" lang="en">Synesthesia &amp; Visual Rhythm</p>
+          <p class="hero-thesis">当你看见锐角，耳朵其实已经听见了高音。</p>
+          <div class="prose">
+            <p>眼睛读了十七卷形状、色彩与留白，这一卷把耳朵请进画框里。<strong>视觉节奏与声波振动共用同一套神经节拍。</strong></p>
+          </div>
+          <p class="note"><svg viewBox="0 0 56 26" aria-hidden="true"><path d="M 3 19 C 16 4, 34 4, 49 13 M 41 6 L 50 13 L 40 19" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>编者手记 打开音量，让画面发声。</span></p>
+          <nav class="chapter-jump" aria-label="本卷目录">
+            <a href="#ch-bouba">01 Bouba/Kiki 盲测</a>
+            <a href="#ch-kandinsky">02 康定斯基画布</a>
+            <a href="#ch-metro">03 排版节拍器</a>
+            <a href="#ch-sonora">04 声色志入口</a>
+            <a href="#ch-archive">05 声律档案</a>
+          </nav>
+        </div>
+        <figure class="hero-plate">
+          <svg viewBox="0 0 420 300" role="img" aria-label="五线谱、弦波与康定斯基三角、圆环、方块构成的声画共鸣图">
+            <rect width="420" height="300" fill="#F5F2EA"/>
+            <g stroke="#141318" stroke-opacity=".14" stroke-width="1">
+              <line x1="20" y1="88" x2="400" y2="88"/>
+              <line x1="20" y1="112" x2="400" y2="112"/>
+              <line x1="20" y1="136" x2="400" y2="136"/>
+              <line x1="20" y1="160" x2="400" y2="160"/>
+              <line x1="20" y1="184" x2="400" y2="184"/>
+            </g>
+            <path d="M20 148 C65 76 105 218 156 144 C205 74 248 214 300 136 C336 86 368 172 400 140" fill="none" stroke="#264C78" stroke-width="2.6"/>
+            <path d="M20 158 C78 120 120 186 178 134 C236 82 284 196 342 146 C366 126 384 148 400 144" fill="none" stroke="#C79A4B" stroke-width="1.6" stroke-dasharray="5 5"/>
+            <circle cx="116" cy="146" r="46" fill="none" stroke="#264C78" stroke-width="10" opacity=".88"/>
+            <circle cx="116" cy="146" r="16" fill="#264C78" opacity=".18"/>
+            <rect x="194" y="108" width="66" height="66" rx="2" fill="#D44530" opacity=".9"/>
+            <polygon points="326,64 374,162 284,154" fill="#C79A4B" stroke="#141318" stroke-width="1.5"/>
+            <circle cx="294" cy="212" r="14" fill="#D44530"/>
+            <line x1="226" y1="42" x2="226" y2="254" stroke="#D44530" stroke-width="1.4" stroke-dasharray="4 4"/>
+            <text x="24" y="276" font-family="JetBrains Mono,monospace" font-size="10" fill="#696763">RESONANCE · 440 Hz · SHAPE × TIMBRE</text>
+          </svg>
+          <figcaption>图 0 声波、五线谱与几何原色的通感共振</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 01 Bouba / Kiki Blind Test -->
+    <section id="ch-bouba" class="spread spread-dark" aria-labelledby="t-bouba">
+      <div class="bleed left" aria-hidden="true">01</div>
+      <div class="container">
+        <div class="ch-head">
+          <span class="ch-num">01</span>
+          <div>
+            <h2 id="t-bouba" class="ch-title">Bouba / Kiki 跨感官盲测实验室</h2>
+            <p class="ch-sub" lang="en">Cross-Modal Blind Test</p>
+          </div>
+        </div>
+        <div class="prose">
+          <p>1929 年，格式塔心理学家沃尔夫冈·苛勒在特内里费岛给岛民看过一对怪异图形，后来拉马钱德兰把它们叫作 Bouba 与 Kiki。<strong>无论母语是什么，超过九成的人都会把圆润图形配给柔和音色。</strong></p>
+          <p>下面有六轮真实乐器原声。先点播放，再凭第一直觉选出最像这个声音的图形。</p>
+        </div>
+        <div class="panel" id="bk-game">
+          <div class="game-meta">
+            <span>第 <b id="bk-round">1</b> / 6 轮</span>
+            <span class="pips" id="bk-pips" aria-hidden="true"></span>
+            <span id="bk-inst-hint">先听这一轮原声，再做直觉匹配</span>
+          </div>
+          <div class="sound-bar">
+            <button class="btn primary" id="bk-play" type="button">聆听这一轮原声</button>
+            <div class="wave-meter" id="bk-meter" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <span class="mono-tag" id="bk-timbre">待播放</span>
+          </div>
+          <div class="bk-choices" id="bk-choices">
+            <button class="bk-card" id="bk-opt-0" type="button" aria-label="选择图形 A">
+              <span class="bk-badge">A</span>
+              <div class="bk-svg-wrap" id="bk-svg-0"></div>
+              <span class="bk-label" id="bk-lbl-0">图形 A</span>
+            </button>
+            <button class="bk-card" id="bk-opt-1" type="button" aria-label="选择图形 B">
+              <span class="bk-badge">B</span>
+              <div class="bk-svg-wrap" id="bk-svg-1"></div>
+              <span class="bk-label" id="bk-lbl-1">图形 B</span>
+            </button>
+          </div>
+          <p class="status" id="bk-status" role="status" aria-live="polite">点击「聆听这一轮原声」开始第一轮盲测。</p>
+          <div class="btn-row">
+            <button class="btn primary hidden" id="bk-next" type="button">下一轮</button>
+          </div>
+          <div id="bk-result" class="bk-result hidden">
+            <div class="score-grid">
+              <svg id="bk-gauge" viewBox="0 0 220 220" role="img" aria-label="通感重合率仪表图"></svg>
+              <div>
+                <p class="eyebrow">全球心理语言学通感重合率</p>
+                <p class="score-big" id="bk-score">0%</p>
+                <p class="verdict" id="bk-verdict"></p>
+                <p class="readout" id="bk-detail"></p>
+                <div class="btn-row">
+                  <button class="btn primary" id="bk-replay" type="button">再测一次</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Kandinsky Audio-Visual Canvas -->
+    <section id="ch-kandinsky" class="spread spread-paper" aria-labelledby="t-kandinsky">
+      <div class="bleed" aria-hidden="true">02</div>
+      <div class="container">
+        <div class="ch-head">
+          <span class="ch-num">02</span>
+          <div>
+            <h2 id="t-kandinsky" class="ch-title">康定斯基视听画布</h2>
+            <p class="ch-sub" lang="en">Kandinsky Audio-Visual Canvas</p>
+          </div>
+        </div>
+        <div class="prose">
+          <p>瓦西里·康定斯基在包豪斯课堂上说过，黄色像尖锐的小号，蓝色像沉静的大提琴。<strong>他在《点线面》里把一张画直接写成了总谱。</strong></p>
+          <p>选一个几何笔刷点进画布。横向是十六拍时间轴，纵向决定音高，再点已有图形即可擦除。</p>
+        </div>
+        <div class="panel" id="k-panel">
+          <div class="k-toolbar" role="toolbar" aria-label="几何乐器画笔">
+            <button class="tool-btn is-active" data-tool="triangle" type="button" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,3 22,20 2,20" fill="#C79A4B" stroke="#141318" stroke-width="1.4"/></svg>
+              <span>黄色锐角三角<small>小提琴拨弦</small></span>
+            </button>
+            <button class="tool-btn" data-tool="square" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" fill="#D44530"/></svg>
+              <span>红色稳重方块<small>钢琴中/高音</small></span>
+            </button>
+            <button class="tool-btn" data-tool="ring" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#264C78" stroke-width="3.6"/></svg>
+              <span>蓝色柔和圆环<small>大提琴低音</small></span>
+            </button>
+            <button class="tool-btn" data-tool="dot" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#D99B38" stroke="#141318" stroke-width="1.2"/></svg>
+              <span>琥珀圆点<small>马林巴木琴</small></span>
+            </button>
+          </div>
+          <div class="canvas-shell">
+            <svg id="k-svg" class="k-svg" viewBox="0 0 640 320" role="application" aria-label="康定斯基视听画布，点击放置或移除发声图形">
+              <g id="k-grid"></g>
+              <g id="k-shapes"></g>
+              <g id="k-ripples"></g>
+              <line id="k-playhead" x1="24" y1="14" x2="24" y2="304" stroke="#D44530" stroke-width="2.5" opacity="0"/>
+            </svg>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" id="k-play" type="button">聆听这张画</button>
+            <button class="btn" id="k-preset-comp8" type="button">康定斯基构成 VIII</button>
+            <button class="btn" id="k-preset-minimal" type="button">极简留白协奏</button>
+            <button class="btn" id="k-clear" type="button">清空画布</button>
+            <button class="btn" id="k-save" type="button">收录画谱</button>
+          </div>
+          <p class="readout" id="k-readout">当前画布已载入预设构图，点击「聆听这张画」让扫描线扫过全部图形。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Typography Metronome -->
+    <section id="ch-metro" class="spread spread-dark" aria-labelledby="t-metro">
+      <div class="bleed left" aria-hidden="true">03</div>
+      <div class="container">
+        <div class="ch-head">
+          <span class="ch-num">03</span>
+          <div>
+            <h2 id="t-metro" class="ch-title">排版节拍器</h2>
+            <p class="ch-sub" lang="en">Typography Metronome</p>
+          </div>
+        </div>
+        <div class="prose">
+          <p>文字挤在一起的时候，读起来像有人在耳边连珠炮似的催促。<strong>字距与段间留白决定了读者心里的呼吸速度。</strong></p>
+          <p>拖动两条滑杆，再点试听。木鱼叩击对应字词密疏，钢琴声落进每一次换段停顿。</p>
+        </div>
+        <div class="panel" id="m-panel">
+          <div class="metro-grid">
+            <div>
+              <article class="excerpt-card" id="m-excerpt" aria-label="实时排版节奏样本">
+                <p class="m-para" data-p="0">
+                  <span class="m-seg">窗外雨声停了半拍</span><span class="m-seg">纸面上的字才真正落下来</span>
+                </p>
+                <p class="m-para" data-p="1">
+                  <span class="m-seg">空白从不偷懒</span><span class="m-seg">它替视线留出换气口</span>
+                </p>
+                <p class="m-para" data-p="2">
+                  <span class="m-seg">字与字松开一毫米</span><span class="m-seg">整页纸就多了一整段沉默</span>
+                </p>
+              </article>
+              <div class="beat-strip" id="m-strip" aria-hidden="true"></div>
+            </div>
+            <div>
+              <div class="sliders">
+                <div class="slider">
+                  <label for="m-track">字距 Tracking <output id="o-track">0.06em</output></label>
+                  <input id="m-track" type="range" min="-0.05" max="0.26" step="0.01" value="0.06">
+                </div>
+                <div class="slider">
+                  <label for="m-pace">段落呼吸 Pacing <output id="o-pace">1.80</output></label>
+                  <input id="m-pace" type="range" min="1.20" max="2.35" step="0.05" value="1.80">
+                </div>
+              </div>
+              <p class="readout" id="m-readout"></p>
+              <div class="btn-row">
+                <button class="btn primary" id="m-play" type="button">试听段落节奏</button>
+                <button class="btn" id="m-pre-tight" type="button">紧凑急促</button>
+                <button class="btn" id="m-pre-zine" type="button">刊物标准</button>
+                <button class="btn" id="m-pre-airy" type="button">疏朗呼吸</button>
+                <button class="btn" id="m-save" type="button">收录节拍</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Finale Cross-Universe Bridge to SONORA ZINE -->
+    <section id="ch-sonora" class="spread spread-paper" aria-labelledby="t-sonora">
+      <div class="bleed" aria-hidden="true">04</div>
+      <div class="container">
+        <div class="ch-head">
+          <span class="ch-num">04</span>
+          <div>
+            <h2 id="t-sonora" class="ch-title">从看见到听见</h2>
+            <p class="ch-sub" lang="en">Finale Bridge · Visual Atlas × SONORA ZINE</p>
+          </div>
+        </div>
+        <div class="prose">
+          <p>从 00 宣言走到 17 通感，Visual Atlas 十八卷把字、色、光、空间、器物与声音收进同一张书桌。<strong>所有关于视觉的追问，走到尽头都会听见回声。</strong></p>
+          <p>如果你还想继续往声音深处走，姐妹刊《声色志》已经在对面亮着灯。</p>
+        </div>
+        <div class="sonora-card">
+          <div class="sonora-art" aria-hidden="true">
+            <svg viewBox="0 0 260 220">
+              <rect width="260" height="220" rx="6" fill="#141318"/>
+              <circle cx="130" cy="110" r="78" fill="none" stroke="#C79A4B" stroke-width="1.2" opacity=".65"/>
+              <circle cx="130" cy="110" r="58" fill="none" stroke="#ECE8DF" stroke-width=".8" opacity=".32"/>
+              <circle cx="130" cy="110" r="38" fill="none" stroke="#C79A4B" stroke-width="1.2" opacity=".55"/>
+              <circle cx="130" cy="110" r="18" fill="#D44530"/>
+              <circle cx="130" cy="110" r="4" fill="#F5F2EA"/>
+              <path d="M24 182 Q78 156 130 182 T236 182" fill="none" stroke="#C79A4B" stroke-width="1.6"/>
+              <text x="130" y="206" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#C79A4B" letter-spacing="2">SONORA ZINE · SISTER UNIVERSE</text>
+            </svg>
+          </div>
+          <div class="sonora-body">
+            <p class="mono-meta">VOL 00 至 VOL 17 · 全十八卷视觉图鉴完结</p>
+            <h3>SONORA ZINE 《声色志》</h3>
+            <p>一座关于声学、乐器泛音、律制与听觉叙事的交互独立刊。把这本视觉图鉴合上，下一扇门通往纯粹的声音宇宙。</p>
+            <div class="btn-row">
+              <a class="btn primary" href="https://tom61-bl.github.io/sonora-zine/" target="_blank" rel="noopener noreferrer">前往《声色志》 SONORA ZINE ↗</a>
+              <button class="btn" id="sonora-chime" type="button">试听终章和弦</button>
+              <a class="btn" href="../">返回十八卷总目录</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Action Archive -->
+    <section id="ch-archive" class="spread spread-dark" aria-labelledby="t-archive">
+      <div class="bleed left" aria-hidden="true">05</div>
+      <div class="container">
+        <div class="ch-head">
+          <span class="ch-num">05</span>
+          <div>
+            <h2 id="t-archive" class="ch-title">声律档案</h2>
+            <p class="ch-sub" lang="en">Synesthesia Archive</p>
+          </div>
+        </div>
+        <div class="prose">
+          <p>盲测重合率、画布乐谱与排版节拍都会安静地收进这里。<strong>所有记录只保存在你这台设备的浏览器中。</strong></p>
+        </div>
+        <div class="panel">
+          <ul class="arch-list" id="arch-list" aria-live="polite"></ul>
+          <div class="btn-row">
+            <button class="btn" id="arch-clear" type="button">清空档案</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Visual Atlas · ISSUE 17 · 十八卷终章 · Code MIT · Content CC-BY-SA-4.0 · <a href="../">返回门户</a> · <a href="https://tom61-bl.github.io/sonora-zine/" target="_blank" rel="noopener noreferrer">SONORA ZINE</a></div>
+  </footer>
+
+  <script src="../shared/acoustic-audio.js" defer></script>
+  <script src="js/synesthesia-rhythm.js" defer></script>
+</body>
+</html>

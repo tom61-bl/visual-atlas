@@ -6,7 +6,7 @@
 *Interactive 18-Volume Visual Aesthetics Monograph: Turning Taste into Measurable Optics, Perception & Geometry*
 
 [![CI](https://github.com/tom61-bl/visual-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/tom61-bl/visual-atlas/actions/workflows/ci.yml)
-[![Code License: MIT](https://img.shields.io/badge/Code-MIT-141517.svg)](./LICENSE-CODE)
+[![Code License: MIT](https://img.shields.io/badge/Code-MIT-141517.svg)](./LICENSE)
 [![Content License: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC%20BY--SA%204.0-C83E2B.svg)](./LICENSE-CONTENT)
 [![TypeScript](https://img.shields.io/badge/Engine-Zero--Dep%20TypeScript-1D4ED8.svg)](./packages/visual-engine)
 
@@ -83,5 +83,5 @@ pnpm dev:portal        # Launch local portal at http://localhost:4310
 
 ## Dual License / 开源双许可
 
-- **Source Code**: [MIT License](./LICENSE-CODE)
+- **Source Code**: [MIT License](./LICENSE)
 - **Original Editorial Content & Manifests**: [CC BY-SA 4.0](./LICENSE-CONTENT)

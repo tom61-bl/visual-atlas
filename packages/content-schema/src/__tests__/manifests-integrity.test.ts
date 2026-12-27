@@ -59,7 +59,7 @@ describe("repository guardrails & manifest integrity", () => {
   });
 
   it("enforces dual-license files (MIT code + CC BY-SA 4.0 content) at repo root", () => {
-    const codeLicense = fs.readFileSync(path.join(REPO_ROOT, "LICENSE-CODE"), "utf-8");
+    const codeLicense = fs.readFileSync(path.join(REPO_ROOT, "LICENSE"), "utf-8");
     const contentLicense = fs.readFileSync(path.join(REPO_ROOT, "LICENSE-CONTENT"), "utf-8");
     expect(codeLicense).toContain("MIT License");
     expect(contentLicense).toContain("CC BY-SA 4.0");

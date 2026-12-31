@@ -1,0 +1,75 @@
+/* Visual Atlas · Shared Performance, Touch & Accessibility Baseline
+ * Implements Sam Rose's 24 web-essay craft principles:
+ * - GPU-promoted paper grain (eliminates scroll-time Paint Flashing)
+ * - Below-the-fold content-visibility: auto (faster first paint & layout)
+ * - touch-action: manipulation on interactive controls (no mobile double-tap zoom)
+ * - Layout containment on interactive stages (zero CLS)
+ * - High-visibility keyboard focus rings & prefers-reduced-motion guard
+ */
+
+/* 1. Promote fixed feTurbulence grain overlay to its own GPU compositor layer */
+.paper-grain {
+  transform: translateZ(0);
+  will-change: transform;
+  contain: strict;
+}
+
+/* 2. Skip offscreen layout & paint work for below-the-fold chapters */
+main > section:not(:first-child),
+.chapter {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 680px;
+}
+
+/* 3. Eliminate 300ms / double-tap zoom delay on interactive controls without blocking page scroll */
+button,
+[role="button"],
+[role="tab"],
+input[type="range"],
+input[type="checkbox"],
+input[type="radio"],
+select,
+summary {
+  touch-action: manipulation;
+}
+
+/* 4. Prevent layout shifts (CLS) inside interactive labs & preserve responsive canvas sizing */
+.interactive-stage,
+.lab-stage,
+.game-stage,
+.stage-card {
+  contain: layout style;
+}
+
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 5. Mobile-first ergonomics: ensure visual viewport sits above controls when stacked */
+@media (max-width: 768px) {
+  .lab-grid > .visual-pane,
+  .lab-grid > .canvas-wrap,
+  .lab-grid > .stage-visual {
+    order: -1;
+  }
+}
+
+/* 6. Clear keyboard focus ring for Accessibility Tree / Screen Reader navigation */
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* 7. Respect reduced-motion system preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

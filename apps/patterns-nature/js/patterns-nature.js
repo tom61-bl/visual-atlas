@@ -105,6 +105,8 @@
     var canvas = document.getElementById("sunflower-canvas");
     if (!canvas) return;
     var ctx = canvas.getContext("2d");
+    var SF_W = canvas.width;
+    var SF_H = canvas.height;
     var slider = document.getElementById("sf-slider");
     var out = document.getElementById("sf-out");
     var angleVal = document.getElementById("sf-angle-val");
@@ -157,8 +159,8 @@
     }
 
     function draw(deg, playFeedback) {
-      var w = canvas.width;
-      var h = canvas.height;
+      var w = SF_W;
+      var h = SF_H;
       var cx = w / 2;
       var cy = h / 2;
       var scale = 12.6;
@@ -280,6 +282,11 @@
       playAudio("wood-tap", { volume: 0.45 });
     });
 
+    if (window.VisualAtlasPerf) {
+      window.VisualAtlasPerf.bindCanvas(canvas, SF_W, SF_H, function () {
+        draw(parseFloat(slider.value), false);
+      });
+    }
     draw(parseFloat(slider.value), false);
   })();
 
@@ -297,6 +304,8 @@
     var canvas = document.getElementById("tree-canvas");
     if (!canvas) return;
     var ctx = canvas.getContext("2d");
+    var TR_W = canvas.width;
+    var TR_H = canvas.height;
     var sAngle = document.getElementById("tr-angle");
     var sDecay = document.getElementById("tr-decay");
     var sDepth = document.getElementById("tr-depth");
@@ -334,8 +343,8 @@
 
     function drawTree(t) {
       var p = PRESETS[activePreset];
-      var w = canvas.width;
-      var h = canvas.height;
+      var w = TR_W;
+      var h = TR_H;
       var branchRad = parseFloat(sAngle.value) * Math.PI / 180;
       var decay = parseFloat(sDecay.value);
       var maxDepth = parseInt(sDepth.value, 10);
@@ -433,6 +442,11 @@
       playAudio("wood-tap", { volume: 0.45 });
     });
 
+    if (window.VisualAtlasPerf) {
+      window.VisualAtlasPerf.bindCanvas(canvas, TR_W, TR_H, function () {
+        drawTree(phase);
+      });
+    }
     updateReadout();
     drawTree(0);
 
@@ -448,6 +462,8 @@
     var canvas = document.getElementById("turing-canvas");
     if (!canvas) return;
     var ctx = canvas.getContext("2d");
+    var TU_W = canvas.width;
+    var TU_H = canvas.height;
     var status = document.getElementById("tu-status");
     var readout = document.getElementById("tu-readout");
     var toggleBtn = document.getElementById("tu-toggle");
@@ -555,7 +571,7 @@
       }
       offCtx.putImageData(img, 0, 0);
       ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
+      ctx.drawImage(off, 0, 0, TU_W, TU_H);
     }
 
     function reseed() {
@@ -627,6 +643,11 @@
       rafId = requestAnimationFrame(loop);
     }
 
+    if (window.VisualAtlasPerf) {
+      window.VisualAtlasPerf.bindCanvas(canvas, TU_W, TU_H, function () {
+        render();
+      });
+    }
     reseed();
     observeActive(document.getElementById("ch-turing"), function (isVis) {
       visible = isVis;

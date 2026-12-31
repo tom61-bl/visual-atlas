@@ -76,6 +76,8 @@
   /* -------------------- 01 Teapot Dribble Mini-Game -------------------- */
   const canvas = document.getElementById('teapot-canvas');
   const ctx = canvas?.getContext('2d');
+  const TP_W = canvas ? canvas.width : 560;
+  const TP_H = canvas ? canvas.height : 340;
   const sAngle = document.getElementById('s-angle');
   const sLip = document.getElementById('s-lip');
   const sCg = document.getElementById('s-cg');
@@ -283,8 +285,8 @@
 
   const drawTeapotScene = () => {
     if (!ctx) return;
-    const W = canvas.width;
-    const H = canvas.height;
+    const W = TP_W;
+    const H = TP_H;
     ctx.clearRect(0, 0, W, H);
 
     // Drafting grid backdrop
@@ -448,6 +450,9 @@
     ctx.fillText('TARGET CUP', CUP.x + 12, CUP.y - 18);
   };
 
+  if (canvas && window.VisualAtlasPerf) {
+    window.VisualAtlasPerf.bindCanvas(canvas, TP_W, TP_H, drawTeapotScene);
+  }
   if (canvas && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       tpState.visible = entries[0].isIntersecting;

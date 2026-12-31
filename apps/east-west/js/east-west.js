@@ -463,6 +463,10 @@
 
     const lCtx = linearCanvas.getContext("2d");
     const sCtx = scrollCanvas.getContext("2d");
+    const L_W = linearCanvas.width;
+    const L_H = linearCanvas.height;
+    const S_W = scrollCanvas.width;
+    const S_H = scrollCanvas.height;
 
     // Mode Switching
     modeTabs.forEach((tab) => {
@@ -483,8 +487,8 @@
     let draggingVp = false;
 
     function drawLinearPerspective() {
-      const w = linearCanvas.width;
-      const h = linearCanvas.height;
+      const w = L_W;
+      const h = L_H;
       const vx = vpX * w;
       const vy = vpY * h;
 
@@ -692,8 +696,8 @@
     }
 
     function drawScrollCanvas() {
-      const w = scrollCanvas.width;
-      const h = scrollCanvas.height;
+      const w = S_W;
+      const h = S_H;
       const maxOffset = SCROLL_VIRTUAL_W - w;
       const offsetX = scrollProgress * maxOffset;
 
@@ -893,8 +897,9 @@
       drawScrollCanvas();
     });
 
+    let scrollVisible = true;
     function tickGlide() {
-      if (!isGliding) return;
+      if (!isGliding || !scrollVisible) { glideRaf = 0; return; }
       timePhase += 0.04;
       scrollProgress += 0.0014;
       if (scrollProgress >= 1) scrollProgress = 0;
@@ -902,13 +907,24 @@
       glideRaf = window.requestAnimationFrame(tickGlide);
     }
 
+    if (window.VisualAtlasPerf) {
+      window.VisualAtlasPerf.bindCanvas(linearCanvas, L_W, L_H, drawLinearPerspective);
+      window.VisualAtlasPerf.bindCanvas(scrollCanvas, S_W, S_H, drawScrollCanvas);
+      window.VisualAtlasPerf.observeVisibility(scrollCanvas, (vis) => {
+        scrollVisible = vis;
+        if (vis && isGliding && !glideRaf) glideRaf = window.requestAnimationFrame(tickGlide);
+        if (!vis && glideRaf) { window.cancelAnimationFrame(glideRaf); glideRaf = 0; }
+      });
+    }
+
     glideBtn.addEventListener("click", () => {
       isGliding = !isGliding;
       glideBtn.textContent = isGliding ? "暂停游观" : "自动游观";
-      if (isGliding) {
+      if (isGliding && scrollVisible) {
         glideRaf = window.requestAnimationFrame(tickGlide);
       } else {
         window.cancelAnimationFrame(glideRaf);
+        glideRaf = 0;
       }
     });
 

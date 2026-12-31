@@ -88,7 +88,7 @@
     $('#o-rough').textContent = st.r; $('#o-spec').textContent = st.s; $('#o-grain').textContent = st.g; $('#o-trans').textContent = st.t;
   }
   function applyPreset(p) {
-    var v = PRE[p]; st = { c: v.c, r: v.r, s: v.s, g: v.g, t: v.t }; syncUI(); dirty = true;
+    var v = PRE[p]; st = { c: v.c, r: v.r, s: v.s, g: v.g, t: v.t }; syncUI(); scheduleRender();
     $$('#presets .btn').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.p === p ? 'true' : 'false'); });
   }
   $('#presets').addEventListener('click', function (e) {
@@ -99,7 +99,7 @@
   });
   Object.keys(R).forEach(function (k) {
     R[k].addEventListener('input', function () {
-      st[k] = +R[k].value; syncUI(); dirty = true;
+      st[k] = +R[k].value; syncUI(); scheduleRender();
       $$('#presets .btn').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     });
   });
@@ -126,24 +126,28 @@
     }
     ctx.putImageData(img, 0, 0);
   }
-  var wrap = $('#sphere-wrap');
+  var wrap = $('#sphere-wrap'), raf = 0;
+  function scheduleRender() {
+    if (raf) return;
+    raf = requestAnimationFrame(function () { raf = 0; render(); });
+  }
   function mv(e) {
     var b = wrap.getBoundingClientRect();
-    lx = ((e.clientX - b.left) / b.width) * 2 - 1; ly = ((e.clientY - b.top) / b.height) * 2 - 1; dirty = true; pointer = true;
+    lx = ((e.clientX - b.left) / b.width) * 2 - 1; ly = ((e.clientY - b.top) / b.height) * 2 - 1;
+    pointer = true; scheduleRender();
   }
-  wrap.addEventListener('pointermove', mv);
-  wrap.addEventListener('pointerdown', mv);
-  wrap.addEventListener('pointerleave', function () { pointer = false; });
-  var vis = true, t0 = 0, raf = 0;
-  function loop(t) {
-    raf = 0; if (!vis) return;
-    if (!pointer) { lx = Math.cos(t / 2200) * 0.7; ly = Math.sin(t / 2600) * 0.6 - 0.2; dirty = true; }
-    if (dirty && t - t0 > 33) { dirty = false; t0 = t; render(); }
-    raf = requestAnimationFrame(loop);
+  wrap.addEventListener('pointerdown', function (e) {
+    if (wrap.setPointerCapture) wrap.setPointerCapture(e.pointerId);
+    mv(e);
+  });
+  wrap.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'mouse' || e.buttons > 0) mv(e);
+  });
+  wrap.addEventListener('pointerup', function () { pointer = false; });
+  wrap.addEventListener('pointercancel', function () { pointer = false; });
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(function () { render(); }).observe(cv);
   }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(loop); }, { threshold: 0.05 }).observe(wrap);
-  } else { raf = requestAnimationFrame(loop); }
   syncUI(); render();
 
   /* ---------- Lab 2 ---------- */

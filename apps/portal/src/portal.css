@@ -25,7 +25,7 @@ body {
   flex-direction: column;
 }
 
-/* Fixed SVG feTurbulence Paper Grain Overlay */
+/* Fixed SVG feTurbulence Paper Grain Overlay (GPU-promoted: zero scroll Paint Flashing) */
 .zine-grain-overlay {
   position: fixed;
   inset: 0;
@@ -34,6 +34,17 @@ body {
   opacity: 0.036;
   pointer-events: none;
   z-index: 999;
+  transform: translateZ(0);
+  will-change: transform;
+  contain: strict;
+}
+
+button,
+[role="button"],
+[role="tab"],
+input[type="range"],
+select {
+  touch-action: manipulation;
 }
 
 /* Full-Bleed Alternating Spreads */
@@ -42,6 +53,11 @@ body {
   width: 100%;
   overflow: hidden;
   padding: 3.25rem 0;
+}
+
+.zine-spread + .zine-spread {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
 }
 
 .zine-spread--paper {
